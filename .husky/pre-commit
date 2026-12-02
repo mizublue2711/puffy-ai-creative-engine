@@ -1,1 +1,6 @@
+#!/usr/bin/env bash
+
+set -e
+
 ./scripts/secret-audit.sh --staged
+python3 scripts/generate_repo_tree.py --pre-commit

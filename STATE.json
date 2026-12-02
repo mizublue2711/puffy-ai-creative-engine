@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "project_name": "puffy-ai-creative-engine",
+  "last_updated": "2026-12-02T08:00:00Z",
+  "active_task": {
+    "task_id": "TASK-UI-POLISH-04",
+    "description": "Consolidate bottom dock and localize UI to English",
+    "lead_orchestrator": "NotebookLM",
+    "assigned_worker": "An (Antigravity)",
+    "current_phase": "Phase 2: Validation & Gating",
+    "status": "IN_PROGRESS",
+    "pending_approvals": [
+      "Confirm Zero Non-ASCII strings outside translations.ts",
+      "Verify clean build exit code 0"
+    ],
+    "completed_milestones": [
+      "Phase 1: Streamline top-left badge and eliminate duplicated pills",
+      "Phase 2: Setup lightweight i18n translations dictionary"
+    ]
+  },
+  "lockdown_registry": {
+    "mattress_core": "LOCKED (Cloud, Lux, Royal geometries frozen)",
+    "tokens": "LOCKED (Brand Book tokens in config/brand_tokens.json)"
+  }
+}

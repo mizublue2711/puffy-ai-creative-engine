@@ -1,0 +1,950 @@
+# ==============================================================================
+# SỔ HỘ KHẨU DỰ ÁN (CANONICAL PROJECT REPO TREE)
+# File này được sinh tự động bởi scripts/generate_repo_tree.py
+# Mọi file/folder được phép tồn tại đều phải có tên trong sổ hộ khẩu này.
+# ==============================================================================
+
+├── .agent/
+│   ├── skills/
+│   │   └── puffy-embroidery-pbr-pipeline/
+│   │       └── SKILL.md
+│   ├── tasks/
+│   │   └── .gitkeep
+│   └── last_bundle_hash
+├── .github/
+│   └── workflows/
+│       ├── pomelli_sync.yml
+│       ├── process_assets.yml
+│       └── security-audit.yml
+├── .husky/
+│   ├── _/
+│   │   ├── .gitignore
+│   │   ├── applypatch-msg
+│   │   ├── commit-msg
+│   │   ├── h
+│   │   ├── husky.sh
+│   │   ├── post-applypatch
+│   │   ├── post-checkout
+│   │   ├── post-commit
+│   │   ├── post-merge
+│   │   ├── post-rewrite
+│   │   ├── pre-applypatch
+│   │   ├── pre-auto-gc
+│   │   ├── pre-commit
+│   │   ├── pre-merge-commit
+│   │   ├── pre-push
+│   │   ├── pre-rebase
+│   │   └── prepare-commit-msg
+│   └── pre-commit
+├── assets/
+│   ├── badges/
+│   │   ├── ad_best_cooling_2026.svg
+│   │   ├── ad_best_hybrid_2025.svg
+│   │   ├── cnn_best_firm_2025.svg
+│   │   ├── cnn_side_sleepers_2025.svg
+│   │   ├── consumer_mattress_cooling_2027.svg
+│   │   ├── consumer_mattress_luxury_2027.svg
+│   │   ├── mattress_rank_back_pain_2027.svg
+│   │   ├── mattress_rank_luxury_2027.svg
+│   │   └── theroundup_eco_mattress_2026.svg
+│   ├── catalog/
+│   │   ├── bed-frames/
+│   │   │   ├── puffy-adjustable-base/
+│   │   │   │   └── hero_seed-studio_1200x900.png
+│   │   │   ├── puffy-cannell-bed-frame/
+│   │   │   │   ├── cutout_angle45_1728x1100.png
+│   │   │   │   ├── cutout_thumb-angle45-v2_200x127.png
+│   │   │   │   └── cutout_thumb-angle45_200x127.png
+│   │   │   ├── puffy-capri-bed-frame/
+│   │   │   │   ├── cutout_angle45-v2_1920x999.png
+│   │   │   │   ├── cutout_angle45_129x77.png
+│   │   │   │   ├── cutout_angle45_1920x999.png
+│   │   │   │   ├── cutout_angle45_863x512.png
+│   │   │   │   ├── cutout_thumb-angle45-v2_200x104.png
+│   │   │   │   ├── cutout_thumb-angle45-v2_200x119.png
+│   │   │   │   ├── cutout_thumb-angle45-v3_200x119.png
+│   │   │   │   ├── cutout_thumb-angle45_200x104.png
+│   │   │   │   └── cutout_thumb-angle45_200x119.png
+│   │   │   ├── puffy-carmel-bed-frame/
+│   │   │   │   ├── cutout_angle45_1728x1100.png
+│   │   │   │   ├── cutout_thumb-angle45_200x123.png
+│   │   │   │   └── cutout_thumb-angle45_200x127.png
+│   │   │   ├── puffy-cloud-smart-bed-set/
+│   │   │   │   ├── detail_thumb-detail_200x127.png
+│   │   │   │   ├── detail_thumb-hero_200x127.png
+│   │   │   │   └── hero_lifestyle_864x549.png
+│   │   │   ├── puffy-dusk-bed-frame/
+│   │   │   │   ├── cutout_angle45_1920x1238.png
+│   │   │   │   ├── cutout_thumb-angle45_200x129.png
+│   │   │   │   ├── detail_thumb-detail-v2_200x150.png
+│   │   │   │   └── detail_thumb-detail_200x150.png
+│   │   │   ├── puffy-kyoto-bed-frame/
+│   │   │   │   ├── cutout_angle45_1728x1100.png
+│   │   │   │   ├── cutout_thumb-angle45-v2_200x127.png
+│   │   │   │   └── cutout_thumb-angle45_200x127.png
+│   │   │   ├── puffy-legacy-smart-bed-set/
+│   │   │   │   └── hero_lifestyle_864x549.png
+│   │   │   ├── puffy-lux-smart-bed-set/
+│   │   │   │   ├── detail_thumb-detail_200x127.png
+│   │   │   │   ├── detail_thumb-hero_200x127.png
+│   │   │   │   └── hero_lifestyle_864x549.png
+│   │   │   ├── puffy-midnight-foundation/
+│   │   │   │   ├── cutout_angle45_808x507.png
+│   │   │   │   ├── cutout_thumb-angle45_200x125.png
+│   │   │   │   ├── detail_thumb-studio-v2_200x120.png
+│   │   │   │   └── detail_thumb-studio_200x120.png
+│   │   │   ├── puffy-milan-bed-frame/
+│   │   │   │   ├── cutout_angle45_808x507.png
+│   │   │   │   ├── cutout_angle45_812x512.png
+│   │   │   │   ├── cutout_thumb-angle45_200x125.png
+│   │   │   │   ├── cutout_thumb-angle45_200x126.png
+│   │   │   │   ├── detail_thumb-detail_200x116.png
+│   │   │   │   └── detail_thumb-detail_200x150.png
+│   │   │   ├── puffy-monarch-smart-bed-set/
+│   │   │   │   ├── detail_thumb-detail_200x127.png
+│   │   │   │   ├── detail_thumb-hero_200x127.png
+│   │   │   │   └── hero_lifestyle_864x549.png
+│   │   │   ├── puffy-monza-bed-frame/
+│   │   │   │   ├── cutout_angle45_1728x1100.png
+│   │   │   │   ├── cutout_thumb-angle45-v2_200x127.png
+│   │   │   │   └── cutout_thumb-angle45_200x127.png
+│   │   │   ├── puffy-royal-smart-bed-set/
+│   │   │   │   ├── detail_thumb-detail_200x127.png
+│   │   │   │   ├── detail_thumb-hero_200x127.png
+│   │   │   │   └── hero_lifestyle_864x549.png
+│   │   │   ├── puffy-sedona-bed-frame/
+│   │   │   │   ├── cutout_angle45_1728x1100.png
+│   │   │   │   ├── cutout_thumb-angle45-v2_200x127.png
+│   │   │   │   └── cutout_thumb-angle45_200x127.png
+│   │   │   ├── puffy-selene-swivel-chair/
+│   │   │   │   ├── cutout_angle45_640x380.png
+│   │   │   │   ├── cutout_thumb-angle45-v2_200x119.png
+│   │   │   │   └── cutout_thumb-angle45_200x119.png
+│   │   │   ├── puffy-serenity-adjustable-base/
+│   │   │   │   ├── cutout_angle45-v2_828x512.png
+│   │   │   │   ├── cutout_angle45_1920x1188.png
+│   │   │   │   ├── cutout_angle45_828x512.png
+│   │   │   │   ├── cutout_thumb-angle45-v2_200x124.png
+│   │   │   │   ├── cutout_thumb-angle45-v3_200x124.png
+│   │   │   │   ├── cutout_thumb-angle45-v4_200x124.png
+│   │   │   │   ├── cutout_thumb-angle45_200x124.png
+│   │   │   │   └── detail_thumb-studio_200x120.png
+│   │   │   ├── puffy-soho-sectional-sofa/
+│   │   │   │   ├── cutout_angle45_560x350.png
+│   │   │   │   ├── cutout_thumb-angle45-v2_200x125.png
+│   │   │   │   ├── cutout_thumb-angle45-v3_200x125.png
+│   │   │   │   └── cutout_thumb-angle45_200x125.png
+│   │   │   ├── puffy-solace-bed-frame/
+│   │   │   │   ├── cutout_angle45_1728x1100.png
+│   │   │   │   ├── cutout_thumb-angle45-v2_200x127.png
+│   │   │   │   └── cutout_thumb-angle45_200x127.png
+│   │   │   └── puffy-zen-bed-frame/
+│   │   │       ├── cutout_angle45_1920x1238.png
+│   │   │       ├── cutout_thumb-angle45_200x117.png
+│   │   │       ├── cutout_thumb-angle45_200x125.png
+│   │   │       ├── cutout_thumb-angle45_200x129.png
+│   │   │       └── detail_thumb-detail_200x150.png
+│   │   ├── bedding/
+│   │   │   ├── puffy-bamboo-sheets/
+│   │   │   │   └── hero_seed-lifestyle_1024x1024.png
+│   │   │   ├── puffy-deluxe-blanket/
+│   │   │   │   ├── cutout_angle45_640x385.png
+│   │   │   │   ├── cutout_thumb-angle45-v2_200x120.png
+│   │   │   │   ├── cutout_thumb-angle45_200x120.png
+│   │   │   │   └── cutout_thumb-angle45_200x125.png
+│   │   │   ├── puffy-deluxe-comforter/
+│   │   │   │   ├── cutout_angle45_1920x1155.png
+│   │   │   │   ├── cutout_thumb-angle45_200x120.png
+│   │   │   │   ├── cutout_thumb-angle45_200x125.png
+│   │   │   │   └── detail_thumb-detail_200x120.png
+│   │   │   ├── puffy-deluxe-mattress-pad/
+│   │   │   │   ├── cutout_angle45_808x507.png
+│   │   │   │   ├── cutout_thumb-angle45_200x125.png
+│   │   │   │   ├── detail_thumb-detail-v2_200x120.png
+│   │   │   │   └── detail_thumb-detail_200x120.png
+│   │   │   ├── puffy-deluxe-mattress-topper/
+│   │   │   │   ├── cutout_angle45_1680x1050.png
+│   │   │   │   ├── cutout_thumb-angle45_200x120.png
+│   │   │   │   ├── cutout_thumb-angle45_200x125.png
+│   │   │   │   └── detail_thumb-detail_200x120.png
+│   │   │   ├── puffy-deluxe-rug/
+│   │   │   │   ├── detail_thumb-detail-v2_200x120.png
+│   │   │   │   ├── detail_thumb-detail_200x120.png
+│   │   │   │   ├── detail_thumb-hero_200x120.png
+│   │   │   │   └── hero_lifestyle_1920x1152.png
+│   │   │   ├── puffy-deluxe-weighted-blanket/
+│   │   │   │   ├── cutout_angle45_808x502.png
+│   │   │   │   ├── cutout_thumb-angle45_200x124.png
+│   │   │   │   ├── cutout_thumb-angle45_200x125.png
+│   │   │   │   └── detail_thumb-studio_200x120.png
+│   │   │   ├── puffy-mattress-protector/
+│   │   │   │   └── hero_seed-studio_1024x1024.png
+│   │   │   ├── puffy-signature-mattress-protector/
+│   │   │   │   ├── cutout_angle45_808x507.png
+│   │   │   │   ├── cutout_thumb-angle45-v2_200x125.png
+│   │   │   │   ├── cutout_thumb-angle45_200x120.png
+│   │   │   │   └── cutout_thumb-angle45_200x125.png
+│   │   │   ├── puffy-signature-sheets-set/
+│   │   │   │   ├── detail_thumb-detail_200x120.png
+│   │   │   │   ├── detail_thumb-hero_200x120.png
+│   │   │   │   ├── detail_thumb-studio_200x120.png
+│   │   │   │   └── hero_lifestyle_1920x1152.png
+│   │   │   └── puffy-signature-sleep-mask/
+│   │   │       ├── cutout_angle45_808x504.png
+│   │   │       ├── cutout_thumb-angle45_200x125.png
+│   │   │       ├── cutout_thumb-angle45_200x150.png
+│   │   │       └── detail_thumb-detail_200x150.png
+│   │   ├── mattresses/
+│   │   │   ├── puffy-cloud/
+│   │   │   │   ├── detail_cross-section-seed_1024x1024.png
+│   │   │   │   ├── detail_thumb-detail-v2_200x127.png
+│   │   │   │   ├── detail_thumb-detail_200x127.png
+│   │   │   │   ├── detail_thumb-hero_200x127.png
+│   │   │   │   ├── hero_lifestyle_1296x824.png
+│   │   │   │   └── hero_seed-studio_1200x900.png
+│   │   │   ├── puffy-legacy/
+│   │   │   │   ├── detail_thumb-detail-v2_200x127.png
+│   │   │   │   ├── detail_thumb-detail_200x127.png
+│   │   │   │   ├── detail_thumb-hero_200x127.png
+│   │   │   │   └── hero_lifestyle_1296x824.png
+│   │   │   ├── puffy-lux-hybrid/
+│   │   │   │   ├── cutout_angle45_1200x720.png
+│   │   │   │   ├── cutout_studio_720x246.png
+│   │   │   │   ├── detail_seed-detail_1024x1024.png
+│   │   │   │   ├── detail_thumb-detail-v2_200x127.png
+│   │   │   │   ├── detail_thumb-detail_200x127.png
+│   │   │   │   ├── detail_thumb-hero_200x127.png
+│   │   │   │   ├── hero_lifestyle_1296x824.png
+│   │   │   │   ├── hero_nordic-bedroom_1920x1080.png
+│   │   │   │   └── hero_seed-studio_1200x900.png
+│   │   │   ├── puffy-monarch-hybrid/
+│   │   │   │   ├── detail_thumb-detail-v2_200x127.png
+│   │   │   │   ├── detail_thumb-detail_200x127.png
+│   │   │   │   ├── detail_thumb-hero_200x127.png
+│   │   │   │   ├── hero_lifestyle_1296x824.png
+│   │   │   │   └── hero_seed-studio_1200x900.png
+│   │   │   └── puffy-royal-hybrid/
+│   │   │       ├── detail_thumb-detail-v2_200x127.png
+│   │   │       ├── detail_thumb-detail_200x127.png
+│   │   │       ├── detail_thumb-hero_200x127.png
+│   │   │       ├── hero_lifestyle_1296x824.png
+│   │   │       └── hero_seed-studio_1200x900.png
+│   │   ├── pillows/
+│   │   │   └── puffy-signature-pillow/
+│   │   │       ├── cutout_angle45_640x385.png
+│   │   │       ├── cutout_thumb-angle45_200x120.png
+│   │   │       ├── cutout_thumb-angle45_200x125.png
+│   │   │       ├── detail_thumb-detail_200x120.png
+│   │   │       └── hero_seed-studio_1024x1024.png
+│   │   ├── processed/
+│   │   │   └── unmapped/
+│   │   │       ├── imgi_107_9xwRkfKWLvu2jsqaoW7kgQ.png
+│   │   │       ├── imgi_108_9xwRkfKWLvu2jsqaoW7kgQ.png
+│   │   │       ├── imgi_117_8L_p1CRgrHt2Kvq-apxkug.png
+│   │   │       ├── imgi_118_8L_p1CRgrHt2Kvq-apxkug.png
+│   │   │       ├── imgi_119_9Z2Tc-vdFQV9CiLDvLGkNj.png
+│   │   │       ├── imgi_120_as-OFckax5Q8HWKGOfO4JR.png
+│   │   │       ├── imgi_121_bbw7cEC8wNnaaG7yeIo_Hj.png
+│   │   │       ├── imgi_122_bbw7cEC8wNnaaG7yeIo_Hj.png
+│   │   │       ├── imgi_123_aeLricKPVtw2DVckv7h4sj.png
+│   │   │       ├── imgi_124_84ltM11LVvOe7ATSC1Cks2.png
+│   │   │       ├── imgi_161_aHWtGbxwWTS2PIk1fG7kqa.png
+│   │   │       ├── imgi_162_aHWtGbxwWTS2PIk1fG7kqa.png
+│   │   │       ├── imgi_163_arx8FDl7CZh3QLyM1So4ox.png
+│   │   │       ├── imgi_164_9oPT2MW5SU3a3D9faBm4QH.png
+│   │   │       ├── imgi_169_bijxfx9-T8ifsqXKKMc_jW.png
+│   │   │       ├── imgi_170_bijxfx9-T8ifsqXKKMc_jW.png
+│   │   │       ├── imgi_171_8X0un0Ifd322rQ9hSvl_1l.png
+│   │   │       ├── imgi_172_aaMlgIAwOfDduaL1kAhkNJ.png
+│   │   │       ├── imgi_29_8Xk5wJgQLqY8hL32aTH_c_.png
+│   │   │       ├── imgi_30_aBN6NNbQ6Xu3kGvduaQOk4.png
+│   │   │       ├── imgi_31_9mu65xjnuVQ7MW5dqfP_pD.png
+│   │   │       ├── imgi_32_9mu65xjnuVQ7MW5dqfP_pD.png
+│   │   │       ├── imgi_33_aITLyCXhlf6coMAJUDTko7.png
+│   │   │       ├── imgi_60_aRMQf4hZZHuaQOVJmz4O_a.png
+│   │   │       ├── imgi_61_aRMQf4hZZHuaQOVJmz4O_a.png
+│   │   │       ├── imgi_62_b1LrCd3VaIM2dqmWZLRkx8.png
+│   │   │       ├── imgi_63_bKGTh5XTnNpbJyhYs2949O.png
+│   │   │       ├── imgi_64_bPIEyU5eMyFfgJtACsOkHP.png
+│   │   │       ├── imgi_65_bPIEyU5eMyFfgJtACsOkHP.png
+│   │   │       ├── imgi_66_a6jXzQPzZaEbfuev0QWOLw.png
+│   │   │       ├── imgi_67_8V9MA5xjpYI6oNovqGH_zo.png
+│   │   │       ├── imgi_70_aekyyTR2aG0e-uo0Z7vkk7.png
+│   │   │       ├── imgi_79_bHLCZTRPIB0euA65x9xkl1.png
+│   │   │       ├── imgi_84_amAEKTzTXwx7MF_ZL2U_ch.png
+│   │   │       ├── imgi_85_amAEKTzTXwx7MF_ZL2U_ch.png
+│   │   │       ├── imgi_86_bNIt6cAAIqM5UpnCXe74C_.png
+│   │   │       ├── imgi_87_9fnvqQp_gfycM7aqXAL4R9.png
+│   │   │       ├── imgi_92_a8n1phsMLH096jcBzei_Ei.png
+│   │   │       └── imgi_93_a8n1phsMLH096jcBzei_Ei.png
+│   │   ├── trust-badges/
+│   │   │   └── awards/
+│   │   │       ├── badge_ad-best-cooling-2026_vector.svg
+│   │   │       ├── badge_ad-best-hybrid-2025_vector.svg
+│   │   │       ├── badge_cnn-best-firm-2025_vector.svg
+│   │   │       ├── badge_cnn-side-sleepers-2025_vector.svg
+│   │   │       ├── badge_consumer-mattress-cooling-2027_vector.svg
+│   │   │       ├── badge_consumer-mattress-luxury-2027_vector.svg
+│   │   │       ├── badge_mattress-rank-back-pain-2027_vector.svg
+│   │   │       ├── badge_mattress-rank-luxury-2027_vector.svg
+│   │   │       └── badge_theroundup-eco-mattress-2026_vector.svg
+│   │   └── .gitkeep
+│   ├── cutouts/
+│   │   ├── .gitkeep
+│   │   ├── mock_mattress.metadata.json
+│   │   └── mock_mattress.png
+│   ├── environments/
+│   │   ├── .gitkeep
+│   │   └── mock_bedroom_nordic.png
+│   ├── lego/
+│   │   ├── badges/
+│   │   │   ├── masks/
+│   │   │   │   ├── mask_cloud_text.png
+│   │   │   │   ├── mask_lux_text.png
+│   │   │   │   ├── mask_merrowed_border.png
+│   │   │   │   ├── mask_patch_base.png
+│   │   │   │   ├── mask_puff_clouds.png
+│   │   │   │   ├── mask_royal_text.png
+│   │   │   │   ├── puffy_cloud_badge_mask.png
+│   │   │   │   ├── puffy_cloud_badge_normal.png
+│   │   │   │   ├── puffy_lux_badge_mask.png
+│   │   │   │   ├── puffy_lux_badge_normal.png
+│   │   │   │   ├── puffy_royal_badge_mask.png
+│   │   │   │   ├── satin_thread_noise.png
+│   │   │   │   └── twill_weave_height.png
+│   │   │   ├── badge_preview.png
+│   │   │   ├── puffy_badge.mcmat
+│   │   │   ├── puffy_badge.mcraft
+│   │   │   ├── puffy_badge.tcraft
+│   │   │   ├── puffy_cloud_badge_master.svg
+│   │   │   ├── puffy_lux_badge_master.svg
+│   │   │   └── puffy_royal_badge_master.svg
+│   │   ├── bed_runner/
+│   │   │   ├── raw/
+│   │   │   │   ├── height_16bit.png
+│   │   │   │   ├── preview_baseColor_rgba.png
+│   │   │   │   └── preview_roughness.png
+│   │   │   ├── bed_runner.tcraft
+│   │   │   ├── build_tcraft.json
+│   │   │   ├── preview_channels.png
+│   │   │   ├── preview_plane.png
+│   │   │   └── preview_plane_grazing.png
+│   │   ├── rug/
+│   │   │   ├── raw/
+│   │   │   │   ├── height_16bit.png
+│   │   │   │   ├── preview_baseColor.png
+│   │   │   │   └── preview_roughness.png
+│   │   │   ├── build_tcraft.json
+│   │   │   ├── preview_plane.png
+│   │   │   ├── preview_plane_grazing.png
+│   │   │   └── rug.tcraft
+│   │   ├── sidewall/
+│   │   │   ├── export_mcraft/
+│   │   │   │   ├── sidewall_strip_v1_ambientocclusion.png
+│   │   │   │   ├── sidewall_strip_v1_basecolor.png
+│   │   │   │   ├── sidewall_strip_v1_height.png
+│   │   │   │   ├── sidewall_strip_v1_metallic.png
+│   │   │   │   ├── sidewall_strip_v1_normal.png
+│   │   │   │   └── sidewall_strip_v1_roughness.png
+│   │   │   ├── masks/
+│   │   │   │   ├── sidewall_ao_2048x1024.png
+│   │   │   │   ├── sidewall_basecolor_2048x1024.png
+│   │   │   │   ├── sidewall_height_2048x1024.png
+│   │   │   │   ├── sidewall_normal_2048x1024.png
+│   │   │   │   ├── sidewall_roughness_2048x1024.png
+│   │   │   │   └── sidewall_sheencolor_2048x1024.png
+│   │   │   ├── masks_lite/
+│   │   │   │   ├── sidewall_ao_lite.png
+│   │   │   │   ├── sidewall_basecolor_lite.png
+│   │   │   │   ├── sidewall_height_lite.png
+│   │   │   │   └── sidewall_roughness_lite.png
+│   │   │   ├── 06_beauty_render_4k.png
+│   │   │   ├── build_mcraft.json
+│   │   │   ├── build_tcraft.json
+│   │   │   ├── sidewall_strip.mcmat
+│   │   │   ├── sidewall_strip.mcraft
+│   │   │   ├── sidewall_strip.sbs
+│   │   │   ├── sidewall_strip.tcraft
+│   │   │   └── test_render_3d.png
+│   │   ├── top_quilt/
+│   │   │   ├── export_mcraft/
+│   │   │   │   ├── top_quilt_cloud_diamond_ambientocclusion.png
+│   │   │   │   ├── top_quilt_cloud_diamond_basecolor.png
+│   │   │   │   ├── top_quilt_cloud_diamond_height.png
+│   │   │   │   ├── top_quilt_cloud_diamond_metallic.png
+│   │   │   │   ├── top_quilt_cloud_diamond_normal.png
+│   │   │   │   └── top_quilt_cloud_diamond_roughness.png
+│   │   │   ├── masks/
+│   │   │   │   ├── cloud_mask_2048.png
+│   │   │   │   ├── composite_height_2048.png
+│   │   │   │   ├── height_2x2_tile_check.png
+│   │   │   │   ├── macro_diamond_mask_2048.png
+│   │   │   │   ├── puffy_cloud_vector.svg
+│   │   │   │   ├── raster_cloud_cloud_mask.png
+│   │   │   │   └── stitch_mask_2048.png
+│   │   │   ├── resources/
+│   │   │   │   └── cloud_svg-17fea8a14474f364.svg
+│   │   │   ├── build_mcraft.json
+│   │   │   ├── raster_cloud.sbs
+│   │   │   ├── test_render_ortho_4k.png
+│   │   │   ├── test_render_plane.png
+│   │   │   ├── top_quilt_cloud_diamond.mcmat
+│   │   │   ├── top_quilt_cloud_diamond.mcraft
+│   │   │   ├── top_quilt_cloud_diamond.sbs
+│   │   │   └── top_quilt_cloud_diamond.tcraft
+│   │   └── craft_bed_runner_and_rug.py
+│   ├── logos/
+│   │   ├── .gitkeep
+│   │   ├── puffy_cloud_vector.svg
+│   │   ├── Puffy_Logo_0.svg
+│   │   └── Puffy_Logo_3.svg
+│   ├── raw_badges/
+│   │   ├── badge_1.png
+│   │   ├── best_mattres_2025-1.png
+│   │   ├── best_mattres_2025.png
+│   │   ├── best_mattres_2026-1.png
+│   │   ├── best_mattres_2026-2.png
+│   │   ├── best_mattres_2026.png
+│   │   ├── best_mattres_2027-1.png
+│   │   ├── best_mattres_2027-2.png
+│   │   ├── best_mattres_2027-3.png
+│   │   └── best_mattres_2027.png
+│   ├── raw_mattress/
+│   │   ├── unmapped/
+│   │   │   ├── imgi_107_9xwRkfKWLvu2jsqaoW7kgQ.png
+│   │   │   ├── imgi_108_9xwRkfKWLvu2jsqaoW7kgQ.png
+│   │   │   ├── imgi_117_8L_p1CRgrHt2Kvq-apxkug.png
+│   │   │   ├── imgi_118_8L_p1CRgrHt2Kvq-apxkug.png
+│   │   │   ├── imgi_119_9Z2Tc-vdFQV9CiLDvLGkNj.png
+│   │   │   ├── imgi_120_as-OFckax5Q8HWKGOfO4JR.png
+│   │   │   ├── imgi_121_bbw7cEC8wNnaaG7yeIo_Hj.png
+│   │   │   ├── imgi_122_bbw7cEC8wNnaaG7yeIo_Hj.png
+│   │   │   ├── imgi_123_aeLricKPVtw2DVckv7h4sj.png
+│   │   │   ├── imgi_124_84ltM11LVvOe7ATSC1Cks2.png
+│   │   │   ├── imgi_161_aHWtGbxwWTS2PIk1fG7kqa.png
+│   │   │   ├── imgi_162_aHWtGbxwWTS2PIk1fG7kqa.png
+│   │   │   ├── imgi_163_arx8FDl7CZh3QLyM1So4ox.png
+│   │   │   ├── imgi_164_9oPT2MW5SU3a3D9faBm4QH.png
+│   │   │   ├── imgi_169_bijxfx9-T8ifsqXKKMc_jW.png
+│   │   │   ├── imgi_170_bijxfx9-T8ifsqXKKMc_jW.png
+│   │   │   ├── imgi_171_8X0un0Ifd322rQ9hSvl_1l.png
+│   │   │   ├── imgi_172_aaMlgIAwOfDduaL1kAhkNJ.png
+│   │   │   ├── imgi_21_av_66a1LiKCdGxvwhcmOVg.-
+│   │   │   ├── imgi_29_8Xk5wJgQLqY8hL32aTH_c_.png
+│   │   │   ├── imgi_30_aBN6NNbQ6Xu3kGvduaQOk4.png
+│   │   │   ├── imgi_31_9mu65xjnuVQ7MW5dqfP_pD.png
+│   │   │   ├── imgi_32_9mu65xjnuVQ7MW5dqfP_pD.png
+│   │   │   ├── imgi_33_aITLyCXhlf6coMAJUDTko7.png
+│   │   │   ├── imgi_60_aRMQf4hZZHuaQOVJmz4O_a.png
+│   │   │   ├── imgi_61_aRMQf4hZZHuaQOVJmz4O_a.png
+│   │   │   ├── imgi_62_b1LrCd3VaIM2dqmWZLRkx8.png
+│   │   │   ├── imgi_63_bKGTh5XTnNpbJyhYs2949O.png
+│   │   │   ├── imgi_64_bPIEyU5eMyFfgJtACsOkHP.png
+│   │   │   ├── imgi_65_bPIEyU5eMyFfgJtACsOkHP.png
+│   │   │   ├── imgi_66_a6jXzQPzZaEbfuev0QWOLw.png
+│   │   │   ├── imgi_67_8V9MA5xjpYI6oNovqGH_zo.png
+│   │   │   ├── imgi_70_aekyyTR2aG0e-uo0Z7vkk7.png
+│   │   │   ├── imgi_79_bHLCZTRPIB0euA65x9xkl1.png
+│   │   │   ├── imgi_84_amAEKTzTXwx7MF_ZL2U_ch.png
+│   │   │   ├── imgi_85_amAEKTzTXwx7MF_ZL2U_ch.png
+│   │   │   ├── imgi_86_bNIt6cAAIqM5UpnCXe74C_.png
+│   │   │   ├── imgi_87_9fnvqQp_gfycM7aqXAL4R9.png
+│   │   │   ├── imgi_92_a8n1phsMLH096jcBzei_Ei.png
+│   │   │   └── imgi_93_a8n1phsMLH096jcBzei_Ei.png
+│   │   ├── .gitkeep
+│   │   └── pomelli_mapping.json
+│   ├── asset_registry.json
+│   ├── catalog_manifest.json
+│   └── manifest.json
+├── assets_raw/
+│   ├── furniture/
+│   │   ├── bedside_table/
+│   │   │   ├── textures/
+│   │   │   │   ├── lambert1_baseColor.png
+│   │   │   │   ├── lambert1_emissive.png
+│   │   │   │   ├── lambert1_metallicRoughness.png
+│   │   │   │   └── lambert1_normal.png
+│   │   │   ├── license.txt
+│   │   │   ├── scene.bin
+│   │   │   └── scene.gltf
+│   │   ├── bourbon_bedside_table_black/
+│   │   │   ├── textures/
+│   │   │   │   ├── BLACK_baseColor.jpeg
+│   │   │   │   ├── BLACK_metallicRoughness.png
+│   │   │   │   └── FLOOR_baseColor.png
+│   │   │   ├── license.txt
+│   │   │   ├── scene.bin
+│   │   │   └── scene.gltf
+│   │   ├── fern_02_4k.gltf/
+│   │   │   ├── textures/
+│   │   │   │   ├── fern_02_arm_4k.jpg
+│   │   │   │   ├── fern_02_diff_4k.jpg
+│   │   │   │   └── fern_02_nor_gl_4k.jpg
+│   │   │   ├── fern_02.bin
+│   │   │   └── fern_02_4k.gltf
+│   │   ├── industrial_nightstand/
+│   │   │   ├── textures/
+│   │   │   │   └── wire_224086086_baseColor.jpeg
+│   │   │   ├── license.txt
+│   │   │   ├── scene.bin
+│   │   │   └── scene.gltf
+│   │   ├── modern_wooden_cabinet_4k.gltf/
+│   │   │   ├── textures/
+│   │   │   │   ├── modern_wooden_cabinet_arm_4k.jpg
+│   │   │   │   ├── modern_wooden_cabinet_diff_4k.jpg
+│   │   │   │   └── modern_wooden_cabinet_nor_gl_4k.jpg
+│   │   │   ├── modern_wooden_cabinet.bin
+│   │   │   └── modern_wooden_cabinet_4k.gltf
+│   │   ├── tree_small_02_4k.gltf/
+│   │   │   ├── textures/
+│   │   │   │   ├── tree_small_02_arm_4k.jpg
+│   │   │   │   ├── tree_small_02_branch_arm_4k.jpg
+│   │   │   │   ├── tree_small_02_branch_diff_4k.jpg
+│   │   │   │   ├── tree_small_02_branch_nor_gl_4k.jpg
+│   │   │   │   ├── tree_small_02_diff_4k.jpg
+│   │   │   │   ├── tree_small_02_leaves_arm_4k.jpg
+│   │   │   │   ├── tree_small_02_leaves_diff_4k.jpg
+│   │   │   │   ├── tree_small_02_leaves_nor_gl_4k.jpg
+│   │   │   │   └── tree_small_02_nor_gl_4k.jpg
+│   │   │   ├── tree_small_02.bin
+│   │   │   └── tree_small_02_4k.gltf
+│   │   ├── bedside_table (1).zip
+│   │   ├── bedside_table.zip
+│   │   ├── bourbon_bedside_table_black.zip
+│   │   ├── fern_02_4k.gltf.zip
+│   │   ├── industrial_nightstand.zip
+│   │   ├── modern_coffee_table_01_4k.gltf.zip
+│   │   └── modern_wooden_cabinet_4k.gltf.zip
+│   └── PUFFY WEBAPP VIDEO.mov
+├── config/
+│   ├── schemas/
+│   │   ├── asset_registry.schema.json
+│   │   ├── asset_taxonomy.schema.json
+│   │   ├── banner_task.schema.json
+│   │   ├── cutout_metadata.schema.json
+│   │   ├── pdp_product.schema.json
+│   │   └── remotion_props.schema.json
+│   └── brand_tokens.json
+├── docs/
+│   ├── # System Audit: UI Menus, Floating Contr.md
+│   ├── CENTRALIZED_ASSET_VAULT_PIPELINE_PROTOCOL.md
+│   ├── RUNBOOK_HOTFIXES.md
+│   ├── ui-rules.md
+│   └── 🛡️ THE BULLETPROOF UI DOCK PROTOCOL
+├── pipelines/
+│   ├── banner_engine/
+│   │   ├── assets/
+│   │   │   ├── shadowed/
+│   │   │   │   ├── cutout_angle45_1200x720_candidate_shadowed.png
+│   │   │   │   └── cutout_angle45_1200x720_shadowed.png
+│   │   │   ├── puffy_lux_shadowed.png
+│   │   │   ├── test_bed_4leg_shadowed.png
+│   │   │   └── test_mattress_on_bed_shadowed.png
+│   │   ├── render.mjs
+│   │   └── sample_task.json
+│   ├── common/
+│   │   └── asset_resolver.mjs
+│   ├── n8n/
+│   │   └── .gitkeep
+│   └── remotion/
+│       ├── src/
+│       │   ├── assets.d.ts
+│       │   ├── index.ts
+│       │   ├── PuffyHeroComposition.tsx
+│       │   └── Root.tsx
+│       ├── .gitkeep
+│       ├── package-lock.json
+│       ├── package.json
+│       ├── remotion.config.ts
+│       ├── sample_props.json
+│       └── tsconfig.json
+├── public/
+│   └── assets/
+│       └── video/
+│           ├── puffy-cinematic-tour-1796213081081.webm
+│           └── puffy-cinematic-tour-1796213511885.webm
+├── scripts/
+│   ├── lib/
+│   │   └── auth.ts
+│   ├── badge_banner_compositor.py
+│   ├── curate_and_map_catalog.py
+│   ├── deployment-audit.sh
+│   ├── generate_badge_normal_maps.py
+│   ├── generate_mock_assets.py
+│   ├── generate_puffy_cloud_badge_mask.py
+│   ├── generate_puffy_lux_badge_mask.py
+│   ├── generate_repo_tree.py
+│   ├── generate_sidewall_strip.py
+│   ├── generate_top_quilt_height.py
+│   ├── grid_normalizer.py
+│   ├── index_catalog.mjs
+│   ├── install_git_hooks.sh
+│   ├── parse_pomelli_catalog.py
+│   ├── run_ceiling_cloud_smoke_test.ts
+│   ├── run_karesansui_smoke_test.ts
+│   ├── run_midcentury_wall_snapshot.ts
+│   ├── run_pendant_smoke_test.ts
+│   ├── run_pipeline.py
+│   ├── run_runner_shadow_snapshots.ts
+│   ├── run_walls_snapshots.ts
+│   ├── scrape_pomelli.ts
+│   ├── secret-audit.sh
+│   ├── shadow_engine.py
+│   ├── sync_github.ts
+│   ├── sync_registry.mjs
+│   ├── test-configurator-states.ts
+│   ├── test-curated-pairings.ts
+│   ├── test-environment-runner-palettes.ts
+│   ├── test-kyoto-bed-frame.ts
+│   ├── test_candidate_asset.sh
+│   ├── test_composite_bed.py
+│   └── verify-bedroom-gltf.js
+├── shared_assets/
+│   └── lego/
+│       ├── components/
+│       │   ├── badge_royal_embroidered_v1/
+│       │   │   ├── 01_baseColor.png
+│       │   │   ├── 02_normal.png
+│       │   │   ├── 03_roughness.png
+│       │   │   ├── 04_height.png
+│       │   │   ├── 05_ambientOcclusion.png
+│       │   │   └── 06_beauty_render_4k.png
+│       │   ├── bed_runner/
+│       │   │   └── bed_runner_chenille_woven_v1/
+│       │   │       ├── 01_baseColor.webp
+│       │   │       ├── 02_normal.png
+│       │   │       ├── 03_roughness.webp
+│       │   │       ├── 04_alpha.png
+│       │   │       └── 05_ambientOcclusion.webp
+│       │   ├── rug/
+│       │   │   └── rug_natural_jute_loop_v1/
+│       │   │       ├── 01_baseColor.webp
+│       │   │       ├── 02_normal.png
+│       │   │       ├── 03_roughness.webp
+│       │   │       └── 05_ambientOcclusion.webp
+│       │   ├── sidewall_strip/
+│       │   │   ├── 01_baseColor.webp
+│       │   │   ├── 02_normal.webp
+│       │   │   ├── 03_roughness.webp
+│       │   │   ├── 05_ambientOcclusion.webp
+│       │   │   └── 07_sheenColor.webp
+│       │   ├── sidewall_strip_v1/
+│       │   │   ├── 01_baseColor.png
+│       │   │   ├── 02_normal.png
+│       │   │   ├── 03_roughness.png
+│       │   │   ├── 04_height.png
+│       │   │   ├── 05_ambientOcclusion.png
+│       │   │   └── 06_beauty_render_4k.png
+│       │   └── top_quilt_cloud_diamond_v1/
+│       │       ├── 01_baseColor.png
+│       │       ├── 02_normal.png
+│       │       ├── 03_roughness.png
+│       │       ├── 04_height.png
+│       │       ├── 05_ambientOcclusion.png
+│       │       └── 06_beauty_render_4k.png
+│       └── REGISTRY.json
+├── test_artifacts/
+│   ├── test_dock_01_bare_mattress_no_runner.png
+│   ├── test_dock_02_standard_runner_2pillows.png
+│   ├── test_dock_03_luxury_4pillows.png
+│   ├── test_dock_04_ui_hud_expanded.png
+│   ├── test_dock_runner_OFF.png
+│   └── test_dock_runner_ON_default.png
+├── webapp/
+│   ├── public/
+│   │   ├── assets/
+│   │   │   ├── 3d/
+│   │   │   │   ├── aistudio/
+│   │   │   │   │   ├── cu__u_ma__u_5384ba08.jpg
+│   │   │   │   │   ├── cutout_angle45_1200x720_b3e73498.png
+│   │   │   │   │   ├── Screenshot_2026-11-15_at_3.26.35_AM_94c66147.png
+│   │   │   │   │   ├── Screenshot_2026-11-15_at_3.26.59_AM_f63fa125.png
+│   │   │   │   │   ├── Screenshot_2026-11-15_at_3.27.07_AM_f4c2f847.png
+│   │   │   │   │   ├── Screenshot_2026-11-15_at_3.27.15_AM_c278943a.png
+│   │   │   │   │   ├── Screenshot_2026-11-15_at_3.27.22_AM_1f7d4aac.png
+│   │   │   │   │   ├── Screenshot_2026-11-15_at_3.27.28_AM_376ad968.png
+│   │   │   │   │   ├── Screenshot_2026-11-15_at_3.27.34_AM_d4e54ec8.png
+│   │   │   │   │   ├── Screenshot_2026-11-15_at_3.27.39_AM_2f52f46e.png
+│   │   │   │   │   ├── Screenshot_2026-11-15_at_3.27.45_AM_b35c0fe3.png
+│   │   │   │   │   └── Screenshot_2026-11-15_at_3.27.50_AM_22633f06.png
+│   │   │   │   ├── textures/
+│   │   │   │   │   └── studio_soft_sanctuary_512.hdr
+│   │   │   │   └── studio_soft_sanctuary_512.hdr
+│   │   │   ├── art/
+│   │   │   │   ├── Japandi Sanctuary.svg
+│   │   │   │   ├── Japandi Sanctuary.webp
+│   │   │   │   ├── japandi-sanctuary.webp
+│   │   │   │   ├── Mid-Century.svg
+│   │   │   │   ├── mid-century.webp
+│   │   │   │   ├── Nordic Coastal.svg
+│   │   │   │   ├── Nordic Coastal.webp
+│   │   │   │   ├── nordic-coastal.webp
+│   │   │   │   ├── Urban Loft.svg
+│   │   │   │   ├── Urban Loft.webp
+│   │   │   │   └── urban-loft.webp
+│   │   │   ├── bedroom model/
+│   │   │   │   └── modern_bedroom/
+│   │   │   │       ├── textures/
+│   │   │   │       │   ├── BedFrame_baseColor.png
+│   │   │   │       │   ├── BedFrame_normal.png
+│   │   │   │       │   ├── Carpet_baseColor.png
+│   │   │   │       │   ├── Carpet_metallicRoughness.png
+│   │   │   │       │   ├── Carpet_normal.png
+│   │   │   │       │   ├── Chair_baseColor.png
+│   │   │   │       │   ├── Chair_metallicRoughness.png
+│   │   │   │       │   ├── Chair_normal.png
+│   │   │   │       │   ├── Duvet_baseColor.jpeg
+│   │   │   │       │   ├── Duvet_normal.png
+│   │   │   │       │   ├── EndLamps_baseColor.png
+│   │   │   │       │   ├── EndLamps_metallicRoughness.png
+│   │   │   │       │   ├── EndLamps_normal.png
+│   │   │   │       │   ├── EndTables_baseColor.png
+│   │   │   │       │   ├── EndTables_metallicRoughness.png
+│   │   │   │       │   ├── EndTables_normal.png
+│   │   │   │       │   ├── Meshes_baseColor.png
+│   │   │   │       │   ├── Meshes_normal.png
+│   │   │   │       │   ├── Painting_baseColor.png
+│   │   │   │       │   ├── Painting_metallicRoughness.png
+│   │   │   │       │   ├── Painting_normal.png
+│   │   │   │       │   ├── Pillows_baseColor.png
+│   │   │   │       │   ├── Pillows_metallicRoughness.png
+│   │   │   │       │   ├── Pillows_normal.png
+│   │   │   │       │   ├── Structure_baseColor.png
+│   │   │   │       │   └── Structure_normal.png
+│   │   │   │       ├── license.txt
+│   │   │   │       ├── scene.bin
+│   │   │   │       └── scene.gltf
+│   │   │   ├── brand/
+│   │   │   │   ├── puffy_logo_black.svg
+│   │   │   │   └── puffy_logo_white.svg
+│   │   │   ├── branding/
+│   │   │   │   ├── badge_cloud.png
+│   │   │   │   ├── badge_lux.png
+│   │   │   │   └── badge_royal.png
+│   │   │   ├── furniture/
+│   │   │   │   └── bedside_table (1)/
+│   │   │   │       ├── textures/
+│   │   │   │       │   ├── Book2_baseColor.jpeg
+│   │   │   │       │   ├── Book_baseColor.jpeg
+│   │   │   │       │   ├── wallpaper_All_baseColor.jpeg
+│   │   │   │       │   └── weng_baseColor.jpeg
+│   │   │   │       ├── license.txt
+│   │   │   │       ├── scene.bin
+│   │   │   │       └── scene.gltf
+│   │   │   └── lego/
+│   │   │       └── badges/
+│   │   │           ├── puffy_cloud_badge_mask.png
+│   │   │           ├── puffy_cloud_badge_normal.png
+│   │   │           ├── puffy_lux_badge_mask.png
+│   │   │           └── puffy_lux_badge_normal.png
+│   │   ├── banners/
+│   │   │   ├── lifestyle_test_1080x1350.png
+│   │   │   ├── lifestyle_test_1080x1920.png
+│   │   │   ├── lifestyle_test_1200x628.png
+│   │   │   ├── puffy-cloud-sanctuary-2026_1080x1080.png
+│   │   │   ├── puffy-cloud-sanctuary-2026_1080x1920.png
+│   │   │   └── puffy-cloud-sanctuary-2026_1440x900.png
+│   │   ├── shared_assets/
+│   │   │   ├── bedding/
+│   │   │   │   └── puffy_pillow/
+│   │   │   │       ├── 01_baseColor.webp
+│   │   │   │       ├── 02_normal.webp
+│   │   │   │       ├── 03_roughness.webp
+│   │   │   │       └── 04_ao.webp
+│   │   │   └── lego/
+│   │   │       └── components/
+│   │   │           ├── bed_runner/
+│   │   │           │   └── bed_runner_chenille_woven_v1/
+│   │   │           │       ├── 01_baseColor.webp
+│   │   │           │       ├── 02_normal.png
+│   │   │           │       ├── 03_roughness.webp
+│   │   │           │       ├── 04_alpha.png
+│   │   │           │       └── 05_ambientOcclusion.webp
+│   │   │           └── rug/
+│   │   │               └── rug_natural_jute_loop_v1/
+│   │   │                   ├── 01_baseColor.webp
+│   │   │                   ├── 02_normal.png
+│   │   │                   ├── 03_roughness.webp
+│   │   │                   └── 05_ambientOcclusion.webp
+│   │   └── textures/
+│   │       ├── badge/
+│   │       │   ├── 01_baseColor.png
+│   │       │   ├── 02_normal.png
+│   │       │   ├── 03_roughness.png
+│   │       │   ├── 04_height.png
+│   │       │   ├── 05_ambientOcclusion.png
+│   │       │   └── 06_beauty_render_4k.png
+│   │       ├── quilt/
+│   │       │   ├── 01_baseColor.png
+│   │       │   ├── 02_normal.png
+│   │       │   ├── 02_normal.webp
+│   │       │   ├── 03_roughness.png
+│   │       │   ├── 04_height.png
+│   │       │   ├── 05_ambientOcclusion.png
+│   │       │   ├── 05_ambientOcclusion.webp
+│   │       │   └── 06_beauty_render_4k.png
+│   │       ├── sidewall/
+│   │       │   ├── 01_baseColor.webp
+│   │       │   ├── 02_normal.webp
+│   │       │   ├── 03_roughness.webp
+│   │       │   ├── 05_ambientOcclusion.png
+│   │       │   ├── 05_ambientOcclusion.webp
+│   │       │   ├── 06_beauty_render_4k.png
+│   │       │   ├── 07_sheenColor.png
+│   │       │   └── 07_sheenColor.webp
+│   │       └── top_quilt/
+│   │           ├── 01_baseColor.png
+│   │           ├── 02_normal.png
+│   │           ├── 03_roughness.png
+│   │           ├── 04_height.png
+│   │           ├── 05_ambientOcclusion.png
+│   │           └── 06_beauty_render_4k.png
+│   ├── scripts/
+│   │   ├── verify-auto-docking.ts
+│   │   ├── verify-bed-assembly.ts
+│   │   ├── verify-bedroom-gltf.mjs
+│   │   ├── verify-runner-fit.ts
+│   │   └── verify-two-pass-capture.ts
+│   ├── src/
+│   │   ├── archive/
+│   │   │   └── StudioShotModal.tsx
+│   │   ├── brand/
+│   │   │   ├── components/
+│   │   │   │   ├── activeBrand.ts
+│   │   │   │   ├── BrandLogo.tsx
+│   │   │   │   └── PillBadge.tsx
+│   │   │   ├── tokens/
+│   │   │   │   ├── colors.ts
+│   │   │   │   ├── index.ts
+│   │   │   │   ├── rules.ts
+│   │   │   │   └── typography.ts
+│   │   │   └── activeBrand.ts
+│   │   ├── components/
+│   │   │   ├── banner/
+│   │   │   │   ├── BannerStudio.css
+│   │   │   │   └── BannerStudio.tsx
+│   │   │   ├── canvas/
+│   │   │   │   ├── bedroom/
+│   │   │   │   │   ├── components/
+│   │   │   │   │   │   ├── courtyard/
+│   │   │   │   │   │   │   ├── CourtyardTerrace.tsx
+│   │   │   │   │   │   │   ├── CourtyardWall.tsx
+│   │   │   │   │   │   │   ├── FlushZenGardenRig.tsx
+│   │   │   │   │   │   │   ├── KaresansuiSandBed.tsx
+│   │   │   │   │   │   │   ├── TrailingVinesRig.tsx
+│   │   │   │   │   │   │   └── ZenMoonMirror.tsx
+│   │   │   │   │   │   ├── AccentPillows.tsx
+│   │   │   │   │   │   ├── BedroomRoomSwitcher.tsx
+│   │   │   │   │   │   ├── BedroomWalls.tsx
+│   │   │   │   │   │   ├── BedsideArtBook.tsx
+│   │   │   │   │   │   ├── BedThrowBlanket.tsx
+│   │   │   │   │   │   ├── HardwoodFloor.tsx
+│   │   │   │   │   │   ├── ModernPendantCluster.tsx
+│   │   │   │   │   │   ├── PlushAreaRug.tsx
+│   │   │   │   │   │   ├── PuffyBedFrame.tsx
+│   │   │   │   │   │   ├── PuffyBedRunner.tsx
+│   │   │   │   │   │   ├── PuffyCloudCeilingLight.tsx
+│   │   │   │   │   │   ├── PuffyHeadboard.tsx
+│   │   │   │   │   │   ├── PuffyMattress.tsx
+│   │   │   │   │   │   ├── PuffyPillowPair.tsx
+│   │   │   │   │   │   ├── RoomBoundary.tsx
+│   │   │   │   │   │   ├── SceneCaptureDock.css
+│   │   │   │   │   │   ├── SceneCaptureDock.tsx
+│   │   │   │   │   │   ├── StudioPromptInput.tsx
+│   │   │   │   │   │   ├── WallSconces.tsx
+│   │   │   │   │   │   └── WindowCurtainWall.tsx
+│   │   │   │   │   ├── BedroomRegistry.ts
+│   │   │   │   │   └── BedroomSanctuaryScene.tsx
+│   │   │   │   └── puffy-hero-3d/
+│   │   │   │       ├── modules/
+│   │   │   │       │   ├── ClassicBedroomModule.ts
+│   │   │   │       │   ├── MattressAnatomy.ts
+│   │   │   │       │   └── ModernGltfBedroomModule.ts
+│   │   │   │       ├── dawnLensFlare.ts
+│   │   │   │       ├── FloatingWoolPad.ts
+│   │   │   │       ├── GroundMistLayer.ts
+│   │   │   │       ├── HeroCloudletGuide.ts
+│   │   │   │       ├── IntroSequence.ts
+│   │   │   │       ├── LayerCutawayPreview3D.tsx
+│   │   │   │       ├── MattressAnatomy.ts
+│   │   │   │       ├── mattressPresets.ts
+│   │   │   │       ├── MeadowTerrain.ts
+│   │   │   │       ├── PuffyFloatingHero3D.css
+│   │   │   │       ├── PuffyFloatingHero3D.tsx
+│   │   │   │       ├── puffyLayersData.ts
+│   │   │   │       ├── SheepFlockEngine.ts
+│   │   │   │       ├── types.ts
+│   │   │   │       └── WoolMeadowSceneModule.ts
+│   │   │   ├── sections/
+│   │   │   │   └── HeroSplitSection.tsx
+│   │   │   ├── showroom/
+│   │   │   │   ├── ShowroomGallery2D.css
+│   │   │   │   ├── ShowroomGallery2D.tsx
+│   │   │   │   ├── ShowroomHeader.css
+│   │   │   │   └── ShowroomHeader.tsx
+│   │   │   ├── ui/
+│   │   │   │   ├── BedroomConfiguratorDock.css
+│   │   │   │   ├── BedroomConfiguratorDock.tsx
+│   │   │   │   └── SceneCaptureDock.tsx
+│   │   │   ├── AnnouncementBar.tsx
+│   │   │   ├── HeroGallery.tsx
+│   │   │   ├── MattressLayersAccordion.tsx
+│   │   │   ├── ProductConfigurator.tsx
+│   │   │   ├── StickyMobileCTA.tsx
+│   │   │   └── TrustProofRibbon.tsx
+│   │   ├── config/
+│   │   │   ├── bedroomRooms.config.ts
+│   │   │   ├── brand.config.ts
+│   │   │   └── brandConfig.ts
+│   │   ├── data/
+│   │   │   └── mock_pdp_puffy_lux.json
+│   │   ├── hooks/
+│   │   │   └── useSceneCapture.ts
+│   │   ├── i18n/
+│   │   │   ├── LanguageContext.tsx
+│   │   │   └── translations.ts
+│   │   ├── schemas/
+│   │   │   └── aiStudioShot.schema.ts
+│   │   ├── services/
+│   │   │   └── compositeStudioShot.ts
+│   │   ├── store/
+│   │   │   ├── useBannerStore.ts
+│   │   │   ├── useBedroomConfigStore.ts
+│   │   │   └── useShowroomViewStore.ts
+│   │   ├── test/
+│   │   │   ├── ceiling_cloud_snapshot_client.ts
+│   │   │   ├── configurator_states_snapshot_client.tsx
+│   │   │   ├── hero_cloudlet_snapshot_client.ts
+│   │   │   ├── karesansui_snapshot_client.ts
+│   │   │   ├── midcentury_vertical_wall_snapshot_client.ts
+│   │   │   ├── pendant_snapshot_client.ts
+│   │   │   ├── runner_shadow_snapshot_client.ts
+│   │   │   └── walls_snapshot_client.ts
+│   │   ├── types/
+│   │   │   ├── pdp.ts
+│   │   │   └── studioPrompt.types.ts
+│   │   ├── utils/
+│   │   │   └── webglPerf.ts
+│   │   ├── App.tsx
+│   │   ├── index.css
+│   │   ├── main.tsx
+│   │   └── vite-env.d.ts
+│   ├── .gitkeep
+│   ├── index.html
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── tsconfig.tsbuildinfo
+│   ├── vite.config.ts
+│   └── wrangler.jsonc
+├── .gitignore
+├── AGENT.md
+├── auth_cookies.json
+├── package-lock.json
+├── package.json
+├── README.md
+├── STATE.json
+├── TREE.txt
+├── tsconfig.json
+├── ui-rules.md
+└── wrangler.jsonc
