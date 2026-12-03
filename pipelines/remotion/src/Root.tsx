@@ -6,6 +6,9 @@ import {
   PuffyHeroComposition,
   type PuffyRemotionProps,
 } from "./PuffyHeroComposition";
+import { Act01WoolMeadowStage } from "./scenes/Act01WoolMeadowStage";
+import { Act01MasterDraft } from "./scenes/Act01MasterDraft";
+import { Act00StudioStage } from "./components/studio/Act00StudioStage";
 
 const FPS = 30;
 const DEFAULT_FRAMES = remotionPropsSchema.properties.durationInFrames.default ?? 300;
@@ -44,6 +47,38 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           ...baseProps,
           aspectRatio: "9:16",
+        }}
+      />
+      <Composition
+        id="Act01WoolMeadowStage"
+        component={Act01WoolMeadowStage}
+        durationInFrames={345}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Act01MasterDraft"
+        component={Act01MasterDraft}
+        durationInFrames={810}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="TestStudioStage"
+        component={Act00StudioStage}
+        durationInFrames={90}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          model: "lux",
+          showDirtyBackdrop: true,
+          backdropWipeProgress: 0,
+          baseBackground: "#FFFFFF",
+          showShadow: true,
+          shadowMode: "contact",
         }}
       />
     </>

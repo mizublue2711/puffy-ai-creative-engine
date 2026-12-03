@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="48" viewBox="0 0 380 48" fill="none">
+  <defs>
+    <filter id="cyanGlow" x="-20%" y="-40%" width="140%" height="180%">
+      <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#00E5FF" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g id="btn-delete" transform="translate(4, 6)">
+    <rect x="0.75" y="0.75" width="126.5" height="34.5" rx="8" fill="rgba(15, 23, 42, 0.72)" stroke="#64748B" stroke-width="1.5"/>
+    <text x="64" y="22" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">[ 🗑️ Delete ]</text>
+  </g>
+  <g id="btn-enter-to-dream" transform="translate(148, 6)" filter="url(#cyanGlow)">
+    <rect x="0.75" y="0.75" width="222.5" height="34.5" rx="8" fill="rgba(6, 122, 87, 0.25)" stroke="#00E5FF" stroke-width="1.5"/>
+    <text x="112" y="22" text-anchor="middle" fill="#ECFEFF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">[ ✨ enter-to-dream ]</text>
+  </g>
+</svg>

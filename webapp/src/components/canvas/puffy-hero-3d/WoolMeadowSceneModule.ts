@@ -63,7 +63,7 @@ interface CameraPose {
   target: THREE.Vector3;
 }
 
-const CAMERA_PRESETS: Record<CameraAnglePreset, CameraPose> = {
+export const CAMERA_PRESETS: Record<CameraAnglePreset, CameraPose> = {
   // Wide FOV-60 Tiny Planet / Curved Horizon overview
   hero45: {
     position: new THREE.Vector3(3.65, 2.38, 4.85),
@@ -245,6 +245,7 @@ export class WoolMeadowSceneModule implements ISceneModule {
 
     // Multi-spectral GPU sprite-based optical lens flare attached to dawn sun position
     const dawnFlare = createDawnLensFlare(container);
+    dawnFlare.lensflare.name = 'DawnLensFlare';
     sunLight.add(dawnFlare.lensflare);
     this.dawnFlare = dawnFlare;
 
@@ -1120,6 +1121,37 @@ export class WoolMeadowSceneModule implements ISceneModule {
 
   public getActiveBadgeMesh(): THREE.Object3D | null {
     return this.floatingWoolPad?.getActiveBadgeMesh() ?? null;
+  }
+
+  /**
+   * Prepare the Wool Meadow scene in a deterministic hero45 (FOV 60) state
+   * for synchronous Multi-Pass Act 1 Layer Capture.
+   */
+  public prepareForAct1MultiPassCapture(): void {
+    if (!this.context) return;
+    if (this.currentEnvironment !== 'meadow') {
+      this.setEnvironmentMode('meadow');
+    }
+    this.skipIntroFlight();
+    if (this.isExploded) {
+      this.setExploded(false);
+    }
+    this.isTransitioningCamera = false;
+    this.activeCameraPreset = 'hero45';
+    const { camera } = this.context;
+    const pose = CAMERA_PRESETS.hero45;
+    camera.fov = 60;
+    camera.position.copy(pose.position);
+    this.cameraPosition.copy(pose.position);
+    this.targetCameraPos.copy(pose.position);
+    this.targetLookAt.copy(pose.target);
+    if (this.controls) {
+      this.controls.target.copy(pose.target);
+      this.controls.update();
+    }
+    camera.lookAt(pose.target);
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld(true);
   }
 
 

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "project_name": "puffy-ai-creative-engine",
-  "last_updated": "2026-12-02T08:00:00Z",
+  "last_updated": "2026-12-03T19:19:00+07:00",
   "active_task": {
     "task_id": "TASK-UI-POLISH-04",
     "description": "Consolidate bottom dock and localize UI to English",
@@ -21,5 +21,301 @@
   "lockdown_registry": {
     "mattress_core": "LOCKED (Cloud, Lux, Royal geometries frozen)",
     "tokens": "LOCKED (Brand Book tokens in config/brand_tokens.json)"
+  },
+  "act00_studio_stage": {
+    "status": "ACTIVE",
+    "preview_composition_id": "TestStudioStage",
+    "preview_spec": {
+      "durationInFrames": 90,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080
+    },
+    "components": {
+      "stage": "pipelines/remotion/src/components/studio/Act00StudioStage.tsx",
+      "shadow": "pipelines/remotion/src/components/studio/ProceduralContactShadow.tsx"
+    },
+    "props_interface": {
+      "model": "'cloud' | 'lux' | 'royal' (default: 'lux')",
+      "showDirtyBackdrop": "boolean (default: true)",
+      "backdropWipeProgress": "number 0..1 (default: 0, clipPath: inset(0 ${progress*100}% 0 0))",
+      "baseBackground": "string (default: '#FFFFFF', supports Warm Linen '#E5E3DF')",
+      "showShadow": "boolean (default: true)",
+      "shadowMode": "'contact' | 'glitch_drop' (default: 'contact')",
+      "shadowCustomOffsetY": "number (default: 0 for contact, +140 for glitch_drop)",
+      "mattressOffsetY": "number (default: 0)"
+    },
+    "layer_hierarchy": [
+      {
+        "layer": "LAYER_01_DIRTY_BACKDROP",
+        "zIndex": 1,
+        "wallColor": "#9CA3AF",
+        "floorColor": "#D1D5DB",
+        "horizonY": 340,
+        "horizonRule": "Placed at Y=340px (31.5%), strictly above mattress crown (~400-420px) for authentic floor contact"
+      },
+      {
+        "layer": "LAYER_02_SHADOW_PLATE",
+        "zIndex": 2,
+        "component": "ProceduralContactShadow",
+        "tiers": [
+          "core_contact (#050508)",
+          "ambient_occlusion (#0F1219)",
+          "directional_falloff (#1F2937)"
+        ]
+      },
+      {
+        "layer": "LAYER_03_CLEAN_MATTRESS",
+        "zIndex": 3,
+        "assets": {
+          "cloud": "pipelines/remotion/public/assets/act0/products/puffy_cloud_45deg_clean.png",
+          "lux": "pipelines/remotion/public/assets/act0/products/puffy_lux_45deg_clean.png",
+          "royal": "pipelines/remotion/public/assets/act0/products/puffy_royal_45deg_clean.png"
+        }
+      }
+    ]
+  },
+  "remotion_act0_completed": [
+    {
+      "task_id": "RENDER_3D_MATTRESS_HERO45_AND_SYNTHESIZE_RAW_PAIRS",
+      "status": "DONE",
+      "summary": "Exposed window.__PUFFY_ACT0_MODEL_CAPTURE__ in PuffyFloatingHero3D.tsx (CAMERA_PRESETS.hero45, FOV 60, frozen Y=0.52 equilibrium), built webapp/scripts/capture_act0_products.mjs, rendered 3 1920x1080 RGBA clean cutouts (cloud 10\", lux 12\", royal 14\") and 3 pixel-aligned dirty studio wall/floor pairs (horizonY=32%, #9CA3AF wall, #D1D5DB floor) into pipelines/remotion/public/assets/act0/products/."
+    },
+    {
+      "task_id": "BUILD_ACT00_DYNAMIC_3_LAYER_STUDIO_STAGE_MODULE",
+      "status": "DONE",
+      "summary": "Built ProceduralContactShadow.tsx (triple-tier SVG radial-gradient shadow supporting contact & glitch_drop modes) and Act00StudioStage.tsx (3-layer dynamic studio stage with Y=340px wall/floor seam above mattress crown, clip-path wipe to baseBackground, decoupled shadow, and independent mattressOffsetY), registered TestStudioStage (90f @ 30fps) in Root.tsx, and verified tsc --noEmit exit code 0."
+    }
+  ],
+  "remotion_act1_completed": [
+    {
+      "task_id": "ACT_01_MULTI_PASS_LAYER_CAPTURE_AND_REMOTION_STAGING",
+      "status": "DONE",
+      "summary": "Added executeMultiPassCapture() in SceneCaptureDock.tsx, captured 3 1920x1080 RGBA passes (meadow, sheep, mattress) to pipelines/remotion/public/assets/act1/, staged logo & 360 webm, built HudCalloutLine.tsx and act1_manifest.json."
+    },
+    {
+      "task_id": "ACT_01_STAGE_2_COMPOSE_2_5D_EXPLODED_STAGE",
+      "status": "DONE",
+      "summary": "Created pure-Remotion CSS 3D stage Act01WoolMeadowStage.tsx (300f @ 30fps, 4 phases, zero R3F), registered in Root.tsx, verified tsc --noEmit exit code 0."
+    }
+  ],
+  "staged_assets_and_motion_registry": {
+    "status": "DONE",
+    "updated_at": "2026-12-03T19:36:00+07:00",
+    "static_assets": {
+      "act0_ui": [
+        "pipelines/remotion/public/assets/act0/ui/badge_pass_green.svg",
+        "pipelines/remotion/public/assets/act0/ui/badge_error_red.svg",
+        "pipelines/remotion/public/assets/act0/ui/cursor_macos.svg",
+        "pipelines/remotion/public/assets/act0/ui/action_buttons.svg",
+        "pipelines/remotion/public/assets/act0/ui/btn_delete.svg",
+        "pipelines/remotion/public/assets/act0/ui/btn_enter_to_dream.svg"
+      ],
+      "act1_sky": [
+        "pipelines/remotion/public/assets/act1/pass00_dawn_sky.png"
+      ]
+    },
+    "motion_controllers": {
+      "reused": {
+        "MacCodeEditor": "pipelines/remotion/src/components/motion/MacCodeEditor.tsx",
+        "HudCalloutLine": "pipelines/remotion/src/components/motion/HudCalloutLine.tsx",
+        "DigitRoll": "pipelines/remotion/src/components/motion/DigitRoll.tsx",
+        "DustField": "pipelines/remotion/src/components/motion/DustField.tsx",
+        "SpotlightSweep": "pipelines/remotion/src/components/motion/SpotlightSweep.tsx",
+        "Act01WoolMeadowStage": "pipelines/remotion/src/scenes/Act01WoolMeadowStage.tsx"
+      },
+      "created": {
+        "PipelineFlowGraph": "pipelines/remotion/src/components/motion/PipelineFlowGraph.tsx",
+        "InteractiveCursorRig": "pipelines/remotion/src/components/motion/InteractiveCursorRig.tsx",
+        "RedMetricRuler": "pipelines/remotion/src/components/motion/RedMetricRuler.tsx",
+        "SymmetricalHookTypography": "pipelines/remotion/src/components/motion/SymmetricalHookTypography.tsx",
+        "UltramockCameraController": "pipelines/remotion/src/components/motion/UltramockCameraController.tsx",
+        "MacBookWorkspaceStage": "pipelines/remotion/src/components/studio/MacBookWorkspaceStage.tsx"
+      }
+    }
+  },
+  "ultramock_camera_choreography": {
+    "status": "ACTIVE",
+    "lens": { "fov": 24, "pushInFovRange": [24, 22.8], "type": "Telephoto (zero edge distortion)" },
+    "device_wrapper": "pipelines/remotion/src/components/studio/MacBookWorkspaceStage.tsx",
+    "locked_device": "pipelines/remotion/src/components/props-3d/MacBookPro3DStage.tsx (UNTOUCHED)",
+    "projection_method": "Synced R3F <Canvas> (FOV 24° -> 22.8°) + Screen-space CSS-3D live DOM overlay",
+    "dark_studio_environment": {
+      "studioBackdrop": "#0B0D11",
+      "wallGradient": "radial-gradient(ellipse at 50% 15%, #1F242D 0%, #0B0D11 75%)",
+      "ambientTone": "#11141A",
+      "overheadSpotlight": { "position": [0, 6.5, -0.5], "angleDeg": 38, "penumbra": 0.85, "intensity": 2.2, "color": "#F3F4F6" },
+      "screenAmbientBounce": { "position": [0, 0.4, 0.8], "intensity": 0.4, "color": "#00E5FF" },
+      "contactShadow": { "color": "rgba(0, 0, 0, 0.75)", "blurRadius": "16px", "spread": "2px", "offsetY": "-4px" }
+    },
+    "slow_push_in": {
+      "frameRange": [255, 290],
+      "fovRangeDeg": [24, 22.8],
+      "dollyDeltaZ": -0.18,
+      "targetDeltaY": 0.06
+    },
+    "focus_areas": {
+      "FOCUS_TRIGGER": { "x": 0.08, "y": 0.16, "width": 0.32, "height": 0.22 },
+      "FOCUS_ANOMALY": { "x": 0.38, "y": 0.4, "width": 0.52, "height": 0.5 },
+      "FOCUS_ANOMALY_HOLD": {
+        "x": 0.5,
+        "y": 0.52,
+        "width": 0.7,
+        "height": 0.55,
+        "frames": [210, 255],
+        "durationFrames": 45,
+        "narrativeRole": "Error First: +50.2cm decoupled shadow & Node 3 red anomaly hold"
+      },
+      "FOCUS_QUESTION_WITH_CONTEXT": {
+        "x": 0.5,
+        "y": 0.4,
+        "width": 0.78,
+        "height": 0.65,
+        "frames": [255, 340],
+        "durationFrames": 85,
+        "zeroDimming": true,
+        "narrativeRole": "Question Second: Variant B prompt with visible floating mattress beneath"
+      },
+      "FOCUS_DILEMMA_AND_DIVE": {
+        "x": 0.5,
+        "y": 0.75,
+        "width": 0.55,
+        "height": 0.35,
+        "frames": [340, 435],
+        "durationFrames": 95,
+        "deleteHesitationFrames": 36,
+        "clickFrame": 395,
+        "zMeters": [1.2, 0.01],
+        "narrativeRole": "Choice Third: 1.20s Delete hesitation -> Enter click f395 -> Macro Dive"
+      }
+    },
+    "macro_dive": {
+      "triggerFrame": 395,
+      "handoffFrame": 435,
+      "zRangeMeters": [1.2, 0.01],
+      "easing": "easeInExpo"
+    }
+  },
+  "act01_master_draft": {
+    "status": "ACTIVE",
+    "composition_id": "Act01MasterDraft",
+    "scene_file": "pipelines/remotion/src/scenes/Act01MasterDraft.tsx",
+    "pacing_protocol": "Hold to Read, Dash to Travel (Choice B)",
+    "spec": {
+      "durationInFrames": 810,
+      "durationSeconds": 27.0,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080
+    },
+    "pipeline_canvas_810": {
+      "backdrop": "#0B0D11",
+      "gridPattern": "static-cached SVG dot-grid (32px, translateZ(0), zero Moire flicker)",
+      "stabilityFlags": {
+        "clampedInterpolations": true,
+        "integerPixelTransforms": true,
+        "movingCardBackdropBlur": false,
+        "gpuLayerPromotion": "willChange: transform, backfaceVisibility: hidden"
+      },
+      "beat0HeaderTypography": {
+        "mode": "KINETIC_SLAM",
+        "fontSizePx": 170,
+        "fontWeight": 900,
+        "lineHeight": 0.9,
+        "letterSpacing": "0.06em",
+        "textTransform": "uppercase",
+        "slamScaleCurve": "2.1 -> 1.0 -> 0.98 (bezier 0.16, 1, 0.3, 1)",
+        "blurSnapPx": "18 -> 0",
+        "impactRumbleFrame": 3,
+        "questionMarkSizePx": 130,
+        "questionMarkColor": "#00E5FF",
+        "triggerButton": { "widthPx": 680, "heightPx": 128, "fontSizePx": 58, "fontFamily": "Space Grotesk / Syne" },
+        "chunks": [
+          { "id": "CHUNK_1", "lines": ["WHAT", "HAPPENS"], "frames": [0, 15] },
+          { "id": "CHUNK_2", "lines": ["IN THE", "MILLISECOND"], "frames": [15, 30] },
+          { "id": "CHUNK_3", "lines": ["AFTER", "YOU HIT"], "frames": [30, 45] },
+          { "id": "CHUNK_4_FINALE", "text": "[⚡ TRIGGER] ?", "frames": [45, 76] }
+        ]
+      },
+      "mattressCardScale": "1.68 (75%-80% viewport fill, objectFit: contain)",
+      "spatialZones": {
+        "zoneA_opening_curtain": { "x": -2400, "y": 0, "zoom": 0.9 },
+        "zoneB_pipeline_matrix": { "x": 0, "y": 0, "overviewZoom": 0.96, "overviewDwellFrames": [110, 140], "masterRepo": { "x": -460, "y": 0, "zoom": 1.46 } },
+        "zoneC_anomaly_and_meta_choice": { "x": 380, "y": 420, "cameraCenter": [420, 395], "zoom": 1.04 }
+      },
+      "tracks": [
+        { "id": "track1_cloud", "y": -220, "startFrame": 160, "endFrame": 225, "dollyX": [-80, 500], "zoom": 1.48 },
+        { "id": "track2_royal", "y": 0, "startFrame": 225, "endFrame": 290, "dollyX": [-80, 500], "zoom": 1.48 },
+        { "id": "track3_lux", "y": 220, "startFrame": 290, "faultFrame": 312, "anomalyFocus": [520, 285], "zoom": 1.22 }
+      ]
+    },
+    "segments": [
+      {
+        "id": "beat0_opening_hook",
+        "frameRange": [0, 90],
+        "durationSeconds": 3.0,
+        "milestones": {
+          "typewriterAndMorph": "0-40",
+          "readabilityDwell": "40-70",
+          "cursorAndClick": "70-90 (click f76)"
+        }
+      },
+      {
+        "id": "beat1_pipeline_overview",
+        "frameRange": [90, 160],
+        "durationSeconds": 2.33,
+        "description": "Camera pans back to Master Repo Node + 3 dim parallel tracks (opacity 0.15)"
+      },
+      {
+        "id": "beat2_tracks1_and_2_execution",
+        "frameRange": [160, 290],
+        "durationSeconds": 4.33,
+        "tracks": [
+          { "id": "track1_cloud", "frames": [160, 225], "status": "200 OK" },
+          { "id": "track2_royal", "frames": [225, 290], "status": "200 OK" }
+        ]
+      },
+      {
+        "id": "beat3_track3_anomaly_and_meta_choice",
+        "frameRange": [290, 465],
+        "durationSeconds": 5.83,
+        "steps": [
+          { "id": "the_glitch", "frames": [290, 340], "faultFrame": 312, "offsetCm": 50.2 },
+          { "id": "the_dilemma", "frames": [340, 425], "deleteHesitation": "340-376 (1.20s)", "magneticPullFrame": 376 },
+          { "id": "click_and_macro_dive", "frames": [425, 465], "clickFrame": 425, "zRangeMeters": [1.2, 0.01] }
+        ]
+      },
+      {
+        "id": "phase3_meadow_stage",
+        "frameRange": [465, 810],
+        "durationSeconds": 11.5,
+        "component": "Act01WoolMeadowStage",
+        "cameraMode": "surface_skim",
+        "choreographyModel": "5_BEAT_SEQUENCE",
+        "architecture": "4_TIER_FROSTED_GLASS_SLATES",
+        "slateTokens": {
+          "width": 1200,
+          "height": 750,
+          "borderRadius": 28,
+          "equidistantStepPx": 70,
+          "tier4Center": "perimeter_frosted_clear_center"
+        },
+        "backdrop": "#0B0D11",
+        "uiDockDeconfliction": "Tier 4 perimeter lower-right + Beat 3 skim opacity 0.15 (local 115-225)",
+        "layerDepthZ": {
+          "TIER_1_WIREFRAME_BASE_SCREEN": 0,
+          "TIER_2_LIVING_MEADOW_SCREEN": 70,
+          "TIER_3_MATTRESS_PRODUCT_SCREEN": 140,
+          "TIER_4_INTERACTIVE_UI_HUD_SCREEN": 210
+        },
+        "fiveBeats": [
+          { "beat": "beat1_flat_landing", "localFrames": [0, 50], "globalFrames": [465, 515], "orientation": "rotateX(0) rotateZ(0)", "zState": "flat_0px" },
+          { "beat": "beat2_isometric_tilt_and_explode", "localFrames": [50, 115], "globalFrames": [515, 580], "tiltFrames": [50, 78], "explodeFrames": [74, 115], "orientation": "rotateX(55deg) rotateZ(-35deg)" },
+          { "beat": "beat3_two_way_surface_skim", "localFrames": [115, 225], "globalFrames": [580, 690], "leftSweep": [115, 165], "rightSweep": [165, 215], "returnCenter": [215, 225] },
+          { "beat": "beat4_magnetic_snap_and_flat_return", "localFrames": [225, 280], "globalFrames": [690, 745], "orientation": "rotateX(0) rotateZ(0)", "zState": "flat_0px" },
+          { "beat": "beat5_tour_360_crossfade", "localFrames": [280, 345], "globalFrames": [745, 810], "crossfadeFrames": [280, 312] }
+        ]
+      }
+    ]
   }
 }

@@ -1,0 +1,93 @@
+{
+  "version": "1.0.0",
+  "items": {
+    "motion.MacCodeEditor": {
+      "id": "motion.MacCodeEditor",
+      "domain": "motion",
+      "slug": "MacCodeEditor",
+      "adapter": "remotion-5tier",
+      "file": "src/components/motion/MacCodeEditor.tsx",
+      "installedPath": "src/components/motion/MacCodeEditor.tsx",
+      "metaFile": null,
+      "sha256": "2308b32486c0241a688f384f0d0a17e007440697ab2b9a8324b9fb628ffd28f2",
+      "updatedAt": "2026-12-02T18:06:46.958Z"
+    },
+    "motion.WebsiteShowcase": {
+      "id": "motion.WebsiteShowcase",
+      "domain": "motion",
+      "slug": "WebsiteShowcase",
+      "adapter": "remotion-5tier",
+      "file": "src/components/motion/WebsiteShowcase.tsx",
+      "installedPath": "src/components/motion/WebsiteShowcase.tsx",
+      "metaFile": null,
+      "sha256": "6eb16f18cab43a92adac475dd8e4045915378428fbdea23d4bf12c4dedc4eadd",
+      "updatedAt": "2026-12-02T18:06:47.012Z"
+    },
+    "3d.PhoneDevice3DStage": {
+      "id": "3d.PhoneDevice3DStage",
+      "domain": "3d",
+      "slug": "PhoneDevice3DStage",
+      "adapter": "remotion-5tier",
+      "file": "src/components/props-3d/PhoneDevice3DStage.tsx",
+      "installedPath": "src/components/props-3d/PhoneDevice3DStage.tsx",
+      "metaFile": "src/components/props-3d/PhoneDevice3DStage.meta.json",
+      "sha256": "80d66054a3fc4c6f97d1f43797c1c1eb86cff4690d894b30a882820cbca1ceb9",
+      "updatedAt": "2026-12-02T18:06:47.055Z"
+    },
+    "3d.MacBookPro3DStage": {
+      "id": "3d.MacBookPro3DStage",
+      "domain": "3d",
+      "slug": "MacBookPro3DStage",
+      "adapter": "remotion-5tier",
+      "file": "src/components/props-3d/MacBookPro3DStage.tsx",
+      "installedPath": "src/components/props-3d/MacBookPro3DStage.tsx",
+      "metaFile": "src/components/props-3d/MacBookPro3DStage.meta.json",
+      "sha256": "7185e78f364c2bcd44ba598f36e339f3e6ba162d3aa5230108413a9c443b44a6",
+      "updatedAt": "2026-12-02T18:06:47.101Z"
+    },
+    "motion.DustField": {
+      "id": "motion.DustField",
+      "domain": "motion",
+      "slug": "DustField",
+      "adapter": "remotion-5tier",
+      "file": "src/components/motion/DustField.tsx",
+      "installedPath": "src/components/motion/DustField.tsx",
+      "metaFile": "src/components/motion/DustField.meta.json",
+      "sha256": "3c3e46b54ea0b8705dd703faf033d9fa325d494c906907759dfaa284ce8bd06b",
+      "updatedAt": "2026-12-02T18:06:47.143Z"
+    },
+    "motion.SpotlightSweep": {
+      "id": "motion.SpotlightSweep",
+      "domain": "motion",
+      "slug": "SpotlightSweep",
+      "adapter": "remotion-5tier",
+      "file": "src/components/motion/SpotlightSweep.tsx",
+      "installedPath": "src/components/motion/SpotlightSweep.tsx",
+      "metaFile": "src/components/motion/SpotlightSweep.meta.json",
+      "sha256": "fb6a8268dee157b12a3526e8408f23b3124ac51ba882db47c06be0dde34e2015",
+      "updatedAt": "2026-12-02T18:06:47.188Z"
+    },
+    "motion.BlurZoomTransition": {
+      "id": "motion.BlurZoomTransition",
+      "domain": "motion",
+      "slug": "BlurZoomTransition",
+      "adapter": "remotion-5tier",
+      "file": "src/components/motion/BlurZoomTransition.tsx",
+      "installedPath": "src/components/motion/BlurZoomTransition.tsx",
+      "metaFile": "src/components/motion/BlurZoomTransition.meta.json",
+      "sha256": "b4022c52b52a5755973519b3ddc4748060d3c512be39c7a9fbfff7ebe7c01894",
+      "updatedAt": "2026-12-02T18:06:47.236Z"
+    },
+    "motion.DigitRoll": {
+      "id": "motion.DigitRoll",
+      "domain": "motion",
+      "slug": "DigitRoll",
+      "adapter": "remotion-5tier",
+      "file": "src/components/motion/DigitRoll.tsx",
+      "installedPath": "src/components/motion/DigitRoll.tsx",
+      "metaFile": "src/components/motion/DigitRoll.meta.json",
+      "sha256": "cfc537f87ac50df5e034b03557e98a008937ee459a2e193710fbde13315c3bbb",
+      "updatedAt": "2026-12-02T18:06:47.280Z"
+    }
+  }
+}

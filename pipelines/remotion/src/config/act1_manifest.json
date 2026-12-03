@@ -1,0 +1,47 @@
+{
+  "sceneId": "ACT_01_WOOL_MEADOW",
+  "durationInFrames": 300,
+  "fps": 30,
+  "cameraTilt": { "rotateX": 55, "rotateZ": -35 },
+  "handoffFrame": 250,
+  "cinematicTourSource": "assets/act1/cinematic_tour_360.webm",
+  "layers": [
+    {
+      "id": "PASS_00_DAWN_SKY",
+      "depthZ": -50,
+      "label": "LAYER 00 // DAWN_SKY_BACKDROP",
+      "file": "assets/act1/pass00_dawn_sky.png"
+    },
+    {
+      "id": "PASS_01_MEADOW",
+      "depthZ": 0,
+      "label": "LAYER 01 // MEADOW_TERRAIN",
+      "file": "assets/act1/pass01_meadow_clean.png"
+    },
+    {
+      "id": "PASS_02_SHEEP",
+      "depthZ": 90,
+      "label": "LAYER 02 // 8_CLAY_SHEEP_FLOCK",
+      "file": "assets/act1/pass02_sheep_flock.png"
+    },
+    {
+      "id": "PASS_03_MATTRESS",
+      "depthZ": 200,
+      "label": "LAYER 03 // HERO_MATTRESS_PAD",
+      "file": "assets/act1/pass03_mattress_pad.png",
+      "oscillation": { "amplitudePx": 18, "periodFrames": 75 }
+    },
+    {
+      "id": "PASS_04_CLOUDLET",
+      "depthZ": 300,
+      "label": "LAYER 04 // HERO_CLOUDLET_GUIDE",
+      "file": "assets/act1/puffy_cloud_logo.svg"
+    },
+    {
+      "id": "PASS_05_UI_DOCK",
+      "depthZ": 390,
+      "label": "LAYER 05 // SPATIAL_DOCK_CONTROL",
+      "component": "GlassmorphismDock"
+    }
+  ]
+}

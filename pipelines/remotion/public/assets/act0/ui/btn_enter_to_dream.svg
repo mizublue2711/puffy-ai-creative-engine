@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="48" viewBox="0 0 240 48" fill="none">
+  <defs>
+    <filter id="cyanGlowStandalone" x="-20%" y="-40%" width="140%" height="180%">
+      <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#00E5FF" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g id="btn-enter-to-dream" transform="translate(8, 6)" filter="url(#cyanGlowStandalone)">
+    <rect x="0.75" y="0.75" width="222.5" height="34.5" rx="8" fill="rgba(6, 122, 87, 0.25)" stroke="#00E5FF" stroke-width="1.5"/>
+    <text x="112" y="22" text-anchor="middle" fill="#ECFEFF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">[ ✨ enter-to-dream ]</text>
+  </g>
+</svg>

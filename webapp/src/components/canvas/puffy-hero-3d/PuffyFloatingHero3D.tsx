@@ -32,7 +32,12 @@ import { BedroomConfiguratorDock } from "../../ui/BedroomConfiguratorDock.tsx";
 import { useBedroomConfigStore } from "../../../store/useBedroomConfigStore.ts";
 import { useShowroomViewStore } from "../../../store/useShowroomViewStore.ts";
 import { useSceneCapture } from "../../../hooks/useSceneCapture.ts";
-import { SceneCaptureDock } from "../../ui/SceneCaptureDock.tsx";
+import {
+  SceneCaptureDock,
+  executeMultiPassCapture,
+  type MultiPassCaptureOptions,
+  type MultiPassCaptureResult,
+} from "../../ui/SceneCaptureDock.tsx";
 import { useLanguage } from "../../../i18n/LanguageContext.tsx";
 import { getOptimalPixelRatio } from "../../../utils/webglPerf.ts";
 import "./PuffyFloatingHero3D.css";
@@ -429,6 +434,51 @@ export function PuffyFloatingHero3D({
     sceneModuleRef.current = sceneModule;
     setCaptureCtx({ renderer, scene, camera });
 
+    const act1CaptureBridge = async (
+      options?: MultiPassCaptureOptions,
+    ): Promise<MultiPassCaptureResult> => {
+      sceneModule.prepareForAct1MultiPassCapture();
+      return executeMultiPassCapture(renderer, scene, camera, options);
+    };
+    const act0ModelCaptureBridge = async (
+      modelKey: string,
+      options?: MultiPassCaptureOptions,
+    ): Promise<string> => {
+      sceneModule.setLabPaused(true);
+      sceneModule.setActiveModel(modelKey);
+      sceneModule.prepareForAct1MultiPassCapture();
+      const woolPadGroup = scene.getObjectByName("FloatingPuffyRoyalMattress");
+      if (woolPadGroup) {
+        woolPadGroup.position.set(0, 0.52, 0);
+        woolPadGroup.rotation.set(0, 0, 0);
+        woolPadGroup.updateMatrixWorld(true);
+      }
+      await new Promise<void>((resolve) => {
+        window.requestAnimationFrame(() => resolve());
+      });
+      const result = await executeMultiPassCapture(renderer, scene, camera, options);
+      return result.pass03_mattress_pad;
+    };
+    (
+      window as unknown as {
+        __PUFFY_ACT1_CAPTURE__?: (
+          options?: MultiPassCaptureOptions,
+        ) => Promise<MultiPassCaptureResult>;
+        __PUFFY_ACT0_MODEL_CAPTURE__?: (
+          modelKey: string,
+          options?: MultiPassCaptureOptions,
+        ) => Promise<string>;
+      }
+    ).__PUFFY_ACT1_CAPTURE__ = act1CaptureBridge;
+    (
+      window as unknown as {
+        __PUFFY_ACT0_MODEL_CAPTURE__?: (
+          modelKey: string,
+          options?: MultiPassCaptureOptions,
+        ) => Promise<string>;
+      }
+    ).__PUFFY_ACT0_MODEL_CAPTURE__ = act0ModelCaptureBridge;
+
     const handleContextLost = (event: Event) => {
       event.preventDefault();
       console.warn("[PuffyFloatingHero3D] WebGL context lost; clearing intro overlay.");
@@ -547,6 +597,17 @@ export function PuffyFloatingHero3D({
 
     return () => {
       isDisposed = true;
+      delete (
+        window as unknown as {
+          __PUFFY_ACT1_CAPTURE__?: unknown;
+          __PUFFY_ACT0_MODEL_CAPTURE__?: unknown;
+        }
+      ).__PUFFY_ACT1_CAPTURE__;
+      delete (
+        window as unknown as {
+          __PUFFY_ACT0_MODEL_CAPTURE__?: unknown;
+        }
+      ).__PUFFY_ACT0_MODEL_CAPTURE__;
       window.cancelAnimationFrame(frameId);
       window.clearTimeout(timeoutId);
       resizeObserver.disconnect();

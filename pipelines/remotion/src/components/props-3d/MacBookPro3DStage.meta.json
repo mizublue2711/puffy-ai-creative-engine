@@ -1,0 +1,37 @@
+{
+  "id": "3d.MacBookPro3DStage",
+  "domain": "3d",
+  "category": "staging",
+  "slug": "MacBookPro3DStage",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "hasProgressProp": true,
+  "boundingBox": {
+    "x": 3.6,
+    "y": 2.6,
+    "z": 2.5
+  },
+  "pivots": {
+    "center": [0, 0.08, 0],
+    "base": [0, 0, 0],
+    "hinge": [0, 0.08, -1.24]
+  },
+  "sockets": {
+    "screenCenter": [0, 1.25, -1.24],
+    "trackpadCenter": [0, 0.09, 0.5],
+    "groundShadowAnchor": [0, -0.02, 0]
+  },
+  "styling": {
+    "cssVariables": [
+      "--cap-device-frame",
+      "--cap-accent-cyan"
+    ]
+  },
+  "capabilities": {
+    "zeroGsap": true,
+    "zeroCanvas": true,
+    "zeroBrandIp": true,
+    "dualVideoInput": true,
+    "hingeClamshellPhysics": true
+  }
+}

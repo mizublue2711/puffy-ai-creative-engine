@@ -1,0 +1,20 @@
+{
+  "id": "motion.DigitRoll",
+  "domain": "motion",
+  "category": "primitives",
+  "slug": "DigitRoll",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "hasProgressProp": true,
+  "styling": {
+    "cssVariables": [
+      "--cap-text-primary",
+      "--cap-font-mono"
+    ]
+  },
+  "capabilities": {
+    "zeroGsap": true,
+    "zeroBrandIp": true,
+    "deterministic": true
+  }
+}

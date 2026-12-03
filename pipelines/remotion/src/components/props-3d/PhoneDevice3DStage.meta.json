@@ -1,0 +1,34 @@
+{
+  "id": "3d.PhoneDevice3DStage",
+  "domain": "3d",
+  "category": "staging",
+  "slug": "PhoneDevice3DStage",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "hasProgressProp": true,
+  "boundingBox": {
+    "x": 1.2,
+    "y": 2.4,
+    "z": 0.35
+  },
+  "pivots": {
+    "center": [0, 1.2, 0],
+    "base": [0, 0, 0]
+  },
+  "sockets": {
+    "screenCenter": [0, 1.2, 0.05],
+    "floatingShadowPlane": [0, -0.05, 0],
+    "topSpeakerAnchor": [0, 2.25, 0.05]
+  },
+  "styling": {
+    "cssVariables": [
+      "--cap-device-frame",
+      "--cap-accent-cyan"
+    ]
+  },
+  "capabilities": {
+    "zeroGsap": true,
+    "zeroCanvas": true,
+    "zeroBrandIp": true
+  }
+}

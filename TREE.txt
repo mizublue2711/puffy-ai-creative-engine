@@ -9,7 +9,8 @@
 │   │   └── puffy-embroidery-pbr-pipeline/
 │   │       └── SKILL.md
 │   ├── tasks/
-│   │   └── .gitkeep
+│   │   ├── .gitkeep
+│   │   └── remotion-capital-primitives.md
 │   └── last_bundle_hash
 ├── .github/
 │   └── workflows/
@@ -527,10 +528,30 @@
 │   └── brand_tokens.json
 ├── docs/
 │   ├── # System Audit: UI Menus, Floating Contr.md
+│   ├── BỘ TỪ ĐIỂN ULTRAMOCK.md
 │   ├── CENTRALIZED_ASSET_VAULT_PIPELINE_PROTOCOL.md
 │   ├── RUNBOOK_HOTFIXES.md
 │   ├── ui-rules.md
 │   └── 🛡️ THE BULLETPROOF UI DOCK PROTOCOL
+├── notebooklm_export/
+│   ├── .agent_skills.txt
+│   ├── .agent_tasks.txt
+│   ├── .secrets.txt
+│   ├── assets.txt
+│   ├── assets_cutouts.txt
+│   ├── assets_lego.txt
+│   ├── config.txt
+│   ├── config_schemas.txt
+│   ├── docs.txt
+│   ├── pipelines_banner_engine.txt
+│   ├── pipelines_remotion.txt
+│   ├── root.txt
+│   ├── scripts.txt
+│   ├── scripts_lib.txt
+│   ├── shared_assets_lego.txt
+│   ├── webapp.txt
+│   ├── webapp_scripts.txt
+│   └── webapp_src.txt
 ├── pipelines/
 │   ├── banner_engine/
 │   │   ├── assets/
@@ -547,11 +568,69 @@
 │   ├── n8n/
 │   │   └── .gitkeep
 │   └── remotion/
+│       ├── public/
+│       │   └── assets/
+│       │       ├── act0/
+│       │       │   ├── products/
+│       │       │   │   ├── puffy_cloud_45deg_clean.png
+│       │       │   │   ├── puffy_cloud_45deg_dirty.png
+│       │       │   │   ├── puffy_lux_45deg_clean.png
+│       │       │   │   ├── puffy_lux_45deg_dirty.png
+│       │       │   │   ├── puffy_royal_45deg_clean.png
+│       │       │   │   └── puffy_royal_45deg_dirty.png
+│       │       │   └── ui/
+│       │       │       ├── action_buttons.svg
+│       │       │       ├── badge_error_red.svg
+│       │       │       ├── badge_pass_green.svg
+│       │       │       ├── btn_delete.svg
+│       │       │       ├── btn_enter_to_dream.svg
+│       │       │       └── cursor_macos.svg
+│       │       └── act1/
+│       │           ├── cinematic_tour_360.webm
+│       │           ├── pass00_dawn_sky.png
+│       │           ├── pass01_meadow_clean.png
+│       │           ├── pass02_sheep_flock.png
+│       │           ├── pass03_mattress_pad.png
+│       │           └── puffy_cloud_logo.svg
 │       ├── src/
+│       │   ├── components/
+│       │   │   ├── motion/
+│       │   │   │   ├── BlurZoomTransition.meta.json
+│       │   │   │   ├── BlurZoomTransition.tsx
+│       │   │   │   ├── DigitRoll.meta.json
+│       │   │   │   ├── DigitRoll.tsx
+│       │   │   │   ├── DustField.meta.json
+│       │   │   │   ├── DustField.tsx
+│       │   │   │   ├── HudCalloutLine.tsx
+│       │   │   │   ├── InteractiveCursorRig.tsx
+│       │   │   │   ├── MacCodeEditor.tsx
+│       │   │   │   ├── PipelineFlowGraph.tsx
+│       │   │   │   ├── RedMetricRuler.tsx
+│       │   │   │   ├── SpotlightSweep.meta.json
+│       │   │   │   ├── SpotlightSweep.tsx
+│       │   │   │   ├── SymmetricalHookTypography.tsx
+│       │   │   │   ├── UltramockCameraController.tsx
+│       │   │   │   └── WebsiteShowcase.tsx
+│       │   │   ├── props-3d/
+│       │   │   │   ├── MacBookPro3DStage.meta.json
+│       │   │   │   ├── MacBookPro3DStage.tsx
+│       │   │   │   ├── PhoneDevice3DStage.meta.json
+│       │   │   │   └── PhoneDevice3DStage.tsx
+│       │   │   ├── studio/
+│       │   │   │   ├── Act00StudioStage.tsx
+│       │   │   │   ├── MacBookWorkspaceStage.tsx
+│       │   │   │   └── ProceduralContactShadow.tsx
+│       │   │   └── index.ts
+│       │   ├── config/
+│       │   │   └── act1_manifest.json
+│       │   ├── scenes/
+│       │   │   ├── Act01MasterDraft.tsx
+│       │   │   └── Act01WoolMeadowStage.tsx
 │       │   ├── assets.d.ts
 │       │   ├── index.ts
 │       │   ├── PuffyHeroComposition.tsx
 │       │   └── Root.tsx
+│       ├── .capital-lock.json
 │       ├── .gitkeep
 │       ├── package-lock.json
 │       ├── package.json
@@ -560,7 +639,24 @@
 │       └── tsconfig.json
 ├── public/
 │   └── assets/
+│       ├── images/
+│       │   ├── 1.png
+│       │   ├── 10.png
+│       │   ├── 11.png
+│       │   ├── 12.png
+│       │   ├── 13.png
+│       │   ├── 14.png
+│       │   ├── 15.png
+│       │   ├── 2.png
+│       │   ├── 3.png
+│       │   ├── 4.png
+│       │   ├── 5.png
+│       │   ├── 6.png
+│       │   ├── 7.png
+│       │   ├── 8.png
+│       │   └── 9.png
 │       └── video/
+│           ├── PUFFY WEBAPP VIDEO.mov
 │           ├── puffy-cinematic-tour-1796213081081.webm
 │           └── puffy-cinematic-tour-1796213511885.webm
 ├── scripts/
@@ -800,6 +896,8 @@
 │   │           ├── 05_ambientOcclusion.png
 │   │           └── 06_beauty_render_4k.png
 │   ├── scripts/
+│   │   ├── capture_act0_products.mjs
+│   │   ├── capture_act1_passes.mjs
 │   │   ├── verify-auto-docking.ts
 │   │   ├── verify-bed-assembly.ts
 │   │   ├── verify-bedroom-gltf.mjs
@@ -872,6 +970,7 @@
 │   │   │   │       ├── PuffyFloatingHero3D.css
 │   │   │   │       ├── PuffyFloatingHero3D.tsx
 │   │   │   │       ├── puffyLayersData.ts
+│   │   │   │       ├── SceneCaptureDock.tsx
 │   │   │   │       ├── SheepFlockEngine.ts
 │   │   │   │       ├── types.ts
 │   │   │   │       └── WoolMeadowSceneModule.ts
@@ -946,5 +1045,4 @@
 ├── STATE.json
 ├── TREE.txt
 ├── tsconfig.json
-├── ui-rules.md
 └── wrangler.jsonc

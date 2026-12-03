@@ -1,0 +1,19 @@
+{
+  "id": "motion.SpotlightSweep",
+  "domain": "motion",
+  "category": "primitives",
+  "slug": "SpotlightSweep",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "hasProgressProp": true,
+  "styling": {
+    "cssVariables": [
+      "--cap-spotlight-tint"
+    ]
+  },
+  "capabilities": {
+    "zeroGsap": true,
+    "zeroBrandIp": true,
+    "deterministic": true
+  }
+}

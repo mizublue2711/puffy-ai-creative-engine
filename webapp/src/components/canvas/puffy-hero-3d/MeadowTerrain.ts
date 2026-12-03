@@ -224,6 +224,7 @@ export class MeadowTerrain {
       fog: false,
     });
     this.skyDomeMesh = new THREE.Mesh(skyGeo, skyMat);
+    this.skyDomeMesh.name = 'MeadowSkyDome';
     this.group.add(this.skyDomeMesh);
     this.disposables.push(skyGeo, skyMat);
 

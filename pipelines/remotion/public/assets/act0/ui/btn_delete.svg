@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="44" viewBox="0 0 136 44" fill="none">
+  <g id="btn-delete" transform="translate(4, 4)">
+    <rect x="0.75" y="0.75" width="126.5" height="34.5" rx="8" fill="rgba(15, 23, 42, 0.72)" stroke="#64748B" stroke-width="1.5"/>
+    <text x="64" y="22" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">[ 🗑️ Delete ]</text>
+  </g>
+</svg>

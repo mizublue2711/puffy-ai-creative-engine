@@ -42,3 +42,8 @@ dist_*_test.js
 temp_*
 
 *.swp
+
+# Heavy media files (>10MB)
+public/assets/video/*.mov
+public/assets/images/7.png
+notebooklm_export/

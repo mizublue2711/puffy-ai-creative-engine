@@ -232,6 +232,190 @@ export const executeTwoPassCapture = async (
   return { passA: passADataUrl, passB: passBDataUrl };
 };
 
+export interface MultiPassCaptureOptions {
+  width?: number;
+  height?: number;
+  fov?: number;
+  cameraPosition?: THREE.Vector3Tuple;
+  cameraTarget?: THREE.Vector3Tuple;
+}
+
+export interface MultiPassCaptureResult {
+  pass01_meadow_clean: string;
+  pass02_sheep_flock: string;
+  pass03_mattress_pad: string;
+}
+
+const DEFAULT_HERO45_POSITION: THREE.Vector3Tuple = [3.65, 2.38, 4.85];
+const DEFAULT_HERO45_TARGET: THREE.Vector3Tuple = [0.0, 0.15, 0.0];
+
+/**
+ * Execute Synchronous 3-Pass Act 1 Layer Capture from WoolMeadowSceneModule:
+ * - pass01_meadow_clean: MeadowTerrainSanctuary (sky dome hidden for true alpha) + MorningGroundMistLayer
+ * - pass02_sheep_flock: SheepFlockEngine isolated on transparent alpha
+ * - pass03_mattress_pad: FloatingPuffyRoyalMattress isolated on transparent alpha
+ * All 3 passes execute synchronously in the same frame matrix at CAMERA_PRESETS.hero45 (FOV 60)
+ * with scene lights enabled across all passes for identical PBR shading and 0px drift.
+ */
+export const executeMultiPassCapture = async (
+  renderer: THREE.WebGLRenderer,
+  scene: THREE.Scene,
+  camera: THREE.Camera,
+  options: MultiPassCaptureOptions = {},
+): Promise<MultiPassCaptureResult> => {
+  const width = options.width ?? 1920;
+  const height = options.height ?? 1080;
+  const fov = options.fov ?? 60;
+
+  if (
+    !Number.isSafeInteger(width) ||
+    !Number.isSafeInteger(height) ||
+    width < 1 ||
+    height < 1
+  ) {
+    throw new Error('Capture dimensions must be positive whole numbers.');
+  }
+
+  const originalSize = new THREE.Vector2();
+  renderer.getSize(originalSize);
+  const originalPixelRatio = renderer.getPixelRatio();
+  const originalClearColor = new THREE.Color();
+  const originalClearAlpha = renderer.getClearAlpha();
+  renderer.getClearColor(originalClearColor);
+  const originalBackground = scene.background;
+  const originalFog = scene.fog;
+
+  const perspectiveCamera = camera instanceof THREE.PerspectiveCamera ? camera : null;
+  const originalAspect = perspectiveCamera?.aspect;
+  const originalFov = perspectiveCamera?.fov;
+  const originalCamPos = camera.position.clone();
+  const originalCamQuat = camera.quaternion.clone();
+
+  const meadowGroup = scene.getObjectByName('MeadowTerrainSanctuary');
+  const skyDomeMesh = scene.getObjectByName('MeadowSkyDome');
+  const groundMistGroup = scene.getObjectByName('MorningGroundMistLayer');
+  const sheepFlockGroup = scene.getObjectByName('SheepFlockEngine');
+  const woolPadGroup = scene.getObjectByName('FloatingPuffyRoyalMattress');
+  const cloudletGroup = scene.getObjectByName('hero_cloudlet_guide_v1_group');
+  const dawnLensFlare = scene.getObjectByName('DawnLensFlare');
+
+  const managedObjects = [
+    meadowGroup,
+    skyDomeMesh,
+    groundMistGroup,
+    sheepFlockGroup,
+    woolPadGroup,
+    cloudletGroup,
+    dawnLensFlare,
+  ].filter((obj): obj is THREE.Object3D => Boolean(obj));
+
+  const savedVisibility = new Map<THREE.Object3D, boolean>();
+  for (const obj of managedObjects) {
+    savedVisibility.set(obj, obj.visible);
+  }
+
+  const setObjVisible = (obj: THREE.Object3D | undefined, visible: boolean) => {
+    if (obj) obj.visible = visible;
+  };
+
+  let pass01 = '';
+  let pass02 = '';
+  let pass03 = '';
+
+  try {
+    renderer.setPixelRatio(1);
+    renderer.setSize(width, height, false);
+
+    const [px, py, pz] = options.cameraPosition ?? DEFAULT_HERO45_POSITION;
+    const [tx, ty, tz] = options.cameraTarget ?? DEFAULT_HERO45_TARGET;
+    camera.position.set(px, py, pz);
+    camera.lookAt(tx, ty, tz);
+
+    if (perspectiveCamera) {
+      perspectiveCamera.fov = fov;
+      perspectiveCamera.aspect = width / height;
+      perspectiveCamera.updateProjectionMatrix();
+    }
+    camera.updateMatrixWorld(true);
+
+    // Ensure all lights remain active across all passes for identical PBR shading
+    scene.traverse((obj) => {
+      if ((obj as THREE.Light).isLight) {
+        obj.visible = true;
+      }
+    });
+
+    scene.background = null;
+    scene.fog = null;
+
+    // --- PASS 01: MEADOW CLEAN (Terrain, Fence, Trees, Flowers, Mist; Sky Dome hidden for alpha=0) ---
+    setObjVisible(meadowGroup, true);
+    setObjVisible(skyDomeMesh, false);
+    setObjVisible(groundMistGroup, true);
+    setObjVisible(sheepFlockGroup, false);
+    setObjVisible(woolPadGroup, false);
+    setObjVisible(cloudletGroup, false);
+    setObjVisible(dawnLensFlare, false);
+
+    renderer.setClearColor(0x000000, 0);
+    renderer.clear();
+    renderer.render(scene, camera);
+    pass01 = renderer.domElement.toDataURL('image/png');
+
+    // --- PASS 02: SHEEP FLOCK (8 Claymation Sheep isolated on transparent alpha) ---
+    setObjVisible(meadowGroup, false);
+    setObjVisible(groundMistGroup, false);
+    setObjVisible(sheepFlockGroup, true);
+    setObjVisible(woolPadGroup, false);
+    setObjVisible(cloudletGroup, false);
+    setObjVisible(dawnLensFlare, false);
+
+    renderer.setClearColor(0x000000, 0);
+    renderer.clear();
+    renderer.render(scene, camera);
+    pass02 = renderer.domElement.toDataURL('image/png');
+
+    // --- PASS 03: HERO MATTRESS PAD (FloatingWoolPad isolated on transparent alpha) ---
+    setObjVisible(meadowGroup, false);
+    setObjVisible(groundMistGroup, false);
+    setObjVisible(sheepFlockGroup, false);
+    setObjVisible(woolPadGroup, true);
+    setObjVisible(cloudletGroup, false);
+    setObjVisible(dawnLensFlare, false);
+
+    renderer.setClearColor(0x000000, 0);
+    renderer.clear();
+    renderer.render(scene, camera);
+    pass03 = renderer.domElement.toDataURL('image/png');
+  } finally {
+    for (const [obj, wasVisible] of savedVisibility.entries()) {
+      obj.visible = wasVisible;
+    }
+    scene.background = originalBackground;
+    scene.fog = originalFog;
+    renderer.setClearColor(originalClearColor, originalClearAlpha);
+
+    camera.position.copy(originalCamPos);
+    camera.quaternion.copy(originalCamQuat);
+    if (perspectiveCamera) {
+      if (originalFov !== undefined) perspectiveCamera.fov = originalFov;
+      if (originalAspect !== undefined) perspectiveCamera.aspect = originalAspect;
+      perspectiveCamera.updateProjectionMatrix();
+    }
+    camera.updateMatrixWorld(true);
+
+    renderer.setPixelRatio(originalPixelRatio);
+    renderer.setSize(originalSize.x, originalSize.y, false);
+    renderer.render(scene, camera);
+  }
+
+  return {
+    pass01_meadow_clean: pass01,
+    pass02_sheep_flock: pass02,
+    pass03_mattress_pad: pass03,
+  };
+};
+
 /**
  * Download a data URL string as a named file in the client browser.
  */
