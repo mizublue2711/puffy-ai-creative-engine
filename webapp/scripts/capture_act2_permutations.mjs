@@ -28,14 +28,14 @@ const STYLE_ALIAS_MAP = {
 };
 
 const MANIFEST = [
-  { id: 'shot01_classic_japandi_cloud', room: 'classic', style: 'japandi', mattress: 'cloud' },
-  { id: 'shot02_modern_nordic_lux', room: 'modern', style: 'nordic', mattress: 'lux' },
-  { id: 'shot03_classic_midcentury_royal', room: 'classic', style: 'mid_century', mattress: 'royal' },
-  { id: 'shot04_modern_urban_cloud', room: 'modern', style: 'urban_loft', mattress: 'cloud' },
-  { id: 'shot05_classic_nordic_lux', room: 'classic', style: 'nordic', mattress: 'lux' },
-  { id: 'shot06_modern_japandi_royal', room: 'modern', style: 'japandi', mattress: 'royal' },
-  { id: 'shot07_classic_urban_lux', room: 'classic', style: 'urban_loft', mattress: 'lux' },
-  { id: 'shot08_hero_classic_japandi_royal', room: 'classic', style: 'japandi', mattress: 'royal' },
+  { id: 'shot01_classic_japandi_cloud', room: 'classic', style: 'japandi', bedFrame: 'kyoto', mattress: 'cloud' },
+  { id: 'shot02_modern_nordic_lux', room: 'modern', style: 'nordic', bedFrame: 'solace', mattress: 'lux' },
+  { id: 'shot03_classic_midcentury_royal', room: 'classic', style: 'mid_century', bedFrame: 'milan', mattress: 'royal' },
+  { id: 'shot04_modern_urban_cloud', room: 'modern', style: 'urban_loft', bedFrame: 'kyoto', mattress: 'cloud' },
+  { id: 'shot05_classic_nordic_lux', room: 'classic', style: 'nordic', bedFrame: 'solace', mattress: 'lux' },
+  { id: 'shot06_modern_japandi_royal', room: 'modern', style: 'japandi', bedFrame: 'milan', mattress: 'royal' },
+  { id: 'shot07_classic_urban_lux', room: 'classic', style: 'urban_loft', bedFrame: 'solace', mattress: 'lux' },
+  { id: 'shot08_hero_classic_japandi_royal', room: 'classic', style: 'japandi', bedFrame: 'milan', mattress: 'royal' },
 ];
 
 function isServerReachable(url) {
@@ -219,7 +219,7 @@ async function main() {
 
       const outFilename = `${shot.id}.webm`;
       const outPath = path.join(OUT_DIR, outFilename);
-      console.log(`\n[capture_act2] (${i + 1}/${MANIFEST.length}) Preparing ${shot.id} (${shot.room} / ${registryStyle} / ${shot.mattress})...`);
+      console.log(`\n[capture_act2] (${i + 1}/${MANIFEST.length}) Preparing ${shot.id} (${shot.room} / ${registryStyle} / ${shot.bedFrame} / ${shot.mattress})...`);
 
       await page.evaluate(
         async (params) => {
@@ -228,6 +228,7 @@ async function main() {
         {
           room: shot.room,
           style: registryStyle,
+          bedFrame: shot.bedFrame,
           mattress: shot.mattress,
           width: WIDTH,
           height: HEIGHT,
@@ -275,6 +276,7 @@ async function main() {
         room: shot.room,
         style: shot.style,
         registryStyle,
+        bedFrame: shot.bedFrame,
         mattress: shot.mattress,
         width: streamInfo.width,
         height: streamInfo.height,

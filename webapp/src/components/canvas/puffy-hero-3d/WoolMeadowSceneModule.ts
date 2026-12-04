@@ -1162,6 +1162,7 @@ export class WoolMeadowSceneModule implements ISceneModule {
     roomId: BedroomRoomId;
     style: BedroomStyle;
     mattress: PuffyModelKey;
+    bedFrame?: 'kyoto' | 'milan' | 'solace';
   }): void {
     if (!this.context) return;
     this.skipIntroFlight();
@@ -1171,6 +1172,9 @@ export class WoolMeadowSceneModule implements ISceneModule {
     this.isTransitioningCamera = false;
     if (this.currentEnvironment !== 'bedroom') {
       this.setEnvironmentMode('bedroom');
+    }
+    if (options.bedFrame) {
+      useBedroomConfigStore.getState().setBedFrame(options.bedFrame);
     }
     this.setBedroomRoom(options.roomId);
     this.setBedroomStyle(options.style, 0);

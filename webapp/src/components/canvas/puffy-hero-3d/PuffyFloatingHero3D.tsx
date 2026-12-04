@@ -464,6 +464,7 @@ export function PuffyFloatingHero3D({
         room: 'classic' | 'modern';
         style: 'japandi' | 'nordic-coastal' | 'mid-century' | 'urban-loft';
         mattress: 'cloud' | 'lux' | 'royal';
+        bedFrame?: 'kyoto' | 'milan' | 'solace';
         width?: number;
         height?: number;
       }) => {
@@ -477,6 +478,7 @@ export function PuffyFloatingHero3D({
           roomId: opts.room,
           style: opts.style,
           mattress: opts.mattress,
+          bedFrame: opts.bedFrame,
         });
         const deadline = performance.now() + 20_000;
         while (!sceneModule.isBedroomReady(opts.room)) {
@@ -485,11 +487,12 @@ export function PuffyFloatingHero3D({
           }
           await new Promise((r) => window.setTimeout(r, 100));
         }
-        // Re-apply style & mattress after room mount to guarantee immediate 0ms settle
+        // Re-apply style, bedFrame & mattress after room mount to guarantee immediate 0ms settle
         sceneModule.prepareForAct2BedroomCapture({
           roomId: opts.room,
           style: opts.style,
           mattress: opts.mattress,
+          bedFrame: opts.bedFrame,
         });
         sceneModule.setLabPaused(true);
         await new Promise<void>((r) => window.requestAnimationFrame(() => r()));
