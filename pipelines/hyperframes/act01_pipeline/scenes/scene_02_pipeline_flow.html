@@ -9,6 +9,24 @@
       color: #F8FAFC;
     }
 
+    .layout-anchor {
+      position: relative;
+    }
+
+    .layout-anchor-abs {
+      position: absolute;
+    }
+
+    .motion-rig {
+      position: relative;
+      will-change: transform, opacity;
+    }
+
+    #s2-camera-anchor {
+      position: absolute;
+      inset: 0;
+    }
+
     #s2-camera-rig {
       position: absolute;
       inset: 0;
@@ -26,6 +44,7 @@
       align-items: center;
       padding: 80px 100px;
       gap: 180px;
+      box-sizing: border-box;
     }
 
     #s2-bezier-layer {
@@ -43,25 +62,45 @@
       stroke-width: 3;
     }
 
+    .s2-bezier-base-fault {
+      fill: none;
+      stroke: rgba(255, 51, 102, 0.22);
+      stroke-width: 3;
+    }
+
     .s2-bezier-pulse {
       fill: none;
       stroke: #00E5FF;
       stroke-width: 4;
       stroke-linecap: round;
       filter: drop-shadow(0 0 12px rgba(0, 229, 255, var(--line-glow, 0.85)));
-      stroke-dasharray: 1200;
-      stroke-dashoffset: 1200;
+      stroke-dasharray: 2200;
+      stroke-dashoffset: 2200;
+    }
+
+    .s2-bezier-pulse-fault {
+      fill: none;
+      stroke: #FF3366;
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 14px rgba(255, 51, 102, 0.92));
+      stroke-dasharray: 2200;
+      stroke-dashoffset: 2200;
+    }
+
+    #s2-master-repo-anchor {
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
     }
 
     #s2-master-repo {
-      position: relative;
-      z-index: 2;
       width: 440px;
-      flex-shrink: 0;
       background: rgba(14, 19, 29, 0.94);
       border: 1px solid rgba(0, 229, 255, 0.38);
       border-radius: 20px;
       padding: 28px;
+      box-sizing: border-box;
       display: flex;
       flex-direction: column;
       gap: 20px;
@@ -80,12 +119,22 @@
       text-transform: uppercase;
     }
 
+    .s2-node-hdr-fault {
+      color: #FF3366;
+    }
+
     .s2-badge {
       font-size: 12px;
       padding: 4px 10px;
       border-radius: 999px;
       background: rgba(0, 229, 255, 0.14);
       border: 1px solid rgba(0, 229, 255, 0.35);
+    }
+
+    .s2-badge-fault {
+      background: rgba(255, 51, 102, 0.16);
+      border: 1px solid rgba(255, 51, 102, 0.45);
+      color: #FF3366;
     }
 
     .s2-thumb-row {
@@ -96,6 +145,11 @@
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .s2-thumb-row-fault {
+      border-color: rgba(255, 51, 102, 0.32);
+      background: rgba(255, 51, 102, 0.05);
     }
 
     .s2-thumb-row img {
@@ -118,12 +172,16 @@
       color: #64748B;
     }
 
+    .s2-thumb-meta span.sub-fault {
+      color: #FF3366;
+    }
+
     #s2-tracks {
       position: relative;
       z-index: 2;
       display: flex;
       flex-direction: column;
-      gap: var(--track-gap-y, 220px);
+      gap: var(--scene2-track-gap-y, 110px);
     }
 
     .s2-track {
@@ -131,11 +189,13 @@
       flex-direction: row;
       align-items: center;
       gap: 72px;
+      height: 320px;
     }
 
     .s2-prompt-card {
       width: 440px;
       height: 240px;
+      box-sizing: border-box;
       background: rgba(14, 19, 29, 0.94);
       border: 1px solid rgba(0, 229, 255, 0.22);
       border-radius: 18px;
@@ -143,6 +203,10 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+    }
+
+    .s2-prompt-card-fault {
+      border-color: rgba(255, 51, 102, 0.38);
     }
 
     .s2-prompt-code {
@@ -162,6 +226,7 @@
       position: relative;
       width: 500px;
       height: 320px;
+      box-sizing: border-box;
       background: rgba(14, 19, 29, 0.94);
       border: 1px solid rgba(0, 229, 255, 0.22);
       border-radius: 20px;
@@ -170,6 +235,10 @@
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
+    }
+
+    .s2-stage-card-fault {
+      border-color: rgba(255, 51, 102, 0.45);
     }
 
     .s2-viewport {
@@ -181,21 +250,45 @@
       width: 100%;
     }
 
+    .s2-mattress-anchor {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .s2-mattress {
-      width: 78%;
-      height: 78%;
+      width: var(--scene2-mattress-fill-ratio, 78%);
+      height: var(--scene2-mattress-fill-ratio, 78%);
       object-fit: contain;
     }
 
-    .s2-laser {
+    .s2-laser-anchor {
       position: absolute;
       left: 0;
       right: 0;
       top: 0;
+      pointer-events: none;
+    }
+
+    .s2-laser {
+      width: 100%;
       height: 4px;
       background: linear-gradient(90deg, transparent, #00E5FF, transparent);
       box-shadow: 0 0 22px 6px rgba(0, 229, 255, 0.7);
       opacity: 0;
+    }
+
+    .s2-laser-fault {
+      background: linear-gradient(90deg, transparent, #FF3366, transparent);
+      box-shadow: 0 0 26px 8px rgba(255, 51, 102, 0.85);
+    }
+
+    .s2-status-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .s2-status {
@@ -209,76 +302,186 @@
       color: #10B981;
       opacity: 0;
     }
+
+    .s2-status-fault {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 51, 102, 0.16);
+      border: 1px solid rgba(255, 51, 102, 0.65);
+      color: #FF3366;
+    }
+
+    #s2-fault-led {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #FF3366;
+      box-shadow: 0 0 12px #FF3366;
+      opacity: 0;
+    }
+
+    #s2-fault-flash-anchor {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    #s2-fault-flash {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      border: 2px solid #FF3366;
+      background: radial-gradient(circle at center, rgba(255, 51, 102, 0.30) 0%, rgba(255, 51, 102, 0) 70%);
+      opacity: 0;
+    }
   </style>
 
-  <div id="root" data-composition-id="scene_02_pipeline_flow" data-width="1920" data-height="1080">
-    <div id="s2-camera-rig">
-      <div id="s2-world">
-        <svg id="s2-bezier-layer" viewBox="0 0 2800 1440" aria-hidden="true">
-          <path class="s2-bezier-base" d="M 540 720 C 660 720, 620 260, 720 260 L 2450 260" />
-          <path id="s2-pulse-1" class="s2-bezier-pulse" d="M 540 720 C 660 720, 620 260, 720 260 L 2450 260" />
-          <path class="s2-bezier-base" d="M 540 720 L 2450 720" />
-          <path id="s2-pulse-2" class="s2-bezier-pulse" d="M 540 720 L 2450 720" />
-          <path class="s2-bezier-base" d="M 540 720 C 660 720, 620 1180, 720 1180 L 2450 1180" />
-        </svg>
+  <div data-hf-id="hf-4mb2"
+    id="root"
+    data-composition-id="scene_02_pipeline_flow"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[
+      {"id":"scene2-track-gap-y","type":"number","label":"Track Spacing","default":110,"min":40,"max":240,"step":2,"unit":"px"},
+      {"id":"scene2-mattress-fill-ratio","type":"number","label":"Mattress Fill Ratio","default":78,"min":40,"max":100,"step":1,"unit":"%"},
+      {"id":"scene2-cloud-raw-src","type":"string","label":"Cloud Source Asset","default":"assets/products/puffy_cloud_45deg_dirty.png","maxLength":256},
+      {"id":"scene2-cloud-clean-src","type":"string","label":"Cloud Result Asset","default":"assets/products/puffy_cloud_45deg_clean.png","maxLength":256},
+      {"id":"scene2-royal-raw-src","type":"string","label":"Royal Source Asset","default":"assets/products/puffy_royal_45deg_dirty.png","maxLength":256},
+      {"id":"scene2-royal-clean-src","type":"string","label":"Royal Result Asset","default":"assets/products/puffy_royal_45deg_clean.png","maxLength":256},
+      {"id":"scene2-lux-raw-src","type":"string","label":"Lux Source Asset","default":"assets/products/puffy_lux_45deg_dirty.png","maxLength":256},
+      {"id":"scene2-lux-clean-src","type":"string","label":"Lux Result Asset","default":"assets/products/puffy_lux_45deg_clean.png","maxLength":256},
+      {"id":"scene2-cloud-prompt-1","type":"string","label":"Cloud Prompt 1","default":"> isolate_mattress --model=cloud","maxLength":120},
+      {"id":"scene2-cloud-prompt-2","type":"string","label":"Cloud Prompt 2","default":"> ground_shadow --contact=0.0cm","maxLength":120},
+      {"id":"scene2-royal-prompt-1","type":"string","label":"Royal Prompt 1","default":"> isolate_mattress --model=royal","maxLength":120},
+      {"id":"scene2-royal-prompt-2","type":"string","label":"Royal Prompt 2","default":"> preserve_embroidery --strict","maxLength":120},
+      {"id":"scene2-lux-prompt-1","type":"string","label":"Lux Prompt 1","default":"> isolate_mattress --model=lux","maxLength":120},
+      {"id":"scene2-lux-prompt-2","type":"string","label":"Lux Prompt 2","default":"> ground_shadow --verify","maxLength":120}
+    ]'
+  >
+    <div id="s2-camera-anchor" class="layout-anchor-abs">
+      <div data-hf-id="hf-o1jz" id="s2-camera-rig" class="motion-rig">
+        <div data-hf-id="hf-fhwh" id="s2-world">
+          <svg data-hf-id="hf-tr44" id="s2-bezier-layer" viewBox="0 0 2800 1440" aria-hidden="true">
+            <path data-hf-id="hf-znzc" class="s2-bezier-base" d="M 540 720 C 660 720, 620 290, 720 290 L 2450 290" />
+            <path data-hf-id="hf-sj8n" id="s2-pulse-1" class="s2-bezier-pulse" d="M 540 720 C 660 720, 620 290, 720 290 L 2450 290" />
 
-        <aside id="s2-master-repo" data-tuner-target data-tuner-id="s2-master-repo">
-          <div class="s2-node-hdr"><span>MASTER REPO</span><span class="s2-badge">3 ASSETS</span></div>
-          <div class="s2-thumb-row">
-            <img src="assets/products/puffy_cloud_45deg_dirty.png" alt="Cloud Raw" />
-            <div class="s2-thumb-meta"><span>puffy_cloud_raw.png</span><span class="sub">TRACK_01 // ACTIVE</span></div>
-          </div>
-          <div class="s2-thumb-row">
-            <img src="assets/products/puffy_royal_45deg_dirty.png" alt="Royal Raw" />
-            <div class="s2-thumb-meta"><span>puffy_royal_raw.png</span><span class="sub">TRACK_02 // ACTIVE</span></div>
-          </div>
-          <div class="s2-thumb-row">
-            <img src="assets/products/puffy_lux_45deg_dirty.png" alt="Lux Raw" />
-            <div class="s2-thumb-meta"><span>puffy_lux_raw.png</span><span class="sub">TRACK_03 // QUEUED</span></div>
-          </div>
-        </aside>
+            <path data-hf-id="hf-nsqz" class="s2-bezier-base" d="M 540 720 C 610 720, 650 720, 720 720 L 2450 720" />
+            <path data-hf-id="hf-2hk7" id="s2-pulse-2" class="s2-bezier-pulse" d="M 540 720 C 610 720, 650 720, 720 720 L 2450 720" />
 
-        <div id="s2-tracks">
-          <!-- TRACK 1: CLOUD -->
-          <div id="s2-track-1" class="s2-track" data-tuner-target data-tuner-id="s2-track-1">
-            <div class="s2-prompt-card">
-              <div class="s2-node-hdr"><span>PROMPT // CLOUD</span><span class="s2-badge">NODE 01</span></div>
-              <div class="s2-prompt-code">
-                <div id="s2-type-c1" class="s2-type-line">&gt; isolate_mattress --model=cloud</div>
-                <div id="s2-type-c2" class="s2-type-line">&gt; ground_shadow --contact=0.0cm</div>
+            <path data-hf-id="hf-21ep" class="s2-bezier-base-fault" d="M 540 720 C 660 720, 620 1150, 720 1150 L 2450 1150" />
+            <path data-hf-id="hf-hqlo" id="s2-pulse-3" class="s2-bezier-pulse-fault" d="M 540 720 C 660 720, 620 1150, 720 1150 L 2450 1150" />
+          </svg>
+
+          <div id="s2-master-repo-anchor" class="layout-anchor">
+            <aside data-hf-id="hf-2dru" id="s2-master-repo" class="motion-rig" data-tuner-target data-tuner-id="s2-master-repo">
+              <div data-hf-id="hf-u4q9" class="s2-node-hdr"><span data-hf-id="hf-exgd">MASTER REPO</span><span data-hf-id="hf-gy9m" class="s2-badge">3 ASSETS</span></div>
+              <div data-hf-id="hf-4huz" class="s2-thumb-row">
+                <img data-hf-id="hf-etjg" src="assets/products/puffy_cloud_45deg_dirty.png" data-var-src="scene2-cloud-raw-src" alt="Cloud Raw" />
+                <div data-hf-id="hf-1hxe" class="s2-thumb-meta"><span data-hf-id="hf-00nn">puffy_cloud_raw.png</span><span data-hf-id="hf-to7q" class="sub">TRACK_01 // ACTIVE</span></div>
+              </div>
+              <div data-hf-id="hf-z3uz" class="s2-thumb-row">
+                <img data-hf-id="hf-16fy" src="assets/products/puffy_royal_45deg_dirty.png" data-var-src="scene2-royal-raw-src" alt="Royal Raw" />
+                <div data-hf-id="hf-awkm" class="s2-thumb-meta"><span data-hf-id="hf-d9kd">puffy_royal_raw.png</span><span data-hf-id="hf-98cj" class="sub">TRACK_02 // ACTIVE</span></div>
+              </div>
+              <div data-hf-id="hf-6rpx" class="s2-thumb-row s2-thumb-row-fault">
+                <img data-hf-id="hf-5344" src="assets/products/puffy_lux_45deg_dirty.png" data-var-src="scene2-lux-raw-src" alt="Lux Raw" />
+                <div data-hf-id="hf-bavn" class="s2-thumb-meta"><span data-hf-id="hf-zjcr">puffy_lux_raw.png</span><span data-hf-id="hf-vcho" class="sub sub-fault">TRACK_03 // ANOMALY</span></div>
+              </div>
+            </aside>
+          </div>
+
+          <div data-hf-id="hf-u293" id="s2-tracks">
+            <!-- TRACK 1: CLOUD -->
+            <div data-hf-id="hf-20nz" id="track_cloud" class="s2-track" data-tuner-target data-tuner-id="track_cloud">
+              <div data-hf-id="hf-voi5" class="s2-prompt-card">
+                <div data-hf-id="hf-7asl" class="s2-node-hdr"><span data-hf-id="hf-7t6a">PROMPT // CLOUD</span><span data-hf-id="hf-lk3b" class="s2-badge">NODE 01</span></div>
+                <div data-hf-id="hf-hhto" class="s2-prompt-code">
+                  <div class="layout-anchor"><div data-hf-id="hf-2yoa" id="s2-type-c1" class="s2-type-line motion-rig" data-var-text="scene2-cloud-prompt-1">&gt; isolate_mattress --model=cloud</div></div>
+                  <div class="layout-anchor"><div data-hf-id="hf-yesz" id="s2-type-c2" class="s2-type-line motion-rig" data-var-text="scene2-cloud-prompt-2">&gt; ground_shadow --contact=0.0cm</div></div>
+                </div>
+              </div>
+              <div data-hf-id="hf-l9qt" class="s2-stage-card">
+                <div data-hf-id="hf-8hpo" class="s2-node-hdr"><span data-hf-id="hf-1ghp">RAW STUDIO</span><span data-hf-id="hf-eo7r">INPUT</span></div>
+                <div data-hf-id="hf-6o7e" class="s2-viewport"><img data-hf-id="hf-27cq" class="s2-mattress" src="assets/products/puffy_cloud_45deg_dirty.png" data-var-src="scene2-cloud-raw-src" alt="Cloud Input" /></div>
+              </div>
+              <div data-hf-id="hf-yq4p" class="s2-stage-card">
+                <div data-hf-id="hf-83en" class="s2-node-hdr">
+                  <span data-hf-id="hf-qfyq">CLOUD CUTOUT</span>
+                  <div class="layout-anchor"><span data-hf-id="hf-7u65" id="s2-status-1" class="s2-status motion-rig">[200 OK]</span></div>
+                </div>
+                <div data-hf-id="hf-0g5q" class="s2-viewport">
+                  <div class="layout-anchor s2-mattress-anchor">
+                    <img data-hf-id="hf-r09i" id="s2-clean-1" class="s2-mattress motion-rig" style="opacity: 0;" src="assets/products/puffy_cloud_45deg_clean.png" data-var-src="scene2-cloud-clean-src" alt="Cloud Clean" />
+                  </div>
+                  <div class="layout-anchor-abs s2-laser-anchor">
+                    <div data-hf-id="hf-wcuc" id="s2-laser-1" class="s2-laser motion-rig"></div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="s2-stage-card">
-              <div class="s2-node-hdr"><span>RAW STUDIO</span><span>INPUT</span></div>
-              <div class="s2-viewport"><img class="s2-mattress" src="assets/products/puffy_cloud_45deg_dirty.png" alt="Cloud Input" /></div>
-            </div>
-            <div class="s2-stage-card">
-              <div class="s2-node-hdr"><span>CLOUD CUTOUT</span><span id="s2-status-1" class="s2-status">[STATUS: 200 OK]</span></div>
-              <div class="s2-viewport">
-                <img id="s2-clean-1" class="s2-mattress" style="opacity: 0;" src="assets/products/puffy_cloud_45deg_clean.png" alt="Cloud Clean" />
-                <div id="s2-laser-1" class="s2-laser"></div>
-              </div>
-            </div>
-          </div>
 
-          <!-- TRACK 2: ROYAL -->
-          <div id="s2-track-2" class="s2-track" data-tuner-target data-tuner-id="s2-track-2">
-            <div class="s2-prompt-card">
-              <div class="s2-node-hdr"><span>PROMPT // ROYAL</span><span class="s2-badge">NODE 02</span></div>
-              <div class="s2-prompt-code">
-                <div id="s2-type-r1" class="s2-type-line">&gt; isolate_mattress --model=royal</div>
-                <div id="s2-type-r2" class="s2-type-line">&gt; preserve_embroidery --strict</div>
+            <!-- TRACK 2: ROYAL -->
+            <div data-hf-id="hf-w3jv" id="track_royal" class="s2-track" data-tuner-target data-tuner-id="track_royal">
+              <div data-hf-id="hf-j9xd" class="s2-prompt-card">
+                <div data-hf-id="hf-9abq" class="s2-node-hdr"><span data-hf-id="hf-95ec">PROMPT // ROYAL</span><span data-hf-id="hf-l5sa" class="s2-badge">NODE 02</span></div>
+                <div data-hf-id="hf-vd9w" class="s2-prompt-code">
+                  <div class="layout-anchor"><div data-hf-id="hf-s1yx" id="s2-type-r1" class="s2-type-line motion-rig" data-var-text="scene2-royal-prompt-1">&gt; isolate_mattress --model=royal</div></div>
+                  <div class="layout-anchor"><div data-hf-id="hf-zr27" id="s2-type-r2" class="s2-type-line motion-rig" data-var-text="scene2-royal-prompt-2">&gt; preserve_embroidery --strict</div></div>
+                </div>
+              </div>
+              <div data-hf-id="hf-zx1s" class="s2-stage-card">
+                <div data-hf-id="hf-8w0p" class="s2-node-hdr"><span data-hf-id="hf-4qfl">RAW STUDIO</span><span data-hf-id="hf-tdef">INPUT</span></div>
+                <div data-hf-id="hf-0ugr" class="s2-viewport"><img data-hf-id="hf-ne9k" class="s2-mattress" src="assets/products/puffy_royal_45deg_dirty.png" data-var-src="scene2-royal-raw-src" alt="Royal Input" /></div>
+              </div>
+              <div data-hf-id="hf-ziqr" class="s2-stage-card">
+                <div data-hf-id="hf-a2xs" class="s2-node-hdr">
+                  <span data-hf-id="hf-vsjc">ROYAL CUTOUT</span>
+                  <div class="layout-anchor"><span data-hf-id="hf-5pam" id="s2-status-2" class="s2-status motion-rig">[200 OK]</span></div>
+                </div>
+                <div data-hf-id="hf-18rs" class="s2-viewport">
+                  <div class="layout-anchor s2-mattress-anchor">
+                    <img data-hf-id="hf-81jv" id="s2-clean-2" class="s2-mattress motion-rig" style="opacity: 0;" src="assets/products/puffy_royal_45deg_clean.png" data-var-src="scene2-royal-clean-src" alt="Royal Clean" />
+                  </div>
+                  <div class="layout-anchor-abs s2-laser-anchor">
+                    <div data-hf-id="hf-50q7" id="s2-laser-2" class="s2-laser motion-rig"></div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="s2-stage-card">
-              <div class="s2-node-hdr"><span>RAW STUDIO</span><span>INPUT</span></div>
-              <div class="s2-viewport"><img class="s2-mattress" src="assets/products/puffy_royal_45deg_dirty.png" alt="Royal Input" /></div>
-            </div>
-            <div class="s2-stage-card">
-              <div class="s2-node-hdr"><span>ROYAL CUTOUT</span><span id="s2-status-2" class="s2-status">[STATUS: 200 OK]</span></div>
-              <div class="s2-viewport">
-                <img id="s2-clean-2" class="s2-mattress" style="opacity: 0;" src="assets/products/puffy_royal_45deg_clean.png" alt="Royal Clean" />
-                <div id="s2-laser-2" class="s2-laser"></div>
+
+            <!-- TRACK 3: LUX -->
+            <div data-hf-id="hf-inhz" id="track_lux" class="s2-track" data-tuner-target data-tuner-id="track_lux">
+              <div data-hf-id="hf-dtbl" class="s2-prompt-card s2-prompt-card-fault">
+                <div data-hf-id="hf-jt5z" class="s2-node-hdr s2-node-hdr-fault"><span data-hf-id="hf-8c7u">PROMPT // LUX</span><span data-hf-id="hf-hnq3" class="s2-badge s2-badge-fault">NODE 03</span></div>
+                <div data-hf-id="hf-u6ct" class="s2-prompt-code">
+                  <div class="layout-anchor"><div data-hf-id="hf-zvf3" id="s2-type-l1" class="s2-type-line motion-rig" data-var-text="scene2-lux-prompt-1">&gt; isolate_mattress --model=lux</div></div>
+                  <div class="layout-anchor"><div data-hf-id="hf-fgjs" id="s2-type-l2" class="s2-type-line motion-rig" data-var-text="scene2-lux-prompt-2">&gt; ground_shadow --verify</div></div>
+                </div>
+              </div>
+              <div data-hf-id="hf-rqhv" class="s2-stage-card s2-stage-card-fault">
+                <div data-hf-id="hf-n0nb" class="s2-node-hdr s2-node-hdr-fault"><span data-hf-id="hf-5xco">RAW STUDIO</span><span data-hf-id="hf-sz3e">INPUT</span></div>
+                <div data-hf-id="hf-ygml" class="s2-viewport"><img data-hf-id="hf-i65e" class="s2-mattress" src="assets/products/puffy_lux_45deg_dirty.png" data-var-src="scene2-lux-raw-src" alt="Lux Input" /></div>
+              </div>
+              <div data-hf-id="hf-gc52" id="s2-lux-cutout-card" class="s2-stage-card s2-stage-card-fault">
+                <div id="s2-fault-flash-anchor" class="layout-anchor-abs">
+                  <div data-hf-id="hf-iyp0" id="s2-fault-flash" class="motion-rig"></div>
+                </div>
+                <div data-hf-id="hf-mmca" class="s2-node-hdr s2-node-hdr-fault">
+                  <span data-hf-id="hf-kfju">LUX CUTOUT</span>
+                  <div class="layout-anchor s2-status-wrap">
+                    <span id="s2-fault-led" class="motion-rig" aria-hidden="true"></span>
+                    <span data-hf-id="hf-uvcq" id="s2-status-3" class="s2-status s2-status-fault motion-rig">[FAULT / ANOMALY]</span>
+                  </div>
+                </div>
+                <div data-hf-id="hf-yuxm" class="s2-viewport">
+                  <div class="layout-anchor s2-mattress-anchor">
+                    <img data-hf-id="hf-zngw" id="s2-clean-3" class="s2-mattress motion-rig" style="opacity: 0;" src="assets/products/puffy_lux_45deg_clean.png" data-var-src="scene2-lux-clean-src" alt="Lux Clean" />
+                  </div>
+                  <div class="layout-anchor-abs s2-laser-anchor">
+                    <div data-hf-id="hf-yi2e" id="s2-laser-3" class="s2-laser s2-laser-fault motion-rig"></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -291,35 +494,56 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
 
-      // 0.00s - 1.67s: Wide overview (1.0s hold) -> push into Master Repo
+      // 0.00s - 1.15s: Wide 3-track overview -> push into Master Repo (relative to #s2-camera-anchor)
       tl.fromTo(
         '#s2-camera-rig',
-        { autoAlpha: 0, scale: 0.62, x: -240, y: -120 },
-        { autoAlpha: 1, scale: 0.66, x: -220, y: -110, duration: 0.33, ease: 'power2.out' },
+        { autoAlpha: 0, scale: 0.60, x: -250, y: -120 },
+        { autoAlpha: 1, scale: 0.64, x: -230, y: -115, duration: 0.30, ease: 'power2.out' },
         0.0
-      ).to('#s2-camera-rig', { scale: 1.15, x: 420, y: -140, duration: 0.34, ease: 'power2.inOut' }, 1.33);
+      ).to('#s2-camera-rig', { scale: 1.12, x: 420, y: -140, duration: 0.30, ease: 'power2.inOut' }, 0.85);
 
-      // 1.67s - 4.50s: Track 1 (Cloud)
-      tl.fromTo('#s2-pulse-1', { strokeDashoffset: 1200 }, { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut' }, 1.67)
-        .to('#s2-camera-rig', { scale: 1.05, x: -20, y: 270, duration: 0.45, ease: 'power2.inOut' }, 1.67)
-        .fromTo('#s2-type-c1', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.55, ease: 'steps(28)' }, 1.9)
-        .fromTo('#s2-type-c2', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.55, ease: 'steps(28)' }, 2.45)
-        .to('#s2-camera-rig', { scale: 1.08, x: -920, y: 270, duration: 0.65, ease: 'power2.inOut' }, 2.85)
-        .fromTo('#s2-laser-1', { opacity: 0, y: 0 }, { opacity: 1, y: 230, duration: 0.45, ease: 'power1.inOut' }, 3.45)
-        .to('#s2-laser-1', { opacity: 0, duration: 0.15 }, 3.9)
-        .fromTo('#s2-clean-1', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 3.75)
-        .fromTo('#s2-status-1', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 4.0);
+      // 1.15s - 2.95s: Track 1 (Cloud) - 200 OK
+      tl.fromTo('#s2-pulse-1', { strokeDashoffset: 2200 }, { strokeDashoffset: 0, duration: 0.65, ease: 'power2.inOut' }, 1.15)
+        .to('#s2-camera-rig', { scale: 1.05, x: -20, y: 250, duration: 0.38, ease: 'power2.inOut' }, 1.15)
+        .fromTo('#s2-type-c1', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.42, ease: 'steps(28)' }, 1.35)
+        .fromTo('#s2-type-c2', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.42, ease: 'steps(28)' }, 1.78)
+        .to('#s2-camera-rig', { scale: 1.08, x: -920, y: 250, duration: 0.48, ease: 'power2.inOut' }, 2.02)
+        .fromTo('#s2-laser-1', { opacity: 0, y: 0 }, { opacity: 1, y: 230, duration: 0.36, ease: 'power1.inOut' }, 2.42)
+        .to('#s2-laser-1', { opacity: 0, duration: 0.12 }, 2.78)
+        .fromTo('#s2-clean-1', { opacity: 0 }, { opacity: 1, duration: 0.20 }, 2.65)
+        .fromTo('#s2-status-1', { opacity: 0 }, { opacity: 1, duration: 0.18 }, 2.75);
 
-      // 4.50s - 6.67s: Track 2 (Royal)
-      tl.fromTo('#s2-pulse-2', { strokeDashoffset: 1200 }, { strokeDashoffset: 0, duration: 0.65, ease: 'power2.inOut' }, 4.5)
-        .to('#s2-camera-rig', { scale: 1.05, x: -20, y: -180, duration: 0.4, ease: 'power2.inOut' }, 4.5)
-        .fromTo('#s2-type-r1', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.45, ease: 'steps(28)' }, 4.75)
-        .fromTo('#s2-type-r2', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.45, ease: 'steps(28)' }, 5.2)
-        .to('#s2-camera-rig', { scale: 1.08, x: -920, y: -180, duration: 0.55, ease: 'power2.inOut' }, 5.45)
-        .fromTo('#s2-laser-2', { opacity: 0, y: 0 }, { opacity: 1, y: 230, duration: 0.4, ease: 'power1.inOut' }, 5.95)
-        .to('#s2-laser-2', { opacity: 0, duration: 0.15 }, 6.35)
-        .fromTo('#s2-clean-2', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 6.2)
-        .fromTo('#s2-status-2', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 6.4);
+      // 2.95s - 4.75s: Track 2 (Royal) - 200 OK
+      tl.fromTo('#s2-pulse-2', { strokeDashoffset: 2200 }, { strokeDashoffset: 0, duration: 0.65, ease: 'power2.inOut' }, 2.95)
+        .to('#s2-camera-rig', { scale: 1.05, x: -20, y: -180, duration: 0.38, ease: 'power2.inOut' }, 2.95)
+        .fromTo('#s2-type-r1', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.42, ease: 'steps(28)' }, 3.15)
+        .fromTo('#s2-type-r2', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.42, ease: 'steps(28)' }, 3.58)
+        .to('#s2-camera-rig', { scale: 1.08, x: -920, y: -180, duration: 0.48, ease: 'power2.inOut' }, 3.82)
+        .fromTo('#s2-laser-2', { opacity: 0, y: 0 }, { opacity: 1, y: 230, duration: 0.36, ease: 'power1.inOut' }, 4.22)
+        .to('#s2-laser-2', { opacity: 0, duration: 0.12 }, 4.58)
+        .fromTo('#s2-clean-2', { opacity: 0 }, { opacity: 1, duration: 0.20 }, 4.45)
+        .fromTo('#s2-status-2', { opacity: 0 }, { opacity: 1, duration: 0.18 }, 4.55);
+
+      // 4.75s - 6.67s: Track 3 (Lux) - Red FAULT Blinking (6.00s - 6.67s)
+      tl.fromTo('#s2-pulse-3', { strokeDashoffset: 2200 }, { strokeDashoffset: 0, duration: 0.65, ease: 'power2.inOut' }, 4.75)
+        .to('#s2-camera-rig', { scale: 1.05, x: -20, y: -610, duration: 0.38, ease: 'power2.inOut' }, 4.75)
+        .fromTo('#s2-type-l1', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.40, ease: 'steps(28)' }, 4.95)
+        .fromTo('#s2-type-l2', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.40, ease: 'steps(28)' }, 5.35)
+        .to('#s2-camera-rig', { scale: 1.10, x: -920, y: -610, duration: 0.46, ease: 'power2.inOut' }, 5.56)
+        .fromTo('#s2-laser-3', { opacity: 0, y: 0 }, { opacity: 1, y: 230, duration: 0.35, ease: 'power1.inOut' }, 5.85)
+        .to('#s2-laser-3', { opacity: 0, duration: 0.10 }, 6.20)
+        .fromTo('#s2-clean-3', { opacity: 0 }, { opacity: 1, duration: 0.18 }, 6.00)
+        .fromTo('#s2-status-3', { opacity: 0 }, { opacity: 1, duration: 0.10 }, 6.00)
+        .fromTo('#s2-fault-led', { opacity: 0 }, { opacity: 1, duration: 0.08 }, 6.00)
+        .fromTo('#s2-fault-flash', { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'power2.out' }, 6.00)
+        .to('#s2-fault-flash', { opacity: 0.18, duration: 0.12, ease: 'power1.inOut' }, 6.14)
+        .to('#s2-fault-led', { opacity: 0.15, duration: 0.12 }, 6.14)
+        .to('#s2-fault-flash', { opacity: 1, duration: 0.12, ease: 'power2.out' }, 6.28)
+        .to('#s2-fault-led', { opacity: 1, duration: 0.12 }, 6.28)
+        .to('#s2-fault-flash', { opacity: 0.20, duration: 0.12, ease: 'power1.inOut' }, 6.42)
+        .to('#s2-fault-led', { opacity: 0.15, duration: 0.12 }, 6.42)
+        .to('#s2-fault-flash', { opacity: 1, duration: 0.11, ease: 'power2.out' }, 6.56)
+        .to('#s2-fault-led', { opacity: 1, duration: 0.11 }, 6.56);
 
       window.__timelines['scene_02_pipeline_flow'] = tl;
     })();

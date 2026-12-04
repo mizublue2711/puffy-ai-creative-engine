@@ -1,5 +1,9 @@
 <template>
   <style>
+    :root {
+      --font-size-chunk: 160px;
+    }
+
     #root {
       position: absolute;
       inset: 0;
@@ -9,8 +13,32 @@
       color: #F8FAFC;
     }
 
-    #s1-shake-wrap {
+    .layout-anchor {
       position: absolute;
+      pointer-events: none;
+    }
+
+    .motion-rig {
+      position: relative;
+      will-change: transform, opacity;
+    }
+
+    #s1-shake-anchor {
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #s1-shake-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .s1-chunk-anchor {
       inset: 0;
       display: flex;
       align-items: center;
@@ -18,9 +46,7 @@
     }
 
     .s1-chunk {
-      position: absolute;
       font-family: 'Outfit', sans-serif;
-      font-size: 160px;
       font-weight: 900;
       line-height: 0.94;
       letter-spacing: -0.04em;
@@ -33,8 +59,27 @@
       visibility: hidden;
     }
 
+    #s1-chunk1 {
+      font-size: var(--scene1-font-size-chunk1, var(--font-size-chunk, 160px));
+    }
+
+    #s1-chunk2 {
+      font-size: var(--scene1-font-size-chunk2, var(--font-size-chunk, 160px));
+    }
+
+    #s1-chunk3 {
+      font-size: var(--scene1-font-size-chunk3, var(--font-size-chunk, 160px));
+    }
+
+    #s1-trigger-anchor {
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     #s1-trigger-assembly {
-      position: absolute;
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -42,6 +87,13 @@
       gap: 44px;
       opacity: 0;
       visibility: hidden;
+    }
+
+    #s1-question-anchor {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     #s1-question {
@@ -52,9 +104,16 @@
       text-shadow: 0 0 36px rgba(0, 229, 255, 0.75), 0 0 80px rgba(0, 229, 255, 0.35);
     }
 
+    #s1-trigger-btn-anchor {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     #s1-trigger-btn {
-      width: var(--trigger-w, 680px);
-      height: var(--trigger-h, 128px);
+      width: var(--scene1-trigger-width, 680px);
+      height: var(--scene1-trigger-height, 128px);
       border-radius: 18px;
       background: rgba(11, 16, 24, 0.94);
       border: 2px solid #00E5FF;
@@ -62,6 +121,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 16px;
       font-family: 'Outfit', sans-serif;
       font-size: 46px;
       font-weight: 700;
@@ -70,8 +130,16 @@
       text-transform: uppercase;
     }
 
+    #s1-ripple-anchor {
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, calc(-50% + 85px));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     #s1-ripple {
-      position: absolute;
       width: 140px;
       height: 140px;
       border-radius: 50%;
@@ -82,13 +150,15 @@
       pointer-events: none;
     }
 
+    #s1-cursor-anchor {
+      left: 960px;
+      top: 625px;
+      z-index: 20;
+    }
+
     #s1-cursor {
-      position: absolute;
-      left: 0;
-      top: 0;
       width: 34px;
       height: 34px;
-      z-index: 20;
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
@@ -96,22 +166,55 @@
     }
   </style>
 
-  <div id="root" data-composition-id="scene_01_slam_hook" data-width="1920" data-height="1080">
-    <div id="s1-shake-wrap">
-      <div id="s1-chunk1" class="s1-chunk" data-tuner-target data-tuner-id="s1-chunk1">WHAT&#10;HAPPENS</div>
-      <div id="s1-chunk2" class="s1-chunk">IN THE&#10;MILLISECOND</div>
-      <div id="s1-chunk3" class="s1-chunk">AFTER&#10;YOU HIT</div>
+  <div data-hf-id="hf-ioar" id="root" data-composition-id="scene_01_slam_hook" data-width="1920" data-height="1080" data-composition-variables="[
+      {&quot;id&quot;:&quot;scene1-chunk1-text&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Opening Copy 1&quot;,&quot;default&quot;:&quot;WHAT\nHAPPENS&quot;,&quot;maxLength&quot;:80},
+      {&quot;id&quot;:&quot;scene1-chunk2-text&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Opening Copy 2&quot;,&quot;default&quot;:&quot;IN THE\nMILLISECOND&quot;,&quot;maxLength&quot;:80},
+      {&quot;id&quot;:&quot;scene1-chunk3-text&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Opening Copy 3&quot;,&quot;default&quot;:&quot;AFTER\nYOU HIT&quot;,&quot;maxLength&quot;:80},
+      {&quot;id&quot;:&quot;scene1-font-size-chunk1&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Copy 1 Font Size&quot;,&quot;default&quot;:160,&quot;min&quot;:80,&quot;max&quot;:240,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;},
+      {&quot;id&quot;:&quot;scene1-font-size-chunk2&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Copy 2 Font Size&quot;,&quot;default&quot;:160,&quot;min&quot;:80,&quot;max&quot;:240,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;},
+      {&quot;id&quot;:&quot;scene1-font-size-chunk3&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Copy 3 Font Size&quot;,&quot;default&quot;:160,&quot;min&quot;:80,&quot;max&quot;:240,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;},
+      {&quot;id&quot;:&quot;scene1-trigger-label&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Trigger Label&quot;,&quot;default&quot;:&quot;TRIGGER&quot;,&quot;maxLength&quot;:32},
+      {&quot;id&quot;:&quot;scene1-trigger-width&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Trigger Width&quot;,&quot;default&quot;:680,&quot;min&quot;:400,&quot;max&quot;:1000,&quot;step&quot;:4,&quot;unit&quot;:&quot;px&quot;},
+      {&quot;id&quot;:&quot;scene1-trigger-height&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Trigger Height&quot;,&quot;default&quot;:128,&quot;min&quot;:72,&quot;max&quot;:240,&quot;step&quot;:2,&quot;unit&quot;:&quot;px&quot;},
+      {&quot;id&quot;:&quot;scene1-click-at&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Click Time&quot;,&quot;default&quot;:2.53,&quot;min&quot;:1.5,&quot;max&quot;:2.9,&quot;step&quot;:0.01,&quot;unit&quot;:&quot;s&quot;}
+    ]">
+    <div id="s1-shake-anchor" class="layout-anchor">
+      <div data-hf-id="hf-9o5x" id="s1-shake-wrap" class="motion-rig">
+        <div class="layout-anchor s1-chunk-anchor">
+          <div data-hf-id="hf-mkg3" id="s1-chunk1" class="s1-chunk motion-rig" data-tuner-target="" data-tuner-id="s1-chunk1" data-var-text="scene1-chunk1-text">WHAT
+HAPPENS</div>
+        </div>
+        <div class="layout-anchor s1-chunk-anchor">
+          <div data-hf-id="hf-rqpj" id="s1-chunk2" class="s1-chunk motion-rig" data-var-text="scene1-chunk2-text">IN THE
+MILLISECOND</div>
+        </div>
+        <div class="layout-anchor s1-chunk-anchor">
+          <div data-hf-id="hf-8qex" id="s1-chunk3" class="s1-chunk motion-rig" data-var-text="scene1-chunk3-text">AFTER
+YOU HIT</div>
+        </div>
 
-      <div id="s1-trigger-assembly" data-tuner-target data-tuner-id="s1-trigger">
-        <div id="s1-question">?</div>
-        <div id="s1-trigger-btn">⚡ TRIGGER</div>
-        <div id="s1-ripple"></div>
+        <div id="s1-trigger-anchor" class="layout-anchor">
+          <div data-hf-id="hf-bi2o" id="s1-trigger-assembly" class="motion-rig" data-tuner-target="" data-tuner-id="s1-trigger">
+            <div id="s1-question-anchor" class="layout-anchor">
+              <div data-hf-id="hf-ep4v" id="s1-question" class="motion-rig">?</div>
+            </div>
+            <div id="s1-trigger-btn-anchor" class="layout-anchor">
+              <div data-hf-id="hf-2t5o" id="s1-trigger-btn" class="motion-rig">⚡ <span data-hf-id="hf-tqaq" id="s1-trigger-label" data-var-text="scene1-trigger-label">TRIGGER</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="s1-ripple-anchor" class="layout-anchor">
+          <div data-hf-id="hf-jeys" id="s1-ripple" class="motion-rig"></div>
+        </div>
       </div>
     </div>
 
-    <svg id="s1-cursor" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 2 L20 11 L13 13.5 L10 21 Z" fill="#FFFFFF" stroke="#00E5FF" stroke-width="1.6" stroke-linejoin="round" />
-    </svg>
+    <div id="s1-cursor-anchor" class="layout-anchor">
+      <svg data-hf-id="hf-ftnv" id="s1-cursor" class="motion-rig" viewBox="0 0 24 24" aria-hidden="true">
+        <path data-hf-id="hf-k2cu" d="M4 2 L20 11 L13 13.5 L10 21 Z" fill="#FFFFFF" stroke="#00E5FF" stroke-width="1.6" stroke-linejoin="round" />
+      </svg>
+    </div>
   </div>
 
   <script>
@@ -124,28 +227,32 @@
         triggerKey: { label: 'TRIGGER', width: 680, height: 128, appearAt: 1.5, clickAt: 2.53 },
         questionMark: { size: 130, color: '#00E5FF' }
       };
+      const vars = window.__hyperframes?.getVariables?.() || {};
 
       const c1 = document.getElementById('s1-chunk1');
       const c2 = document.getElementById('s1-chunk2');
       const c3 = document.getElementById('s1-chunk3');
       const qEl = document.getElementById('s1-question');
-      const btnEl = document.getElementById('s1-trigger-btn');
+      const trigLabel = document.getElementById('s1-trigger-label');
 
-      c1.textContent = cfg.chunk1.lines.join('\n');
-      c2.textContent = cfg.chunk2.lines.join('\n');
-      c3.textContent = cfg.chunk3.lines.join('\n');
-      c1.style.fontSize = cfg.chunk1.fontSize + 'px';
-      c2.style.fontSize = cfg.chunk2.fontSize + 'px';
-      c3.style.fontSize = cfg.chunk3.fontSize + 'px';
+      c1.textContent = vars['scene1-chunk1-text'] ?? cfg.chunk1.lines.join('\n');
+      c2.textContent = vars['scene1-chunk2-text'] ?? cfg.chunk2.lines.join('\n');
+      c3.textContent = vars['scene1-chunk3-text'] ?? cfg.chunk3.lines.join('\n');
+      trigLabel.textContent = vars['scene1-trigger-label'] ?? cfg.triggerKey.label;
+
+      const rootEl = document.getElementById('root');
+      rootEl.style.setProperty('--font-size-chunk', (cfg.chunk1.fontSize || 160) + 'px');
+      if (vars['scene1-font-size-chunk1']) rootEl.style.setProperty('--scene1-font-size-chunk1', vars['scene1-font-size-chunk1'] + 'px');
+      if (vars['scene1-font-size-chunk2']) rootEl.style.setProperty('--scene1-font-size-chunk2', vars['scene1-font-size-chunk2'] + 'px');
+      if (vars['scene1-font-size-chunk3']) rootEl.style.setProperty('--scene1-font-size-chunk3', vars['scene1-font-size-chunk3'] + 'px');
+
       qEl.style.fontSize = cfg.questionMark.size + 'px';
       qEl.style.color = cfg.questionMark.color;
-      btnEl.textContent = '⚡ ' + cfg.triggerKey.label;
-      btnEl.style.width = 'var(--trigger-w, ' + cfg.triggerKey.width + 'px)';
-      btnEl.style.height = 'var(--trigger-h, ' + cfg.triggerKey.height + 'px)';
+      const clickAt = Number(vars['scene1-click-at'] ?? cfg.triggerKey.clickAt);
 
       const tl = gsap.timeline({ paused: true });
 
-      // Chunk 1 (0.0s -> 0.5s) with strict sequential autoAlpha gating
+      // Chunk 1 (0.0s -> 0.5s): relative slam & shake
       tl.fromTo(
         '#s1-chunk1',
         { scale: cfg.slamScale || 2.1, autoAlpha: 0, filter: 'blur(16px)' },
@@ -173,30 +280,30 @@
         cfg.chunk3.start
       ).set('#s1-chunk3', { autoAlpha: 0 }, cfg.triggerKey.appearAt);
 
-      // Trigger Assembly (1.5s -> 3.0s)
+      // Trigger Assembly (1.5s -> 3.0s): relative motion rigs
       tl.fromTo(
         '#s1-trigger-assembly',
         { autoAlpha: 0, scale: 0.92, y: 20 },
         { autoAlpha: 1, scale: 1.0, y: 0, duration: 0.35, ease: 'power3.out' },
         cfg.triggerKey.appearAt
       )
-        .fromTo('#s1-question', { y: 0 }, { y: -10, duration: 0.45, ease: 'sine.inOut' }, 1.85)
+        .fromTo('#s1-question', { y: 0 }, { y: -12, duration: 0.45, ease: 'sine.inOut' }, 1.85)
         .to('#s1-question', { y: 0, duration: 0.45, ease: 'sine.inOut' }, 2.3);
 
-      // Cursor tracks in & clicks TRIGGER at 2.53s -> Shockwave -> Fade out
+      // Cursor tracks in relative to its anchor (960px, 625px) & clicks TRIGGER at 2.53s
       tl.fromTo(
         '#s1-cursor',
-        { autoAlpha: 0, x: 1320, y: 840 },
-        { autoAlpha: 1, x: 960, y: 625, duration: 0.35, ease: 'power3.out' },
+        { autoAlpha: 0, x: 360, y: 215 },
+        { autoAlpha: 1, x: 0, y: 0, duration: 0.35, ease: 'power3.out' },
         2.18
       )
-        .to('#s1-trigger-btn', { scale: 0.96, duration: 0.06 }, cfg.triggerKey.clickAt)
-        .to('#s1-trigger-btn', { scale: 1.0, duration: 0.12 }, cfg.triggerKey.clickAt + 0.06)
+        .to('#s1-trigger-btn', { scale: 0.96, duration: 0.06 }, clickAt)
+        .to('#s1-trigger-btn', { scale: 1.0, duration: 0.12 }, clickAt + 0.06)
         .fromTo(
           '#s1-ripple',
           { autoAlpha: 0.95, scale: 0.6 },
           { autoAlpha: 0, scale: 4.4, duration: 0.42, ease: 'power2.out' },
-          cfg.triggerKey.clickAt
+          clickAt
         )
         .to('#s1-shake-wrap', { autoAlpha: 0, scale: 0.85, duration: 0.32, ease: 'power2.in' }, 2.66)
         .to('#s1-cursor', { autoAlpha: 0, duration: 0.2 }, 2.66);

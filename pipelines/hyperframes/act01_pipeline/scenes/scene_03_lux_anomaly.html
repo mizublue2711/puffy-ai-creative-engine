@@ -9,34 +9,67 @@
       color: #F8FAFC;
     }
 
+    .layout-anchor {
+      position: relative;
+    }
+
+    .layout-anchor-abs {
+      position: absolute;
+    }
+
+    .motion-rig {
+      position: relative;
+      will-change: transform, opacity;
+    }
+
+    #s3-camera-anchor {
+      position: absolute;
+      inset: 0;
+    }
+
     #s3-camera-rig {
       position: absolute;
       inset: 0;
-      transform-origin: 960px 540px;
+      transform-origin: 1318px 618px;
     }
 
     #s3-stage-wrap {
       position: absolute;
       inset: 0;
+      display: grid;
+      grid-template-columns: 45fr 55fr;
+      align-items: center;
+      gap: 48px;
+      padding: 80px 100px;
+      box-sizing: border-box;
+    }
+
+    #s3-left-col {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: var(--dilemma-offset-y, 64px);
+      width: 100%;
+    }
+
+    #s3-lux-card-anchor {
+      width: 100%;
+      max-width: 720px;
     }
 
     #s3-lux-card {
       position: relative;
-      width: 640px;
-      height: 380px;
+      width: 100%;
+      height: 520px;
+      box-sizing: border-box;
       background: rgba(14, 19, 29, 0.94);
-      border: 1px solid rgba(255, 59, 92, 0.5);
+      border: 1px solid rgba(255, 51, 102, 0.55);
       border-radius: 22px;
-      padding: 24px 28px;
+      padding: 26px 30px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 32px rgba(255, 59, 92, 0.16);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 36px rgba(255, 51, 102, 0.18);
     }
 
     .s3-hdr {
@@ -54,9 +87,9 @@
       font-size: 14px;
       padding: 5px 12px;
       border-radius: 6px;
-      background: rgba(255, 59, 92, 0.14);
-      border: 1px solid rgba(255, 59, 92, 0.5);
-      color: #FF3B5C;
+      background: rgba(255, 51, 102, 0.16);
+      border: 1px solid rgba(255, 51, 102, 0.55);
+      color: #FF3366;
       opacity: 0;
     }
 
@@ -68,100 +101,155 @@
       justify-content: center;
     }
 
-    #s3-shadow-plate {
+    #s3-shadow-anchor {
       position: absolute;
-      bottom: 24px;
-      width: 340px;
-      height: 36px;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    #s3-shadow-plate {
+      width: 380px;
+      height: 40px;
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0) 72%);
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0) 72%);
       opacity: 0.78;
     }
 
+    #s3-lux-img-anchor {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     #s3-lux-img {
-      width: 78%;
-      height: 78%;
+      width: 80%;
+      height: 80%;
       object-fit: contain;
     }
 
-    #s3-metric-line {
+    #s3-metric-line-anchor {
       position: absolute;
       left: 50%;
-      top: 52%;
+      top: 50%;
+      margin-left: -1px;
+    }
+
+    #s3-metric-line {
       width: 2px;
-      height: 0;
-      border-left: 2px dashed #FF3B5C;
-      transform: translateX(-50%);
+      height: 82px;
+      border-left: 2px dashed #FF3366;
+      transform-origin: top center;
       opacity: 0;
+    }
+
+    #s3-metric-readout-anchor {
+      position: absolute;
+      left: calc(50% + 18px);
+      top: 56%;
     }
 
     #s3-metric-readout {
-      position: absolute;
-      left: calc(50% + 18px);
-      top: 58%;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 700;
-      color: #FF3B5C;
-      background: rgba(11, 13, 17, 0.92);
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 59, 92, 0.5);
+      color: #FF3366;
+      background: rgba(11, 13, 17, 0.94);
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 51, 102, 0.55);
       opacity: 0;
     }
 
+    #s3-anomaly-badge-anchor {
+      align-self: center;
+    }
+
     #s3-anomaly-badge {
-      position: absolute;
-      bottom: -46px;
-      left: calc(50% + var(--alert-offset-x, 0px));
-      transform: translateX(-50%);
       font-family: 'JetBrains Mono', monospace;
       font-size: 15px;
       font-weight: 700;
       letter-spacing: 0.06em;
       color: #FFE4E9;
-      background: rgba(255, 59, 92, 0.24);
-      border: 1px solid #FF3B5C;
-      box-shadow: 0 0 24px rgba(255, 59, 92, 0.45);
-      padding: 7px 16px;
+      background: rgba(255, 51, 102, 0.24);
+      border: 1px solid #FF3366;
+      box-shadow: 0 0 24px rgba(255, 51, 102, 0.45);
+      padding: 8px 18px;
       border-radius: 8px;
       white-space: nowrap;
       opacity: 0;
     }
 
+    #s3-right-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      width: 100%;
+    }
+
+    #s3-dilemma-anchor {
+      width: 100%;
+    }
+
     #s3-dilemma-zone {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 26px;
+      align-items: flex-start;
+      gap: 36px;
+      width: 100%;
       opacity: 0;
     }
 
+    #s3-dilemma-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FF3366;
+    }
+
     #s3-dilemma-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       font-family: 'Outfit', sans-serif;
-      font-size: 32px;
-      font-weight: 500;
-      line-height: 1.4;
-      text-align: center;
-      white-space: pre-line;
-      color: #E2E8F0;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.28;
+      text-align: left;
+      color: #F8FAFC;
+    }
+
+    .s3-type-line {
+      display: inline-block;
+      white-space: nowrap;
+      clip-path: inset(0 100% 0 0);
+    }
+
+    .s3-type-accent {
+      color: #00E5FF;
     }
 
     #s3-buttons {
       display: flex;
       align-items: center;
-      gap: 32px;
+      gap: 28px;
     }
 
     .s3-btn {
       font-family: 'JetBrains Mono', monospace;
       font-size: 22px;
       font-weight: 700;
-      padding: 16px 36px;
-      border-radius: 12px;
+      padding: 18px 36px;
+      border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(14, 19, 29, 0.94);
       color: #CBD5E1;
+      white-space: nowrap;
     }
 
     #s3-btn-enter {
@@ -171,61 +259,109 @@
       box-shadow: 0 0 28px rgba(0, 229, 255, 0.4);
     }
 
-    #s3-cursor {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 34px;
-      height: 34px;
+    #s3-cursor-anchor {
+      left: 1318px;
+      top: 618px;
       z-index: 30;
       pointer-events: none;
+    }
+
+    #s3-cursor {
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
       opacity: 0;
-      visibility: hidden;
       filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.7));
     }
 
-    #s3-void-fade {
+    #s3-void-anchor {
       position: absolute;
       inset: 0;
-      background: #0B0D11;
-      opacity: 0;
       z-index: 50;
       pointer-events: none;
     }
+
+    #s3-void-fade {
+      width: 100%;
+      height: 100%;
+      background: #0B0D11;
+      opacity: 0;
+    }
   </style>
 
-  <div id="root" data-composition-id="scene_03_lux_anomaly" data-width="1920" data-height="1080">
-    <div id="s3-camera-rig">
-      <div id="s3-stage-wrap">
-        <div id="s3-lux-card" data-tuner-target data-tuner-id="s3-lux-card">
-          <div class="s3-hdr">
-            <span>TRACK 03 // LUX CUTOUT</span>
-            <span id="s3-status-err">[ERR: PHYSICS_DRIFT]</span>
+  <div data-hf-id="hf-zr2z"
+    id="root"
+    data-composition-id="scene_03_lux_anomaly"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[
+      {"id":"scene3-shadow-offset-cm","type":"number","label":"Shadow Offset","default":50.2,"min":0,"max":100,"step":0.1,"unit":"cm"},
+      {"id":"scene3-dilemma-text","type":"string","label":"Dilemma Copy","default":"What happens when you don&#39;t hit Delete...\nbut dare to press [✨ Enter to Dream]","maxLength":240},
+      {"id":"scene3-mattress-src","type":"string","label":"Mattress Asset","default":"assets/products/puffy_lux_45deg_clean.png","maxLength":256},
+      {"id":"scene3-anomaly-label","type":"string","label":"Anomaly Label","default":"ANOMALY: DECOUPLED SHADOW","maxLength":80}
+    ]'
+  >
+    <div id="s3-camera-anchor" class="layout-anchor-abs">
+      <div data-hf-id="hf-y294" id="s3-camera-rig" class="motion-rig">
+        <div data-hf-id="hf-dfij" id="s3-stage-wrap">
+          <div data-hf-id="hf-9qde" id="s3-left-col">
+            <div id="s3-lux-card-anchor" class="layout-anchor">
+              <div data-hf-id="hf-810h" id="s3-lux-card" class="motion-rig" data-tuner-target data-tuner-id="s3-lux-card">
+                <div data-hf-id="hf-e2zb" class="s3-hdr">
+                  <span data-hf-id="hf-lpd0">TRACK 03 // LUX CUTOUT</span>
+                  <div class="layout-anchor"><span data-hf-id="hf-labf" id="s3-status-err" class="motion-rig">[ERR: PHYSICS_DRIFT]</span></div>
+                </div>
+                <div data-hf-id="hf-noem" id="s3-viewport">
+                  <div id="s3-shadow-anchor" class="layout-anchor-abs">
+                    <div data-hf-id="hf-ozzz" id="s3-shadow-plate" class="motion-rig"></div>
+                  </div>
+                  <div id="s3-lux-img-anchor" class="layout-anchor">
+                    <img data-hf-id="hf-769f" id="s3-lux-img" class="motion-rig" src="assets/products/puffy_lux_45deg_clean.png" data-var-src="scene3-mattress-src" alt="Lux Cutout" />
+                  </div>
+                  <div id="s3-metric-line-anchor" class="layout-anchor-abs">
+                    <div data-hf-id="hf-t937" id="s3-metric-line" class="motion-rig"></div>
+                  </div>
+                  <div id="s3-metric-readout-anchor" class="layout-anchor-abs">
+                    <div data-hf-id="hf-ty66" id="s3-metric-readout" class="motion-rig">+00.0cm</div>
+                  </div>
+                </div>
+                <div id="s3-anomaly-badge-anchor" class="layout-anchor">
+                  <div data-hf-id="hf-1o3c" id="s3-anomaly-badge" class="motion-rig">⚠️ <span data-hf-id="hf-90m2" id="s3-anomaly-label" data-var-text="scene3-anomaly-label">ANOMALY: DECOUPLED SHADOW</span></div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div id="s3-viewport">
-            <div id="s3-shadow-plate"></div>
-            <img id="s3-lux-img" src="assets/products/puffy_lux_45deg_clean.png" alt="Lux Cutout" />
-            <div id="s3-metric-line"></div>
-            <div id="s3-metric-readout">+00.0cm</div>
-          </div>
-          <div id="s3-anomaly-badge">⚠️ ANOMALY: DECOUPLED SHADOW</div>
-        </div>
 
-        <div id="s3-dilemma-zone" data-tuner-target data-tuner-id="s3-dilemma">
-          <div id="s3-dilemma-copy">What happens when you don't hit Delete...&#10;but dare to press [✨ Enter to Dream]</div>
-          <div id="s3-buttons">
-            <div id="s3-btn-delete" class="s3-btn">🗑️ Delete</div>
-            <div id="s3-btn-enter" class="s3-btn">✨ enter-to-dream</div>
+          <div data-hf-id="hf-jep7" id="s3-right-col">
+            <div id="s3-dilemma-anchor" class="layout-anchor">
+              <div data-hf-id="hf-hrr0" id="s3-dilemma-zone" class="motion-rig" data-tuner-target data-tuner-id="s3-dilemma">
+                <div data-hf-id="hf-6wbb" id="s3-dilemma-kicker">DECISION GATE // TRACK_03</div>
+                <div data-hf-id="hf-w8ff" id="s3-dilemma-copy">
+                  <div class="layout-anchor"><span data-hf-id="hf-hvfe" id="s3-dilemma-line-1" class="s3-type-line motion-rig">What happens when you don't hit Delete...</span></div>
+                  <div class="layout-anchor"><span data-hf-id="hf-2rou" id="s3-dilemma-line-2" class="s3-type-line s3-type-accent motion-rig">but dare to press [✨ Enter to Dream]</span></div>
+                  <span data-hf-id="hf-7dxf" id="s3-dilemma-variable" data-var-text="scene3-dilemma-text" hidden>What happens when you don&#39;t hit Delete...
+but dare to press [✨ Enter to Dream]</span>
+                </div>
+                <div data-hf-id="hf-armf" id="s3-buttons">
+                  <div class="layout-anchor"><div data-hf-id="hf-kan0" id="s3-btn-delete" class="s3-btn motion-rig">🗑️ Delete</div></div>
+                  <div class="layout-anchor"><div data-hf-id="hf-zk4j" id="s3-btn-enter" class="s3-btn motion-rig">✨ Enter to Dream</div></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <svg id="s3-cursor" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 2 L20 11 L13 13.5 L10 21 Z" fill="#FFFFFF" stroke="#00E5FF" stroke-width="1.6" stroke-linejoin="round" />
-    </svg>
+    <div id="s3-cursor-anchor" class="layout-anchor-abs">
+      <svg data-hf-id="hf-9q75" id="s3-cursor" class="motion-rig" viewBox="0 0 24 24" aria-hidden="true">
+        <path data-hf-id="hf-k2cu" d="M4 2 L20 11 L13 13.5 L10 21 Z" fill="#FFFFFF" stroke="#00E5FF" stroke-width="1.6" stroke-linejoin="round" />
+      </svg>
+    </div>
 
-    <div id="s3-void-fade"></div>
+    <div id="s3-void-anchor" class="layout-anchor-abs">
+      <div data-hf-id="hf-5dll" id="s3-void-fade" class="motion-rig"></div>
+    </div>
   </div>
 
   <script>
@@ -238,24 +374,30 @@
         hesitationDuration: 1.2,
         macroDiveDuration: 1.33
       };
+      const vars = window.__hyperframes?.getVariables?.() || {};
 
-      document.getElementById('s3-anomaly-badge').textContent = '⚠️ ' + cfg.alertBadgeText;
-      document.getElementById('s3-dilemma-copy').textContent = cfg.dilemmaText;
+      document.getElementById('s3-anomaly-label').textContent =
+        vars['scene3-anomaly-label'] ?? cfg.alertBadgeText;
+      const dilemmaText = vars['scene3-dilemma-text'] ?? cfg.dilemmaText;
+      const dilemmaLines = String(dilemmaText).split('\n');
+      document.getElementById('s3-dilemma-line-1').textContent = dilemmaLines[0] || '';
+      document.getElementById('s3-dilemma-line-2').textContent = dilemmaLines.slice(1).join('\n');
 
       const readoutEl = document.getElementById('s3-metric-readout');
       const metricState = { cm: 0 };
+      const shadowOffsetCm = Number(vars['scene3-shadow-offset-cm'] ?? Number.parseFloat(cfg.shadowOffsetCm));
       const tl = gsap.timeline({ paused: true });
 
-      // 0.00s - 1.67s: Lux Card Entry & +50.2cm Decoupled Shadow Glitch
-      tl.fromTo('#s3-camera-rig', { scale: 1.18, y: 120 }, { scale: 1.12, y: 90, duration: 0.55, ease: 'power2.out' }, 0.0)
-        .fromTo('#s3-lux-img', { y: 0 }, { y: -34, duration: 0.45, ease: 'power2.out' }, 0.65)
+      // 0.00s - 1.67s: Left Column Lux Card Entry & +50.2cm Decoupled Shadow (relative tweens)
+      tl.fromTo('#s3-lux-card', { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, ease: 'power2.out' }, 0.0)
+        .fromTo('#s3-lux-img', { y: 0 }, { y: -42, duration: 0.45, ease: 'power2.out' }, 0.65)
         .fromTo('#s3-shadow-plate', { y: 0, scaleX: 1, opacity: 0.78 }, { y: cfg.shadowGapY, scaleX: 0.88, opacity: 0.92, duration: 0.45, ease: 'power2.out' }, 0.65)
-        .fromTo('#s3-metric-line', { opacity: 0, height: 0 }, { opacity: 1, height: 68, duration: 0.35, ease: 'power2.out' }, 0.72)
+        .fromTo('#s3-metric-line', { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.35, ease: 'power2.out' }, 0.72)
         .fromTo('#s3-metric-readout', { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.74)
         .to(
           metricState,
           {
-            cm: 50.2,
+            cm: shadowOffsetCm,
             duration: 0.45,
             ease: 'power2.out',
             onUpdate: () => {
@@ -269,24 +411,25 @@
         .to('#s3-anomaly-badge', { opacity: 0.25, duration: 0.14 }, 1.12)
         .to('#s3-anomaly-badge', { opacity: 1, duration: 0.14 }, 1.3);
 
-      // 1.67s - 4.50s: Reframe to Meta-Choice Dilemma + 1.2s Delete Hesitation -> Magnetic Snap
-      tl.to('#s3-camera-rig', { scale: 1.0, y: 0, duration: 0.55, ease: 'power2.inOut' }, 1.67)
-        .fromTo('#s3-dilemma-zone', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 2.0)
+      // 1.67s - 4.50s: Right Column Typewriter + Magnetic Cursor Hesitation -> Snap to Enter Anchor (0, 0)
+      tl.fromTo('#s3-dilemma-zone', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.35, ease: 'power2.out' }, 1.85)
+        .fromTo('#s3-dilemma-line-1', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.60, ease: 'steps(36)' }, 1.95)
+        .fromTo('#s3-dilemma-line-2', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.60, ease: 'steps(36)' }, 2.55)
         .fromTo(
           '#s3-cursor',
-          { autoAlpha: 0, x: 520, y: 960 },
-          { autoAlpha: 1, x: 790, y: 830, duration: 0.45, ease: 'power2.out' },
-          2.25
+          { autoAlpha: 0, x: -558, y: 302 },
+          { autoAlpha: 1, x: -308, y: 0, duration: 0.45, ease: 'power2.out' },
+          2.35
         )
-        .to('#s3-btn-delete', { borderColor: '#FF3B5C', color: '#FFE4E9', duration: 0.15 }, 2.7)
-        .to('#s3-btn-delete', { borderColor: 'rgba(255,255,255,0.22)', color: '#CBD5E1', duration: 0.15 }, 2.7 + cfg.hesitationDuration)
-        .to('#s3-cursor', { x: 1110, y: 830, duration: 0.42, ease: 'back.out(1.7)' }, 2.7 + cfg.hesitationDuration);
+        .to('#s3-btn-delete', { borderColor: '#FF3366', color: '#FFE4E9', duration: 0.15 }, 2.8)
+        .to('#s3-btn-delete', { borderColor: 'rgba(255,255,255,0.22)', color: '#CBD5E1', duration: 0.15 }, 2.8 + cfg.hesitationDuration)
+        .to('#s3-cursor', { x: 0, y: 0, duration: 0.42, ease: 'back.out(1.7)' }, 2.8 + cfg.hesitationDuration);
 
-      // 4.50s - 5.83s: Click Enter -> Exponential Macro Dive (1.33s) -> #0B0D11 Void
+      // 4.50s - 5.83s: Click Enter -> Pure-Scale Macro Dive anchored on Enter button -> #0B0D11 Void
       tl.to('#s3-btn-enter', { scale: 0.95, duration: 0.06 }, 4.5)
         .to('#s3-btn-enter', { scale: 1.05, boxShadow: '0 0 64px rgba(0, 229, 255, 0.95)', duration: 0.14 }, 4.56)
         .to('#s3-cursor', { autoAlpha: 0, duration: 0.18 }, 4.56)
-        .to('#s3-camera-rig', { scale: 9.5, y: -220, duration: cfg.macroDiveDuration - 0.15, ease: 'expo.in' }, 4.58)
+        .to('#s3-camera-rig', { scale: 9.5, duration: cfg.macroDiveDuration - 0.15, ease: 'expo.in' }, 4.58)
         .fromTo('#s3-void-fade', { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power2.in' }, 5.48);
 
       window.__timelines['scene_03_lux_anomaly'] = tl;
