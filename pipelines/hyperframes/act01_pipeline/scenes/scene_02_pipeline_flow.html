@@ -108,6 +108,8 @@
     }
 
     .s2-node-hdr {
+      position: relative;
+      z-index: 5;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -243,8 +245,10 @@
 
     .s2-viewport {
       position: relative;
+      z-index: 1;
       flex: 1;
       min-height: 0;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -262,6 +266,8 @@
     .s2-mattress {
       width: var(--scene2-mattress-fill-ratio, 78%);
       height: var(--scene2-mattress-fill-ratio, 78%);
+      max-width: 100%;
+      max-height: 100%;
       object-fit: contain;
     }
 
