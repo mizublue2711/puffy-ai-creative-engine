@@ -12,7 +12,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import act1Manifest from "../config/act1_manifest.json";
-import { DustField } from "../components";
+import { DustField, HudCalloutLine, SpotlightSweep } from "../components";
 
 export interface Act01WoolMeadowStageProps {
   /** Camera choreography mode (default: 'surface_skim' 5-beat sequence) */
@@ -92,20 +92,20 @@ const CORNER_BRACKET_BASE: React.CSSProperties = {
   pointerEvents: "none",
 };
 
-const SCENE_DURATION_FRAMES = 420; // 300f stage + 120f (4.0s) Beat 5 360° tour
-const PHASE1_END_FRAME = 240;
-const PHASE2_SNAP_START = 240;
-const PHASE2_SNAP_END = 300;
-const BEAT5_HANDOFF_START = 300; // 4.0s (120f) 360° tour from f300..420
+const SCENE_DURATION_FRAMES = 360; // 180f drift + 60f snap + 120f (4.0s) Beat 3 360° tour
+const PHASE1_END_FRAME = 180;
+const PHASE2_SNAP_START = 180;
+const PHASE2_SNAP_END = 240;
+const BEAT5_HANDOFF_START = 240; // 4.0s (120f) 360° tour from f240..360
 const BEAT5_CROSSFADE_FRAMES = 15;
-const MOMENTUM_EASING = Easing.bezier(0.25, 0.1, 0.25, 1.0);
+const MOMENTUM_EASING = Easing.bezier(0.16, 1, 0.3, 1);
 
 /**
  * Act01WoolMeadowStage
- * Biphasic 4-Tier Equidistant Frosted Glass Slate Architecture:
- * - Phase 1 (f0..240): 2.5D Oblique Stage Rig (42° / -18° -> -24.5°) with high-momentum push-in & pan
- * - Phase 2 (f240..300): Mechanical Snap-to-Plane (scale -> 1.0, pan -> 0, 42° -> 0°, tiltZ -> 0°, Z -> 0)
- * - Beat 5 (f300..420): 4.0s 360° cinematic tour crossfade
+ * Tightened 360-frame (12.0s @ 30fps) 4-Tier Frosted Glass Slate Architecture:
+ * - Phase 1 (f0..180): 2.5D Oblique Stage Rig with inertia push-in (1.30x, -130px, -50px) + HUD & Spotlight accents
+ * - Phase 2 (f180..240): Mechanical Snap-to-Plane (scale -> 1.0, pan -> 0, 42° -> 0°, tiltZ -> 0°, Z -> 0)
+ * - Phase 3 (f240..360): 4.0s 360° cinematic tour crossfade
  */
 export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
   const frame = useCurrentFrame();
@@ -130,7 +130,7 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
     },
   );
 
-  // Immediate one-way Z-layer opening lift (f0+) + Phase 2 mechanical Snap-to-Plane collapse (f240..300)
+  // Immediate one-way Z-layer opening lift (f0+) + Phase 2 mechanical Snap-to-Plane collapse (f180..240)
   const depthOpen = spring({
     frame,
     fps,
@@ -148,7 +148,7 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
   );
   const depthFactor = depthOpen * zDispersion;
 
-  // Phase 1 (f0..240) high-momentum oblique push-in & pan -> Phase 2 (f240..300) centered Snap-to-Plane
+  // Phase 1 (f0..180) inertia entry push-in & pan -> Phase 2 (f180..240) centered Snap-to-Plane
   const snapProgress = interpolate(
     frame,
     [PHASE2_SNAP_START, PHASE2_SNAP_END],
@@ -160,17 +160,17 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
     },
   );
 
-  const phase1Scale = interpolate(frame, [0, PHASE1_END_FRAME], [1.0, 1.28], {
+  const phase1Scale = interpolate(frame, [0, PHASE1_END_FRAME], [1.0, 1.3], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: MOMENTUM_EASING,
   });
-  const phase1PanX = interpolate(frame, [0, PHASE1_END_FRAME], [0, -110], {
+  const phase1PanX = interpolate(frame, [0, PHASE1_END_FRAME], [0, -130], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: MOMENTUM_EASING,
   });
-  const phase1PanY = interpolate(frame, [0, PHASE1_END_FRAME], [0, -45], {
+  const phase1PanY = interpolate(frame, [0, PHASE1_END_FRAME], [0, -50], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: MOMENTUM_EASING,
@@ -202,6 +202,32 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
     },
   );
   const currentTiltZ = interpolate(snapProgress, [0, 1], [phase1TiltZ, 0]);
+
+  // Accent Beat 1 (f50..90, clean exit f90..105): HUD Callout Line with spring bounce + numeric roll
+  const calloutSpring =
+    frame >= 50
+      ? spring({
+          frame: frame - 50,
+          fps,
+          config: { damping: 14, stiffness: 180, mass: 0.8 },
+        })
+      : 0;
+  const calloutFadeOut = interpolate(frame, [90, 105], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const calloutProgress = calloutSpring * calloutFadeOut;
+  const elevationCm = interpolate(frame, [50, 74], [0, 47.8], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
+
+  // Accent Beat 2 (f110..150): Metallic SpotlightSweep across mattress surface
+  const spotlightProgress = interpolate(frame, [110, 150], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
   // Equidistant 70px Z-offsets across the 4 Frosted Glass Slates (collapse to 0px at f300)
   const zTier1 = 0;
@@ -409,7 +435,28 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
                   objectFit: "cover",
                 }}
               />
+              {/* Accent Beat 2 (f110..150): Metallic Spotlight Sweep across mattress */}
+              {frame >= 110 && frame <= 155 && (
+                <SpotlightSweep
+                  progress={spotlightProgress}
+                  angle={-25}
+                  tint="rgba(255, 255, 255, 0.65)"
+                />
+              )}
             </div>
+            {/* Accent Beat 1 (f50..90): Spring HUD Callout Line at mattress edge */}
+            {calloutProgress > 0.01 && (
+              <HudCalloutLine
+                label="FLOATING LEVITATION"
+                metric={`[+${elevationCm.toFixed(1)}cm FLOATING LEVITATION]`}
+                color="#00E5FF"
+                fromX={680}
+                fromY={365}
+                length={110}
+                angleDeg={-145}
+                progress={calloutProgress}
+              />
+            )}
             {/* Technical Spec Callout Badge anchored inside Tier 3 */}
             <div
               style={{

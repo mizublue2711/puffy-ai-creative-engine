@@ -53,7 +53,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Act01WoolMeadowStage"
         component={Act01WoolMeadowStage}
-        durationInFrames={345}
+        durationInFrames={360}
         fps={30}
         width={1920}
         height={1080}
@@ -69,7 +69,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Act01MasterComposition"
         component={Act01MasterComposition}
-        durationInFrames={885}
+        durationInFrames={825}
         fps={30}
         width={1920}
         height={1080}
