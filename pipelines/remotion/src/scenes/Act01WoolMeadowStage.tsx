@@ -93,17 +93,18 @@ const CORNER_BRACKET_BASE: React.CSSProperties = {
 };
 
 const SCENE_DURATION_FRAMES = 420; // 300f stage + 120f (4.0s) Beat 5 360° tour
-const PHASE1_END_FRAME = 180;
+const PHASE1_END_FRAME = 240;
 const PHASE2_SNAP_START = 240;
 const PHASE2_SNAP_END = 300;
 const BEAT5_HANDOFF_START = 300; // 4.0s (120f) 360° tour from f300..420
 const BEAT5_CROSSFADE_FRAMES = 15;
+const MOMENTUM_EASING = Easing.bezier(0.25, 0.1, 0.25, 1.0);
 
 /**
  * Act01WoolMeadowStage
  * Biphasic 4-Tier Equidistant Frosted Glass Slate Architecture:
- * - Phase 1 (f0..180): 2.5D Oblique Stage Rig (42° / -18°) with monotonic slow-mo push-in & pan
- * - Phase 2 (f240..300): Mechanical Snap-to-Plane (42° -> 0°, -18° -> 0°, Z: 1 -> 0)
+ * - Phase 1 (f0..240): 2.5D Oblique Stage Rig (42° / -18° -> -24.5°) with high-momentum push-in & pan
+ * - Phase 2 (f240..300): Mechanical Snap-to-Plane (scale -> 1.0, pan -> 0, 42° -> 0°, tiltZ -> 0°, Z -> 0)
  * - Beat 5 (f300..420): 4.0s 360° cinematic tour crossfade
  */
 export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
@@ -129,15 +130,12 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
     },
   );
 
-  // One-way Z-layer opening lift (f18+) + Phase 2 mechanical Snap-to-Plane collapse (f240..300)
-  const depthOpen =
-    frame >= 18
-      ? spring({
-          frame: frame - 18,
-          fps,
-          config: { damping: 22, stiffness: 90, mass: 1.1 },
-        })
-      : 0;
+  // Immediate one-way Z-layer opening lift (f0+) + Phase 2 mechanical Snap-to-Plane collapse (f240..300)
+  const depthOpen = spring({
+    frame,
+    fps,
+    config: { damping: 22, stiffness: 90, mass: 1.1 },
+  });
   const zDispersion = interpolate(
     frame,
     [PHASE2_SNAP_START, PHASE2_SNAP_END],
@@ -150,7 +148,7 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
   );
   const depthFactor = depthOpen * zDispersion;
 
-  // Phase 1 (f0..180) oblique slow-mo push-in & pan -> Phase 2 (f240..300) centered Snap-to-Plane
+  // Phase 1 (f0..240) high-momentum oblique push-in & pan -> Phase 2 (f240..300) centered Snap-to-Plane
   const snapProgress = interpolate(
     frame,
     [PHASE2_SNAP_START, PHASE2_SNAP_END],
@@ -162,18 +160,32 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
     },
   );
 
-  const phase1Scale = interpolate(frame, [0, PHASE1_END_FRAME], [1.0, 1.15], {
+  const phase1Scale = interpolate(frame, [0, PHASE1_END_FRAME], [1.0, 1.28], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
+    easing: MOMENTUM_EASING,
   });
-  const phase1PanX = interpolate(frame, [0, PHASE1_END_FRAME], [0, -35], {
+  const phase1PanX = interpolate(frame, [0, PHASE1_END_FRAME], [0, -110], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
+    easing: MOMENTUM_EASING,
   });
-  const phase1PanY = interpolate(frame, [0, PHASE1_END_FRAME], [0, -18], {
+  const phase1PanY = interpolate(frame, [0, PHASE1_END_FRAME], [0, -45], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
+    easing: MOMENTUM_EASING,
   });
+  const phase1RotationDelta = interpolate(
+    frame,
+    [0, PHASE1_END_FRAME],
+    [0, -6.5],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: MOMENTUM_EASING,
+    },
+  );
+  const phase1TiltZ = -18 + phase1RotationDelta;
 
   const scale = interpolate(snapProgress, [0, 1], [phase1Scale, 1.0]);
   const panX = interpolate(snapProgress, [0, 1], [phase1PanX, 0]);
@@ -189,16 +201,7 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
       extrapolateRight: "clamp",
     },
   );
-  const currentTiltZ = interpolate(
-    frame,
-    [PHASE2_SNAP_START, PHASE2_SNAP_END],
-    [-18, 0],
-    {
-      easing: Easing.out(Easing.cubic),
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    },
-  );
+  const currentTiltZ = interpolate(snapProgress, [0, 1], [phase1TiltZ, 0]);
 
   // Equidistant 70px Z-offsets across the 4 Frosted Glass Slates (collapse to 0px at f300)
   const zTier1 = 0;
