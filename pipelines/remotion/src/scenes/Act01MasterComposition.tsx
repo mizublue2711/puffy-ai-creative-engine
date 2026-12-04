@@ -11,15 +11,15 @@ import {
 import { Act01WoolMeadowStage } from "./Act01WoolMeadowStage";
 
 const PIPELINE_DURATION_FRAMES = 465; // 15.50s @ 30fps
-const MEADOW_DURATION_FRAMES = 300; // 10.00s @ 30fps
+const MEADOW_DURATION_FRAMES = 420; // 10.00s biphasic stage + 4.00s 360° tour @ 30fps
 const SEAM_TRANSITION_FRAMES = 12;
 
 /**
  * Act01MasterComposition
- * 765-frame (25.50s @ 30fps) Master Seam Integration for Act 1:
+ * 885-frame (29.50s @ 30fps) Master Seam Integration for Act 1:
  * - Sequence 01 (0..465): HyperFrames pipeline render (act01_pipeline.mp4), ending on #0B0D11.
- * - Sequence 02 (465..765): Act01WoolMeadowStage emerging from #0B0D11 via a 12-frame
- *   luma/fade dissolve into morning mist #E3DFD5.
+ * - Sequence 02 (465..885): Act01WoolMeadowStage emerging from #0B0D11 via a 12-frame
+ *   luma/fade dissolve into morning mist #E3DFD5, followed by 4.0s 360° tour.
  */
 export const Act01MasterComposition: React.FC = () => {
   const frame = useCurrentFrame();

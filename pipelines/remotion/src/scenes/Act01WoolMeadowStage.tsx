@@ -92,14 +92,19 @@ const CORNER_BRACKET_BASE: React.CSSProperties = {
   pointerEvents: "none",
 };
 
-const SCENE_DURATION_FRAMES = act1Manifest.durationInFrames; // 300 frames (10.0s @ 30fps)
-const BEAT5_HANDOFF_START = 180; // 4.0s (120f) 360° tour from f180..300
+const SCENE_DURATION_FRAMES = 420; // 300f stage + 120f (4.0s) Beat 5 360° tour
+const PHASE1_END_FRAME = 180;
+const PHASE2_SNAP_START = 240;
+const PHASE2_SNAP_END = 300;
+const BEAT5_HANDOFF_START = 300; // 4.0s (120f) 360° tour from f300..420
 const BEAT5_CROSSFADE_FRAMES = 15;
 
 /**
  * Act01WoolMeadowStage
- * 4-Tier Equidistant Frosted Glass Slate Architecture (1200x750, Z: 0 / 70 / 140 / 210px)
- * with monotonic slow-motion push-in, subtle left pan, and 4.0s 360° tour handoff.
+ * Biphasic 4-Tier Equidistant Frosted Glass Slate Architecture:
+ * - Phase 1 (f0..180): 2.5D Oblique Stage Rig (42° / -18°) with monotonic slow-mo push-in & pan
+ * - Phase 2 (f240..300): Mechanical Snap-to-Plane (42° -> 0°, -18° -> 0°, Z: 1 -> 0)
+ * - Beat 5 (f300..420): 4.0s 360° cinematic tour crossfade
  */
 export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
   const frame = useCurrentFrame();
@@ -114,13 +119,18 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
   );
   const typedTitle = TITLE_TEXT.slice(0, typedCharCount);
   const cursorVisible = frame < 60 && Math.floor(frame / 6) % 2 === 0;
-  const headerOpacity = interpolate(frame, [0, 10, 165, 185], [0, 1, 1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const headerOpacity = interpolate(
+    frame,
+    [0, 10, BEAT5_HANDOFF_START, BEAT5_HANDOFF_START + BEAT5_CROSSFADE_FRAMES],
+    [0, 1, 1, 0],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
 
-  // One-way Z-layer depth separation (monotonic 0 -> 1, zero snapback or oscillation)
-  const depthFactor =
+  // One-way Z-layer opening lift (f18+) + Phase 2 mechanical Snap-to-Plane collapse (f240..300)
+  const depthOpen =
     frame >= 18
       ? spring({
           frame: frame - 18,
@@ -128,52 +138,90 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
           config: { damping: 22, stiffness: 90, mass: 1.1 },
         })
       : 0;
+  const zDispersion = interpolate(
+    frame,
+    [PHASE2_SNAP_START, PHASE2_SNAP_END],
+    [1.0, 0.0],
+    {
+      easing: Easing.out(Easing.cubic),
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
+  const depthFactor = depthOpen * zDispersion;
 
-  // Monotonic Kinematics (f0..180): Slow-motion push-in + subtle left pan on 2.5D Oblique Stage Rig
-  const scale = interpolate(frame, [0, BEAT5_HANDOFF_START], [1.0, 1.18], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.cubic),
-  });
-  const panX = interpolate(frame, [0, BEAT5_HANDOFF_START], [0, -45], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.inOut(Easing.quad),
-  });
-  const panY = interpolate(frame, [0, BEAT5_HANDOFF_START], [0, -18], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.inOut(Easing.quad),
-  });
-  const rotationDelta = interpolate(frame, [0, BEAT5_HANDOFF_START], [0, -3.5], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.inOut(Easing.quad),
-  });
-  const obliqueRotateZ = -18 + rotationDelta;
+  // Phase 1 (f0..180) oblique slow-mo push-in & pan -> Phase 2 (f240..300) centered Snap-to-Plane
+  const snapProgress = interpolate(
+    frame,
+    [PHASE2_SNAP_START, PHASE2_SNAP_END],
+    [0, 1],
+    {
+      easing: Easing.out(Easing.cubic),
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
 
-  // Equidistant 70px Z-offsets across the 4 Frosted Glass Slates for 3D parallax
+  const phase1Scale = interpolate(frame, [0, PHASE1_END_FRAME], [1.0, 1.15], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const phase1PanX = interpolate(frame, [0, PHASE1_END_FRAME], [0, -35], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const phase1PanY = interpolate(frame, [0, PHASE1_END_FRAME], [0, -18], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  const scale = interpolate(snapProgress, [0, 1], [phase1Scale, 1.0]);
+  const panX = interpolate(snapProgress, [0, 1], [phase1PanX, 0]);
+  const panY = interpolate(snapProgress, [0, 1], [phase1PanY, 0]);
+
+  const currentPitchX = interpolate(
+    frame,
+    [PHASE2_SNAP_START, PHASE2_SNAP_END],
+    [42, 0],
+    {
+      easing: Easing.out(Easing.cubic),
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
+  const currentTiltZ = interpolate(
+    frame,
+    [PHASE2_SNAP_START, PHASE2_SNAP_END],
+    [-18, 0],
+    {
+      easing: Easing.out(Easing.cubic),
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
+
+  // Equidistant 70px Z-offsets across the 4 Frosted Glass Slates (collapse to 0px at f300)
   const zTier1 = 0;
   const zTier2 = 70 * depthFactor;
   const zTier3 = 140 * depthFactor;
   const zTier4 = 210 * depthFactor;
 
   // Monotonic specular reflection sweep across glass panes
-  const specularOffsetPct = interpolate(frame, [0, SCENE_DURATION_FRAMES], [22, 78], {
+  const specularOffsetPct = interpolate(frame, [0, PHASE2_SNAP_END], [22, 78], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  // Tier 4 HUD & Dock visibility (fades cleanly into Beat 5 360° tour)
+  // Tier 4 HUD & Dock visibility (remains visible through f300 snapped poster, fades into Beat 5)
   const hudOpacity = interpolate(
     frame,
-    [0, 12, 165, 185],
+    [0, 12, BEAT5_HANDOFF_START, BEAT5_HANDOFF_START + BEAT5_CROSSFADE_FRAMES],
     [0.92, 1, 1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
   const dockOpacity = hudOpacity;
 
-  // Beat 5 (f180..300, 120f = 4.0s): 15-frame crossfade to 360° cinematic WebM tour
+  // Beat 5 (f300..420, 120f = 4.0s): 15-frame crossfade to 360° cinematic WebM tour
   const handoffStart = BEAT5_HANDOFF_START;
   const videoOpacity = interpolate(
     frame,
@@ -220,7 +268,7 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
             height: 1080,
             transformStyle: "preserve-3d",
             transformOrigin: "center center",
-            transform: `scale(${scale.toFixed(4)}) rotateX(42deg) rotateZ(${obliqueRotateZ.toFixed(2)}deg) translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0)`,
+            transform: `scale(${scale.toFixed(4)}) rotateX(${currentPitchX.toFixed(2)}deg) rotateZ(${currentTiltZ.toFixed(2)}deg) translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0)`,
           }}
         >
           {/* TIER 1 (Z = 0px): THE_WIREFRAME_BASE_SCREEN */}
@@ -567,7 +615,7 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
         </div>
       </div>
 
-      {/* Beat 5 (f180..300, 120f = 4.0s): Smooth Crossfade to 360° Cinematic Tour */}
+      {/* Beat 5 (f300..420, 120f = 4.0s): Smooth Crossfade to 360° Cinematic Tour */}
       {frame >= handoffStart && (
         <Sequence from={handoffStart} durationInFrames={SCENE_DURATION_FRAMES - handoffStart}>
           <AbsoluteFill style={{ opacity: videoOpacity }}>
