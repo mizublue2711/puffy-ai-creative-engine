@@ -78,6 +78,8 @@ function spawnFfmpegEncoder(outPath) {
     '-i', '-',
     '-c:v', 'libvpx-vp9',
     '-pix_fmt', 'yuv420p',
+    '-g', '30',
+    '-keyint_min', '30',
     '-b:v', '8M',
     '-crf', '18',
     '-deadline', 'good',
