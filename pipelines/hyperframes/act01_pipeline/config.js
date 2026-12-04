@@ -12,25 +12,36 @@ window.__ACT01_CONFIG__ = {
   },
   scene02_pipeline: {
     duration: 6.67,
-    trackGapY: 220,
+    trackGapY: 180,
     mattressFillRatio: 0.78,
     lineGlowIntensity: 0.85,
     tracks: [
       {
-        id: "cloud",
+        id: "track_cloud",
         name: "Cloud",
         rawImage: "assets/products/puffy_cloud_45deg_dirty.png",
         image: "assets/products/puffy_cloud_45deg_clean.png",
         prompt: ["> isolate_mattress --model=cloud", "> ground_shadow --contact=0.0cm"],
-        status: "200 OK"
+        status: "200 OK",
+        color: "#00E5FF"
       },
       {
-        id: "royal",
+        id: "track_royal",
         name: "Royal",
         rawImage: "assets/products/puffy_royal_45deg_dirty.png",
         image: "assets/products/puffy_royal_45deg_clean.png",
         prompt: ["> isolate_mattress --model=royal", "> preserve_embroidery --strict"],
-        status: "200 OK"
+        status: "200 OK",
+        color: "#00E5FF"
+      },
+      {
+        id: "track_lux",
+        name: "Lux",
+        rawImage: "assets/products/puffy_lux_45deg_dirty.png",
+        image: "assets/products/puffy_lux_45deg_clean.png",
+        prompt: ["> isolate_mattress --model=lux", "> ground_shadow --verify"],
+        status: "FAULT / ANOMALY",
+        color: "#FF3366"
       }
     ]
   },

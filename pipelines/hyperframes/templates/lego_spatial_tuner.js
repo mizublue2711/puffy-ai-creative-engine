@@ -1,20 +1,8 @@
 /**
- * LegoSpatialTuner — Reusable on-canvas GUI tuner & Dual-Canvas Audit HUD
+ * LegoSpatialTuner — Reusable on-canvas GUI tuner & Dual-Mode Pose Calibration HUD
  * for HyperFrames parametric stages (1920x1080 @ 30fps).
  *
- * Usage:
- *   window.LegoSpatialTuner.init({
- *     params: { offsetX: 0, offsetY: 0, scale: 1, gap: 24, padding: 48 },
- *     schema: {
- *       offsetX: { min: -400, max: 400, step: 1, label: 'Offset X' },
- *       offsetY: { min: -400, max: 400, step: 1, label: 'Offset Y' },
- *       scale:   { min: 0.25, max: 2.0, step: 0.01, label: 'Scale' },
- *       gap:     { min: 0, max: 160, step: 1, label: 'Gap' },
- *       padding: { min: 0, max: 200, step: 1, label: 'Padding' },
- *     },
- *     targetSelector: '[data-tuner-target]',
- *     onChange: (nextParams) => { ... }
- *   });
+ * Dev/Preview only: automatically no-ops in headless/CLI render environments.
  */
 (function (global) {
   'use strict';
@@ -38,6 +26,22 @@
     padding: { min: 0, max: 240, step: 1, label: 'Padding (px)' },
   };
 
+  function isHeadlessRenderEnv() {
+    return Boolean(
+      global.__HYPERFRAMES_RENDER__ ||
+      (typeof navigator !== 'undefined' && navigator.webdriver) ||
+      (global.location && /(?:\?|&)render=1(?:&|$)/.test(global.location.search))
+    );
+  }
+
+  function deepFreeze(obj) {
+    if (obj && typeof obj === 'object' && !Object.isFrozen(obj)) {
+      Object.freeze(obj);
+      Object.keys(obj).forEach((key) => deepFreeze(obj[key]));
+    }
+    return obj;
+  }
+
   function injectStyles() {
     if (document.getElementById('lego-spatial-tuner-styles')) return;
     const style = document.createElement('style');
@@ -48,13 +52,13 @@
         top: 16px;
         right: 16px;
         z-index: 99999;
-        width: 296px;
-        background: rgba(11, 13, 17, 0.78);
+        width: 316px;
+        background: rgba(11, 13, 17, 0.84);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(0, 229, 255, 0.28);
+        border: 1px solid rgba(0, 229, 255, 0.32);
         border-radius: 10px;
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         color: #E6F1FF;
         overflow: hidden;
@@ -92,6 +96,11 @@
       #lego-tuner-body {
         padding: 8px;
       }
+      #lego-tuner-mode-row {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
       #lego-tuner-actions {
         display: flex;
         gap: 6px;
@@ -108,10 +117,23 @@
         font-size: 11px;
         font-weight: 600;
         cursor: pointer;
-        transition: background 0.15s ease;
+        transition: background 0.15s ease, border-color 0.15s ease;
       }
       .lego-tuner-btn:hover {
         background: rgba(0, 229, 255, 0.24);
+      }
+      .lego-tuner-btn.is-pose {
+        background: rgba(0, 229, 255, 0.28);
+        border-color: #00E5FF;
+        color: #FFFFFF;
+        box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+      }
+      .lego-tuner-btn.is-reset {
+        border-color: rgba(255, 171, 0, 0.45);
+        background: rgba(255, 171, 0, 0.12);
+      }
+      .lego-tuner-btn.is-reset:hover {
+        background: rgba(255, 171, 0, 0.24);
       }
       #lego-audit-hud {
         position: fixed;
@@ -234,16 +256,36 @@
     });
   }
 
+  function collectAllTimelines() {
+    const list = [];
+    if (global.__timelines && typeof global.__timelines === 'object') {
+      Object.keys(global.__timelines).forEach((id) => {
+        const tl = global.__timelines[id];
+        if (tl && typeof tl.progress === 'function') {
+          list.push({ id, tl });
+        }
+      });
+    }
+    return list;
+  }
+
   async function init(options = {}) {
+    if (isHeadlessRenderEnv()) {
+      return null;
+    }
+
     injectStyles();
-    const params = Object.assign({}, DEFAULT_PARAMS, options.params || {});
-    const schema = Object.assign({}, DEFAULT_SCHEMA, options.schema || {});
+    const initialParams = Object.assign({}, options.params || DEFAULT_PARAMS);
+    const params = Object.assign({}, initialParams);
+    const INITIAL_SNAPSHOT = deepFreeze(JSON.parse(JSON.stringify(options.initialConfig || initialParams)));
+    const schema = Object.assign({}, options.schema || DEFAULT_SCHEMA);
     const targetSelector = options.targetSelector || '[data-tuner-target]';
     const onChange = typeof options.onChange === 'function' ? options.onChange : null;
+    const onModeChange = typeof options.onModeChange === 'function' ? options.onModeChange : null;
+    const serializeConfig = typeof options.serializeConfig === 'function' ? options.serializeConfig : null;
 
     const hud = createAuditHud();
 
-    // Build floating dock
     let dock = document.getElementById('lego-tuner-dock');
     if (dock) dock.remove();
     dock = document.createElement('div');
@@ -254,9 +296,13 @@
         <button id="lego-tuner-toggle" type="button" title="Toggle Dock (H)">H</button>
       </div>
       <div id="lego-tuner-body">
+        <div id="lego-tuner-mode-row">
+          <button id="lego-mode-toggle" class="lego-tuner-btn" type="button">▶ Run Mode</button>
+        </div>
         <div id="lego-tuner-pane"></div>
         <div id="lego-tuner-actions">
-          <button id="lego-copy-json" class="lego-tuner-btn" type="button">📋 Copy Config JSON</button>
+          <button id="lego-reset-all" class="lego-tuner-btn is-reset" type="button">⏪ Reset All</button>
+          <button id="lego-copy-json" class="lego-tuner-btn" type="button">📋 Copy Tuned JSON</button>
         </div>
       </div>
     `;
@@ -276,30 +322,89 @@
       }
     });
 
+    let currentMode = 'run';
+    const savedProgress = new Map();
+    const modeBtn = document.getElementById('lego-mode-toggle');
+
+    const applyMode = (nextMode) => {
+      currentMode = nextMode;
+      const timelines = collectAllTimelines();
+      if (currentMode === 'pose') {
+        timelines.forEach(({ id, tl }) => {
+          savedProgress.set(id, tl.progress());
+          tl.progress(1).pause();
+        });
+        modeBtn.textContent = '⚓ Pose Mode';
+        modeBtn.classList.add('is-pose');
+      } else {
+        timelines.forEach(({ id, tl }) => {
+          const prev = savedProgress.has(id) ? savedProgress.get(id) : 0;
+          tl.progress(prev);
+        });
+        modeBtn.textContent = '▶ Run Mode';
+        modeBtn.classList.remove('is-pose');
+      }
+      if (onModeChange) onModeChange(currentMode);
+      refreshBBoxes(targetSelector);
+    };
+
+    modeBtn.addEventListener('click', () => {
+      applyMode(currentMode === 'run' ? 'pose' : 'run');
+    });
+
     const syncState = () => {
       hud.classList.toggle('is-active', Boolean(params.auditHud));
       if (onChange) {
-        onChange({ ...params });
+        onChange({ ...params }, currentMode);
       } else {
         applyDefaultTransform(params, targetSelector);
       }
       refreshBBoxes(targetSelector);
     };
 
+    let pane = null;
+    const fallbackInputs = new Map();
+
+    const resetBtn = document.getElementById('lego-reset-all');
+    resetBtn.addEventListener('click', () => {
+      const restored = JSON.parse(JSON.stringify(initialParams));
+      Object.keys(restored).forEach((key) => {
+        params[key] = restored[key];
+      });
+      if (pane && typeof pane.refresh === 'function') {
+        pane.refresh();
+      } else {
+        fallbackInputs.forEach((inputEl, key) => {
+          if (inputEl.type === 'checkbox') {
+            inputEl.checked = Boolean(params[key]);
+          } else {
+            inputEl.value = params[key];
+          }
+        });
+      }
+      syncState();
+    });
+
     const copyBtn = document.getElementById('lego-copy-json');
     copyBtn.addEventListener('click', async () => {
-      const exportObj = { ...params };
-      delete exportObj.auditHud;
+      let exportObj;
+      if (serializeConfig) {
+        exportObj = serializeConfig({ ...params }, INITIAL_SNAPSHOT);
+      } else {
+        exportObj = { ...params };
+        delete exportObj.auditHud;
+        delete exportObj.mode;
+      }
       const jsonText = JSON.stringify(exportObj, null, 2);
       try {
         await navigator.clipboard.writeText(jsonText);
         copyBtn.textContent = '✅ Copied JSON!';
       } catch (_err) {
-        console.log('[LegoSpatialTuner Config JSON]', jsonText);
+        console.log('[LegoSpatialTuner Tuned JSON]', jsonText);
         copyBtn.textContent = '📋 Logged to Console';
       }
       setTimeout(() => {
-        copyBtn.textContent = '📋 Copy Config JSON';
+        copyBtn.textContent = '📋 Copy Tuned JSON';
       }, 1600);
     });
 
@@ -307,7 +412,7 @@
     const paneMount = document.getElementById('lego-tuner-pane');
     try {
       const { Pane } = await import(TWEAKPANE_CDN);
-      const pane = new Pane({ container: paneMount });
+      pane = new Pane({ container: paneMount });
 
       Object.keys(schema).forEach((key) => {
         if (!(key in params)) return;
@@ -315,9 +420,10 @@
         pane.addBinding(params, key, cfg).on('change', syncState);
       });
 
-      pane.addBinding(params, 'auditHud', { label: 'Audit HUD (50px)' }).on('change', syncState);
-    } catch (err) {
-      // Fallback lightweight native sliders if CDN is unreachable
+      if ('auditHud' in params) {
+        pane.addBinding(params, 'auditHud', { label: 'Audit HUD (50px)' }).on('change', syncState);
+      }
+    } catch (_err) {
       paneMount.innerHTML = '<div style="font-size:10px;color:#94A3B8;margin-bottom:6px;">Offline fallback controls</div>';
       Object.keys(schema).forEach((key) => {
         if (!(key in params)) return;
@@ -325,25 +431,36 @@
         const row = document.createElement('label');
         row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font-size:11px;margin:4px 0;gap:8px;';
         row.innerHTML = `<span>${cfg.label || key}</span><input type="range" min="${cfg.min}" max="${cfg.max}" step="${cfg.step}" value="${params[key]}" style="width:130px;">`;
-        row.querySelector('input').addEventListener('input', (e) => {
+        const inputEl = row.querySelector('input');
+        fallbackInputs.set(key, inputEl);
+        inputEl.addEventListener('input', (e) => {
           params[key] = parseFloat(e.target.value);
           syncState();
         });
         paneMount.appendChild(row);
       });
-      const hudRow = document.createElement('label');
-      hudRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-top:6px;';
-      hudRow.innerHTML = `<span>Audit HUD (50px)</span><input type="checkbox" ${params.auditHud ? 'checked' : ''}>`;
-      hudRow.querySelector('input').addEventListener('change', (e) => {
-        params.auditHud = e.target.checked;
-        syncState();
-      });
-      paneMount.appendChild(hudRow);
+      if ('auditHud' in params) {
+        const hudRow = document.createElement('label');
+        hudRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-top:6px;';
+        hudRow.innerHTML = `<span>Audit HUD (50px)</span><input type="checkbox" ${params.auditHud ? 'checked' : ''}>`;
+        const checkboxEl = hudRow.querySelector('input');
+        fallbackInputs.set('auditHud', checkboxEl);
+        checkboxEl.addEventListener('change', (e) => {
+          params.auditHud = e.target.checked;
+          syncState();
+        });
+        paneMount.appendChild(hudRow);
+      }
     }
 
     syncState();
-    return { params, refreshBBoxes: () => refreshBBoxes(targetSelector) };
+    return {
+      params,
+      INITIAL_SNAPSHOT,
+      setMode: applyMode,
+      refreshBBoxes: () => refreshBBoxes(targetSelector),
+    };
   }
 
-  global.LegoSpatialTuner = { init };
+  global.LegoSpatialTuner = { init, isHeadlessRenderEnv };
 })(window);
