@@ -8,6 +8,7 @@ import {
 } from "./PuffyHeroComposition";
 import { Act01WoolMeadowStage } from "./scenes/Act01WoolMeadowStage";
 import { Act01MasterDraft } from "./scenes/Act01MasterDraft";
+import { Act01MasterComposition } from "./scenes/Act01MasterComposition";
 import { Act00StudioStage } from "./components/studio/Act00StudioStage";
 
 const FPS = 30;
@@ -61,6 +62,14 @@ export const RemotionRoot: React.FC = () => {
         id="Act01MasterDraft"
         component={Act01MasterDraft}
         durationInFrames={810}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Act01MasterComposition"
+        component={Act01MasterComposition}
+        durationInFrames={765}
         fps={30}
         width={1920}
         height={1080}

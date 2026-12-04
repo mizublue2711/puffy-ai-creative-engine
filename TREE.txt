@@ -1323,6 +1323,7 @@
 │       │   ├── config/
 │       │   │   └── act1_manifest.json
 │       │   ├── scenes/
+│       │   │   ├── Act01MasterComposition.tsx
 │       │   │   ├── Act01MasterDraft.tsx
 │       │   │   └── Act01WoolMeadowStage.tsx
 │       │   ├── assets.d.ts
@@ -1331,6 +1332,7 @@
 │       │   └── Root.tsx
 │       ├── .capital-lock.json
 │       ├── .gitkeep
+│       ├── out_seam_frame465.png
 │       ├── package-lock.json
 │       ├── package.json
 │       ├── remotion.config.ts
