@@ -984,16 +984,9 @@
 │   │   │   │   │   ├── checks/
 │   │   │   │   │   │   ├── 02a2f07a-0305-4dcf-8fdc-899f9d090479.json
 │   │   │   │   │   │   ├── 18b5495f-4cd7-4dd0-9125-0c3f836db10a.json
-│   │   │   │   │   │   ├── 5f186fbd-6305-4c68-a929-e7b8022ecf06.json
-│   │   │   │   │   │   ├── 90366392-139f-47e4-bdf9-e5abe9b8a3b7.json
 │   │   │   │   │   │   ├── b21a02d4-1746-4e8a-82f3-765a196e162b.json
-│   │   │   │   │   │   ├── b7f3ab70-d45a-46b1-a063-808a68010b1d.json
-│   │   │   │   │   │   ├── be63b69f-f2e7-48da-bb98-22d3fc8d4153.json
-│   │   │   │   │   │   ├── c26313ed-1215-4411-af56-972b886b7c33.json
 │   │   │   │   │   │   ├── c5ff2d6f-cf29-4b1c-89a3-7b8c5c075fff.json
-│   │   │   │   │   │   ├── d984c7a5-cc3a-47bf-87fa-2e7e8d332cd3.json
-│   │   │   │   │   │   ├── f0c8cb60-973f-4505-acd3-0ff7b0793273.json
-│   │   │   │   │   │   └── ff8b3117-442b-49dd-99da-ab5f9401e126.json
+│   │   │   │   │   │   └── f0c8cb60-973f-4505-acd3-0ff7b0793273.json
 │   │   │   │   │   └── snapshots/
 │   │   │   │   │       ├── 97fe506c-e985-4861-a27a-0e00b4162727/
 │   │   │   │   │       │   ├── .capture-owner.json
@@ -1001,11 +994,7 @@
 │   │   │   │   │       │   └── frame-00-at-2.33s.png
 │   │   │   │   │       ├── b2901fff-31db-4391-a8bd-11327f01568f/
 │   │   │   │   │       │   ├── .capture-owner.json
-│   │   │   │   │       │   ├── contact-sheet.jpg
-│   │   │   │   │       │   ├── frame-00-at-5.8s.png
-│   │   │   │   │       │   ├── frame-01-at-9.2s.png
-│   │   │   │   │       │   ├── frame-02-at-11.2s.png
-│   │   │   │   │       │   └── frame-03-at-15.25s.png
+│   │   │   │   │       │   └── contact-sheet.jpg
 │   │   │   │   │       └── d8133c38-c599-4914-97d5-a9eda32078cb/
 │   │   │   │   │           ├── .capture-owner.json
 │   │   │   │   │           ├── contact-sheet.jpg
@@ -1056,6 +1045,7 @@
 │   │   │   │   ├── live-runs/
 │   │   │   │   ├── preview/
 │   │   │   │   │   └── 125c11101174f94dad5a2a986553a4c2.html
+│   │   │   │   ├── render-outputs-lock/
 │   │   │   │   ├── requests/
 │   │   │   │   │   ├── 1/
 │   │   │   │   │   │   ├── after.png
@@ -1081,6 +1071,7 @@
 │   │   │   │   ├── library-moments.json
 │   │   │   │   ├── library-videos.json
 │   │   │   │   ├── moments-allowed.json
+│   │   │   │   ├── render-outputs.json
 │   │   │   │   ├── settled-signature
 │   │   │   │   └── video-state.json
 │   │   │   ├── .thumbnails/
@@ -1259,6 +1250,7 @@
 │   │   │   │   └── scene_03_lux_anomaly.html
 │   │   │   ├── scripts/
 │   │   │   │   └── normalize_product_assets.py
+│   │   │   ├── act01_pipeline.mp4
 │   │   │   ├── config.js
 │   │   │   ├── config.json
 │   │   │   ├── hyperframes.json
@@ -1292,6 +1284,7 @@
 │       │       │       ├── btn_enter_to_dream.svg
 │       │       │       └── cursor_macos.svg
 │       │       └── act1/
+│       │           ├── act01_pipeline.mp4
 │       │           ├── cinematic_tour_360.webm
 │       │           ├── pass00_dawn_sky.png
 │       │           ├── pass01_meadow_clean.png
