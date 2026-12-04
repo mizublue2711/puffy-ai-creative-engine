@@ -1,0 +1,327 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0B0D11;
+      font-family: 'Outfit', sans-serif;
+      color: #F8FAFC;
+    }
+
+    #s2-camera-rig {
+      position: absolute;
+      inset: 0;
+      transform-origin: 960px 540px;
+    }
+
+    #s2-world {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2800px;
+      height: 1440px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding: 80px 100px;
+      gap: 180px;
+    }
+
+    #s2-bezier-layer {
+      position: absolute;
+      inset: 0;
+      width: 2800px;
+      height: 1440px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .s2-bezier-base {
+      fill: none;
+      stroke: rgba(0, 229, 255, 0.16);
+      stroke-width: 3;
+    }
+
+    .s2-bezier-pulse {
+      fill: none;
+      stroke: #00E5FF;
+      stroke-width: 4;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 12px rgba(0, 229, 255, var(--line-glow, 0.85)));
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+    }
+
+    #s2-master-repo {
+      position: relative;
+      z-index: 2;
+      width: 440px;
+      flex-shrink: 0;
+      background: rgba(14, 19, 29, 0.94);
+      border: 1px solid rgba(0, 229, 255, 0.38);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .s2-node-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #00E5FF;
+      text-transform: uppercase;
+    }
+
+    .s2-badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.14);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+    }
+
+    .s2-thumb-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .s2-thumb-row img {
+      width: 96px;
+      height: 58px;
+      object-fit: contain;
+    }
+
+    .s2-thumb-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: #CBD5E1;
+    }
+
+    .s2-thumb-meta span.sub {
+      font-size: 12px;
+      color: #64748B;
+    }
+
+    #s2-tracks {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: var(--track-gap-y, 220px);
+    }
+
+    .s2-track {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 72px;
+    }
+
+    .s2-prompt-card {
+      width: 440px;
+      height: 240px;
+      background: rgba(14, 19, 29, 0.94);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .s2-prompt-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      line-height: 1.5;
+      color: #E2E8F0;
+    }
+
+    .s2-type-line {
+      display: inline-block;
+      white-space: nowrap;
+      clip-path: inset(0 100% 0 0);
+    }
+
+    .s2-stage-card {
+      position: relative;
+      width: 500px;
+      height: 320px;
+      background: rgba(14, 19, 29, 0.94);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 20px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .s2-viewport {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .s2-mattress {
+      width: 78%;
+      height: 78%;
+      object-fit: contain;
+    }
+
+    .s2-laser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #00E5FF, transparent);
+      box-shadow: 0 0 22px 6px rgba(0, 229, 255, 0.7);
+      opacity: 0;
+    }
+
+    .s2-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #10B981;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_02_pipeline_flow" data-width="1920" data-height="1080">
+    <div id="s2-camera-rig">
+      <div id="s2-world">
+        <svg id="s2-bezier-layer" viewBox="0 0 2800 1440" aria-hidden="true">
+          <path class="s2-bezier-base" d="M 540 720 C 660 720, 620 260, 720 260 L 2450 260" />
+          <path id="s2-pulse-1" class="s2-bezier-pulse" d="M 540 720 C 660 720, 620 260, 720 260 L 2450 260" />
+          <path class="s2-bezier-base" d="M 540 720 L 2450 720" />
+          <path id="s2-pulse-2" class="s2-bezier-pulse" d="M 540 720 L 2450 720" />
+          <path class="s2-bezier-base" d="M 540 720 C 660 720, 620 1180, 720 1180 L 2450 1180" />
+        </svg>
+
+        <aside id="s2-master-repo" data-tuner-target data-tuner-id="s2-master-repo">
+          <div class="s2-node-hdr"><span>MASTER REPO</span><span class="s2-badge">3 ASSETS</span></div>
+          <div class="s2-thumb-row">
+            <img src="assets/products/puffy_cloud_45deg_dirty.png" alt="Cloud Raw" />
+            <div class="s2-thumb-meta"><span>puffy_cloud_raw.png</span><span class="sub">TRACK_01 // ACTIVE</span></div>
+          </div>
+          <div class="s2-thumb-row">
+            <img src="assets/products/puffy_royal_45deg_dirty.png" alt="Royal Raw" />
+            <div class="s2-thumb-meta"><span>puffy_royal_raw.png</span><span class="sub">TRACK_02 // ACTIVE</span></div>
+          </div>
+          <div class="s2-thumb-row">
+            <img src="assets/products/puffy_lux_45deg_dirty.png" alt="Lux Raw" />
+            <div class="s2-thumb-meta"><span>puffy_lux_raw.png</span><span class="sub">TRACK_03 // QUEUED</span></div>
+          </div>
+        </aside>
+
+        <div id="s2-tracks">
+          <!-- TRACK 1: CLOUD -->
+          <div id="s2-track-1" class="s2-track" data-tuner-target data-tuner-id="s2-track-1">
+            <div class="s2-prompt-card">
+              <div class="s2-node-hdr"><span>PROMPT // CLOUD</span><span class="s2-badge">NODE 01</span></div>
+              <div class="s2-prompt-code">
+                <div id="s2-type-c1" class="s2-type-line">&gt; isolate_mattress --model=cloud</div>
+                <div id="s2-type-c2" class="s2-type-line">&gt; ground_shadow --contact=0.0cm</div>
+              </div>
+            </div>
+            <div class="s2-stage-card">
+              <div class="s2-node-hdr"><span>RAW STUDIO</span><span>INPUT</span></div>
+              <div class="s2-viewport"><img class="s2-mattress" src="assets/products/puffy_cloud_45deg_dirty.png" alt="Cloud Input" /></div>
+            </div>
+            <div class="s2-stage-card">
+              <div class="s2-node-hdr"><span>CLOUD CUTOUT</span><span id="s2-status-1" class="s2-status">[STATUS: 200 OK]</span></div>
+              <div class="s2-viewport">
+                <img id="s2-clean-1" class="s2-mattress" style="opacity: 0;" src="assets/products/puffy_cloud_45deg_clean.png" alt="Cloud Clean" />
+                <div id="s2-laser-1" class="s2-laser"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TRACK 2: ROYAL -->
+          <div id="s2-track-2" class="s2-track" data-tuner-target data-tuner-id="s2-track-2">
+            <div class="s2-prompt-card">
+              <div class="s2-node-hdr"><span>PROMPT // ROYAL</span><span class="s2-badge">NODE 02</span></div>
+              <div class="s2-prompt-code">
+                <div id="s2-type-r1" class="s2-type-line">&gt; isolate_mattress --model=royal</div>
+                <div id="s2-type-r2" class="s2-type-line">&gt; preserve_embroidery --strict</div>
+              </div>
+            </div>
+            <div class="s2-stage-card">
+              <div class="s2-node-hdr"><span>RAW STUDIO</span><span>INPUT</span></div>
+              <div class="s2-viewport"><img class="s2-mattress" src="assets/products/puffy_royal_45deg_dirty.png" alt="Royal Input" /></div>
+            </div>
+            <div class="s2-stage-card">
+              <div class="s2-node-hdr"><span>ROYAL CUTOUT</span><span id="s2-status-2" class="s2-status">[STATUS: 200 OK]</span></div>
+              <div class="s2-viewport">
+                <img id="s2-clean-2" class="s2-mattress" style="opacity: 0;" src="assets/products/puffy_royal_45deg_clean.png" alt="Royal Clean" />
+                <div id="s2-laser-2" class="s2-laser"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // 0.00s - 1.67s: Wide overview (1.0s hold) -> push into Master Repo
+      tl.fromTo(
+        '#s2-camera-rig',
+        { autoAlpha: 0, scale: 0.62, x: -240, y: -120 },
+        { autoAlpha: 1, scale: 0.66, x: -220, y: -110, duration: 0.33, ease: 'power2.out' },
+        0.0
+      ).to('#s2-camera-rig', { scale: 1.15, x: 420, y: -140, duration: 0.34, ease: 'power2.inOut' }, 1.33);
+
+      // 1.67s - 4.50s: Track 1 (Cloud)
+      tl.fromTo('#s2-pulse-1', { strokeDashoffset: 1200 }, { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut' }, 1.67)
+        .to('#s2-camera-rig', { scale: 1.05, x: -20, y: 270, duration: 0.45, ease: 'power2.inOut' }, 1.67)
+        .fromTo('#s2-type-c1', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.55, ease: 'steps(28)' }, 1.9)
+        .fromTo('#s2-type-c2', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.55, ease: 'steps(28)' }, 2.45)
+        .to('#s2-camera-rig', { scale: 1.08, x: -920, y: 270, duration: 0.65, ease: 'power2.inOut' }, 2.85)
+        .fromTo('#s2-laser-1', { opacity: 0, y: 0 }, { opacity: 1, y: 230, duration: 0.45, ease: 'power1.inOut' }, 3.45)
+        .to('#s2-laser-1', { opacity: 0, duration: 0.15 }, 3.9)
+        .fromTo('#s2-clean-1', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 3.75)
+        .fromTo('#s2-status-1', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 4.0);
+
+      // 4.50s - 6.67s: Track 2 (Royal)
+      tl.fromTo('#s2-pulse-2', { strokeDashoffset: 1200 }, { strokeDashoffset: 0, duration: 0.65, ease: 'power2.inOut' }, 4.5)
+        .to('#s2-camera-rig', { scale: 1.05, x: -20, y: -180, duration: 0.4, ease: 'power2.inOut' }, 4.5)
+        .fromTo('#s2-type-r1', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.45, ease: 'steps(28)' }, 4.75)
+        .fromTo('#s2-type-r2', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.45, ease: 'steps(28)' }, 5.2)
+        .to('#s2-camera-rig', { scale: 1.08, x: -920, y: -180, duration: 0.55, ease: 'power2.inOut' }, 5.45)
+        .fromTo('#s2-laser-2', { opacity: 0, y: 0 }, { opacity: 1, y: 230, duration: 0.4, ease: 'power1.inOut' }, 5.95)
+        .to('#s2-laser-2', { opacity: 0, duration: 0.15 }, 6.35)
+        .fromTo('#s2-clean-2', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 6.2)
+        .fromTo('#s2-status-2', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 6.4);
+
+      window.__timelines['scene_02_pipeline_flow'] = tl;
+    })();
+  </script>
+</template>
