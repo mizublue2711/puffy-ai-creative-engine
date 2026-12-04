@@ -27,56 +27,56 @@ const SEQUENCE_MAP: readonly Act02ShotConfig[] = [
     file: "assets/act2/shot01_classic_japandi_cloud.mp4",
     from: 0,
     duration: 50,
-    hud: 'ROOM: CLASSIC // STYLE: JAPANDI // MODEL: CLOUD 10"',
+    hud: 'CLASSIC // JAPANDI // KYOTO // CLOUD 10"',
   },
   {
     id: "shot02",
     file: "assets/act2/shot02_modern_nordic_lux.mp4",
     from: 50,
     duration: 25,
-    hud: 'ROOM: MODERN // STYLE: NORDIC COASTAL // MODEL: LUX HYBRID 12"',
+    hud: 'MODERN // NORDIC COASTAL // SOLACE // LUX HYBRID 12"',
   },
   {
     id: "shot03",
     file: "assets/act2/shot03_classic_midcentury_royal.mp4",
     from: 75,
     duration: 25,
-    hud: 'ROOM: CLASSIC // STYLE: MID-CENTURY // MODEL: ROYAL HYBRID 14"',
+    hud: 'CLASSIC // MID-CENTURY // MILAN // ROYAL HYBRID 14"',
   },
   {
     id: "shot04",
     file: "assets/act2/shot04_modern_urban_cloud.mp4",
     from: 100,
     duration: 25,
-    hud: 'ROOM: MODERN // STYLE: URBAN LOFT // MODEL: CLOUD 10"',
+    hud: 'MODERN // URBAN LOFT // KYOTO // CLOUD 10"',
   },
   {
     id: "shot05",
     file: "assets/act2/shot05_classic_nordic_lux.mp4",
     from: 125,
     duration: 25,
-    hud: 'ROOM: CLASSIC // STYLE: NORDIC COASTAL // MODEL: LUX HYBRID 12"',
+    hud: 'CLASSIC // NORDIC COASTAL // SOLACE // LUX HYBRID 12"',
   },
   {
     id: "shot06",
     file: "assets/act2/shot06_modern_japandi_royal.mp4",
     from: 150,
     duration: 25,
-    hud: 'ROOM: MODERN // STYLE: JAPANDI // MODEL: ROYAL HYBRID 14"',
+    hud: 'MODERN // JAPANDI // MILAN // ROYAL HYBRID 14"',
   },
   {
     id: "shot07",
     file: "assets/act2/shot07_classic_urban_lux.mp4",
     from: 175,
     duration: 25,
-    hud: 'ROOM: CLASSIC // STYLE: URBAN LOFT // MODEL: LUX HYBRID 12"',
+    hud: 'CLASSIC // URBAN LOFT // SOLACE // LUX HYBRID 12"',
   },
   {
     id: "shot08",
     file: "assets/act2/shot08_hero_classic_japandi_royal.mp4",
     from: 200,
     duration: 100,
-    hud: 'ROOM: CLASSIC SANCTUARY // HERO: ROYAL HYBRID 14"',
+    hud: 'CLASSIC SANCTUARY // MILAN // ROYAL HYBRID 14"',
   },
 ] as const;
 
@@ -102,7 +102,7 @@ export const Act02BedroomSanctuaryComposition: React.FC = () => {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const mistScale = interpolate(frame, [0, 25], [1.05, 1], {
+  const mistScale = interpolate(frame, [0, 25], [1.04, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
