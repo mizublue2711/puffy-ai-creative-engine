@@ -1,0 +1,1428 @@
+{
+  "version": 1,
+  "historyId": "7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502",
+  "currentRevision": "68e1169f-905f-4d5c-9125-972744a80788",
+  "pendingChanges": false,
+  "files": {
+    "index.html": {
+      "hash": "c1adaa866c867de3132ef01e198bee970717d296c4254b61b26b3459bfa0dbb7",
+      "content": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/c1/c1adaa866c867de3132ef01e198bee970717d296c4254b61b26b3459bfa0dbb7"
+    },
+    "config.js": {
+      "hash": "9ee346babe3a83d454a9ee93435994277d6bcaeda12220615d05a651d67746d8",
+      "content": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/9e/9ee346babe3a83d454a9ee93435994277d6bcaeda12220615d05a651d67746d8"
+    }
+  },
+  "revisions": {
+    "999b454d-4703-4e6c-9a90-e68664844553": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-2",
+          "hfId": "hf-f14c",
+          "selector": "#slam-2",
+          "name": "Slam 2"
+        }
+      ],
+      "label": "Resize timeline clip",
+      "startedAt": 1796362610690,
+      "endedAt": 1796362610774,
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/c1/c1adaa866c867de3132ef01e198bee970717d296c4254b61b26b3459bfa0dbb7",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/1b/1bc73688a10bacb0c5cc85d8d07c96ac86d00b834cc60bdf9fa7e6f786c34743"
+        }
+      }
+    },
+    "dd70ab50-a0a1-4dd0-8e17-f2a0b44797e2": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-3",
+          "hfId": "hf-q7a4",
+          "selector": "#slam-3",
+          "name": "Slam 3"
+        }
+      ],
+      "label": "Resize timeline clip",
+      "startedAt": 1796362621344,
+      "endedAt": 1796362621411,
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/1b/1bc73688a10bacb0c5cc85d8d07c96ac86d00b834cc60bdf9fa7e6f786c34743",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/4d/4d6d3012083b48a7f725607b1a8fd1d4c7b6705c029f76d711a709bba7f29d0d"
+        }
+      }
+    },
+    "5fdf8122-c486-48fa-8641-9c9b7725d4a5": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-1",
+          "hfId": "hf-8tdq",
+          "selector": "#slam-1",
+          "name": "Slam 1"
+        }
+      ],
+      "label": "Resize timeline clip",
+      "startedAt": 1796362634721,
+      "endedAt": 1796362634785,
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/4d/4d6d3012083b48a7f725607b1a8fd1d4c7b6705c029f76d711a709bba7f29d0d",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/e4/e4792636f07f68c5325a8a394b52c773ac52e8c20b63fe1490897bf24056070d"
+        }
+      }
+    },
+    "c15ee744-54cc-4e0c-a508-5a10a65a33e4": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-2",
+          "hfId": "hf-f14c",
+          "selector": "#slam-2",
+          "name": "Slam 2"
+        }
+      ],
+      "label": "Resize timeline clip",
+      "startedAt": 1796362637671,
+      "endedAt": 1796362637727,
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/e4/e4792636f07f68c5325a8a394b52c773ac52e8c20b63fe1490897bf24056070d",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/59/594303e30e143391d786c5adf09829406555becf408012198d8ceb63c03e8658"
+        }
+      }
+    },
+    "8e0320ae-b426-45b1-8396-97955d64b3a5": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-2",
+          "hfId": "hf-f14c",
+          "selector": "#slam-2",
+          "name": "Slam 2"
+        }
+      ],
+      "label": "Undid: Resize timeline clip",
+      "startedAt": 1796362640080,
+      "endedAt": 1796362640082,
+      "undoes": "c15ee744-54cc-4e0c-a508-5a10a65a33e4",
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/59/594303e30e143391d786c5adf09829406555becf408012198d8ceb63c03e8658",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/e4/e4792636f07f68c5325a8a394b52c773ac52e8c20b63fe1490897bf24056070d"
+        }
+      }
+    },
+    "dd2d983b-945c-45e7-a8bf-0ede216a01da": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-3",
+          "hfId": "hf-q7a4",
+          "selector": "#slam-3",
+          "name": "Slam 3"
+        }
+      ],
+      "label": "Resize timeline clip",
+      "startedAt": 1796362644924,
+      "endedAt": 1796362644975,
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/e4/e4792636f07f68c5325a8a394b52c773ac52e8c20b63fe1490897bf24056070d",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/8d/8d0c19771ebbaf5aa1811493bad97578e2beac07794d5dcd7e19e536dcaa2729"
+        }
+      }
+    },
+    "f2dac038-1fca-4a74-9111-d14b19b57c30": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-3",
+          "hfId": "hf-q7a4",
+          "selector": "#slam-3",
+          "name": "Slam 3"
+        }
+      ],
+      "label": "Resize timeline clip",
+      "startedAt": 1796362650625,
+      "endedAt": 1796362650683,
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/8d/8d0c19771ebbaf5aa1811493bad97578e2beac07794d5dcd7e19e536dcaa2729",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/be/be6378b963ed8c3236f08dc0f7ac97d0d93377ed3cbd7fb397aaba94a679f8ff"
+        }
+      }
+    },
+    "a5b1ff16-47a1-4081-a254-d1bd5369263d": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-2",
+          "hfId": "hf-f14c",
+          "selector": "#slam-2",
+          "name": "Slam 2"
+        }
+      ],
+      "label": "Resize timeline clip",
+      "startedAt": 1796362653632,
+      "endedAt": 1796362653679,
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/be/be6378b963ed8c3236f08dc0f7ac97d0d93377ed3cbd7fb397aaba94a679f8ff",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/89/89b9da325198507f33559a195389d3c1a9f30b9feafd023f703df132c9194492"
+        }
+      }
+    },
+    "90080e7a-4a06-40fe-896b-b7c5c56ee51f": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-1",
+          "hfId": "hf-8tdq",
+          "selector": "#slam-1",
+          "name": "Slam 1"
+        }
+      ],
+      "label": "Resize timeline clip",
+      "startedAt": 1796362665735,
+      "endedAt": 1796362665799,
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/89/89b9da325198507f33559a195389d3c1a9f30b9feafd023f703df132c9194492",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/d8/d8d8b20d29b5b22838367601ad771968768baa3ee69d2dd59a46befcf14086d4"
+        }
+      }
+    },
+    "75d3e824-ca0c-42c9-986f-2dab5fde3552": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-2",
+          "hfId": "hf-f14c",
+          "selector": "#slam-2",
+          "name": "Slam 2"
+        }
+      ],
+      "label": "Resize timeline clip",
+      "startedAt": 1796362668469,
+      "endedAt": 1796362668523,
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/d8/d8d8b20d29b5b22838367601ad771968768baa3ee69d2dd59a46befcf14086d4",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/70/70924d12708e3d4ec3899700a3434742f3d0e952688d5c7110f94fa82b503901"
+        }
+      }
+    },
+    "461805a7-6e51-411e-9d1f-0e87596dfeac": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-1",
+          "hfId": "hf-8tdq",
+          "selector": "#slam-1",
+          "name": "Slam 1"
+        }
+      ],
+      "label": "Resize timeline clip",
+      "startedAt": 1796362679376,
+      "endedAt": 1796362679443,
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/70/70924d12708e3d4ec3899700a3434742f3d0e952688d5c7110f94fa82b503901",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/99/994d277daa3a63dadd09a5f811cee87c42800762c8737a0ccb6dda632d4d9a9a"
+        }
+      }
+    },
+    "d4949ce9-b151-48a0-ba19-1106da4f0d64": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-2",
+          "hfId": "hf-f14c",
+          "selector": "#slam-2",
+          "name": "Slam 2"
+        }
+      ],
+      "label": "Move timeline clip",
+      "startedAt": 1796362682735,
+      "endedAt": 1796362682793,
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/99/994d277daa3a63dadd09a5f811cee87c42800762c8737a0ccb6dda632d4d9a9a",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/23/23a9c43518c30a91f925b93fec872425b5e1a6e49899e1145d93671d269668d6"
+        }
+      }
+    },
+    "2ca58f86-ce54-4a08-9a69-5333882ab06a": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-3",
+          "hfId": "hf-q7a4",
+          "selector": "#slam-3",
+          "name": "Slam 3"
+        }
+      ],
+      "label": "Move timeline clips",
+      "startedAt": 1796362684765,
+      "endedAt": 1796362684822,
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/23/23a9c43518c30a91f925b93fec872425b5e1a6e49899e1145d93671d269668d6",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/09/09ef7fa656a2fb2e87933e402f19ccffe777bb0d9bfd45e112fc2217201e9283"
+        }
+      }
+    },
+    "01fb5420-6afe-4408-8bd8-ad32ea090201": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-3",
+          "hfId": "hf-q7a4",
+          "selector": "#slam-3",
+          "name": "Slam 3"
+        }
+      ],
+      "label": "Undid: Move timeline clips",
+      "startedAt": 1796362686002,
+      "endedAt": 1796362686003,
+      "undoes": "2ca58f86-ce54-4a08-9a69-5333882ab06a",
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/09/09ef7fa656a2fb2e87933e402f19ccffe777bb0d9bfd45e112fc2217201e9283",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/23/23a9c43518c30a91f925b93fec872425b5e1a6e49899e1145d93671d269668d6"
+        }
+      }
+    },
+    "c85d29bb-0de2-4904-9495-5b12ec800fda": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-3",
+          "hfId": "hf-q7a4",
+          "selector": "#slam-3",
+          "name": "Slam 3"
+        }
+      ],
+      "label": "Move timeline clip",
+      "startedAt": 1796362687463,
+      "endedAt": 1796362687521,
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/23/23a9c43518c30a91f925b93fec872425b5e1a6e49899e1145d93671d269668d6",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/0c/0c2da93d21804747f0f16f4ccd5c9429210210a58b387c0fc8c52d514d9158f9"
+        }
+      }
+    },
+    "6c81a77d-e46c-4be7-98c6-ed60f746121a": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "trigger-ripple",
+          "hfId": "hf-fnxu",
+          "selector": "#trigger-ripple",
+          "name": "Trigger Ripple"
+        }
+      ],
+      "label": "Resize layer box",
+      "startedAt": 1796362702993,
+      "endedAt": 1796362703044,
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/0c/0c2da93d21804747f0f16f4ccd5c9429210210a58b387c0fc8c52d514d9158f9",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/a9/a9de5ac95d4ecb02065e80ac49bc82603d0cdf0135d6c6230c57ec5a11fcbc01"
+        }
+      }
+    },
+    "cf74a8b6-d053-42c0-a1bb-ef20b7da6c3a": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "trigger-ripple",
+          "hfId": "hf-fnxu",
+          "selector": "#trigger-ripple",
+          "name": "Trigger Ripple"
+        }
+      ],
+      "label": "Move layer",
+      "startedAt": 1796362706063,
+      "endedAt": 1796362706063,
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/a9/a9de5ac95d4ecb02065e80ac49bc82603d0cdf0135d6c6230c57ec5a11fcbc01",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/34/34b3cc3726543f878a9e47c9524010afbde019e609076ec9274a345b3ca96943"
+        }
+      }
+    },
+    "64e015db-7132-4246-aa27-3a71e87f707f": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "trigger-ripple",
+          "hfId": "hf-fnxu",
+          "selector": "#trigger-ripple",
+          "name": "Trigger Ripple"
+        }
+      ],
+      "label": "Move layer",
+      "startedAt": 1796362710141,
+      "endedAt": 1796362710141,
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/34/34b3cc3726543f878a9e47c9524010afbde019e609076ec9274a345b3ca96943",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/11/112c52cff80c854651e064a6cc253aec3e75518de6c7686d6abbbb9f1463e637"
+        }
+      }
+    },
+    "6b718b3b-5050-459a-be8f-780336f285b3": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796366917283,
+      "endedAt": 1796366920310,
+      "files": {
+        "config.js": {
+          "before": null,
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/9e/9ee346babe3a83d454a9ee93435994277d6bcaeda12220615d05a651d67746d8"
+        },
+        "config.json": {
+          "before": null,
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/63/63f654bda4afd449ca09bdd06e7dce09fbc4ff50de92f8087417c7906c293979"
+        }
+      }
+    },
+    "3d4906b4-da64-4882-ac87-380b62a2e825": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796366968970,
+      "endedAt": 1796366973373,
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": null,
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/47/47734e33902d20141f46443306749edbe29ec63f03d1f24e42f51fca4565a04e"
+        },
+        "scenes/scene_02_pipeline_flow.html": {
+          "before": null,
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/b0/b02dae9dd392fb882a7facf4bd91f39e2a7234341d2b7788192315209b529f34"
+        },
+        "scenes/scene_03_lux_anomaly.html": {
+          "before": null,
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/63/635e569eeb62f9ae4cd11656ad368602bf9c3cd613a418d23c2ec9e13fc4e570"
+        }
+      }
+    },
+    "e959f0e2-70dd-4cd4-ad27-a5c80679edfe": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796366983271,
+      "endedAt": 1796366985273,
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/11/112c52cff80c854651e064a6cc253aec3e75518de6c7686d6abbbb9f1463e637",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/c3/c33ed13b9f883e8777d3f85f857e5164358fea7a5bd4dc50ba828d2b1fc85f7f"
+        }
+      }
+    },
+    "8c604b90-9c2b-486b-8ab8-34f7d191f89e": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796367026288,
+      "endedAt": 1796367029638,
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/47/47734e33902d20141f46443306749edbe29ec63f03d1f24e42f51fca4565a04e",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/38/380126f5521b7428ec17e41ba80ca167274d838ad8ae7f46ae07750c383af41e"
+        },
+        "scenes/scene_02_pipeline_flow.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/b0/b02dae9dd392fb882a7facf4bd91f39e2a7234341d2b7788192315209b529f34",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/9c/9c4ae3c02d6e02aa4135d09d7f0d96de546de9918b5b4bafb5142d2f2d5823fc"
+        }
+      }
+    },
+    "fcb034e8-0b5c-4c94-b66e-9c823347c46a": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "scenes/scene_01_slam_hook.html",
+          "id": "s1-trigger-btn",
+          "hfId": "hf-2t5o",
+          "selector": "#s1-trigger-btn",
+          "name": "S1 Trigger Btn"
+        }
+      ],
+      "label": "Edit layer style",
+      "startedAt": 1796367140799,
+      "endedAt": 1796367140800,
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/38/380126f5521b7428ec17e41ba80ca167274d838ad8ae7f46ae07750c383af41e",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/69/69a10f0a70e3ae59b45130a3b9de17fecb75cf5aac8d1fc99920c54adbfe4ccc"
+        }
+      }
+    },
+    "61af1eeb-eb1c-4eab-bd4d-c044dd3df291": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "scenes/scene_01_slam_hook.html",
+          "id": "s1-ripple",
+          "hfId": "hf-jeys",
+          "selector": "#s1-ripple",
+          "name": "S1 Ripple"
+        }
+      ],
+      "label": "Resize layer box",
+      "startedAt": 1796367158558,
+      "endedAt": 1796367158607,
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/69/69a10f0a70e3ae59b45130a3b9de17fecb75cf5aac8d1fc99920c54adbfe4ccc",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/e5/e59eca5026e0692a33540528109873eaf78cbda0b3d42f1cca4d5aedbe1e72ae"
+        }
+      }
+    },
+    "4123205a-5f5f-438d-a9a5-0359af22a3f5": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "scenes/scene_01_slam_hook.html",
+          "id": "s1-ripple",
+          "hfId": "hf-jeys",
+          "selector": "#s1-ripple",
+          "name": "S1 Ripple"
+        }
+      ],
+      "label": "Move layer",
+      "startedAt": 1796367160799,
+      "endedAt": 1796367160799,
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/e5/e59eca5026e0692a33540528109873eaf78cbda0b3d42f1cca4d5aedbe1e72ae",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/0d/0d24bf3493f52b5f751d1868aa5510d2d3a306605a58314f8efc0e51ab8a9bac"
+        }
+      }
+    },
+    "1b3c5f9c-978d-4c81-9a7e-1372999c2954": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "scenes/scene_01_slam_hook.html",
+          "id": "s1-ripple",
+          "hfId": "hf-jeys",
+          "selector": "#s1-ripple",
+          "name": "S1 Ripple"
+        }
+      ],
+      "label": "Move layer",
+      "startedAt": 1796367169551,
+      "endedAt": 1796367169551,
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/0d/0d24bf3493f52b5f751d1868aa5510d2d3a306605a58314f8efc0e51ab8a9bac",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/fc/fcaa4c59ed891c3d97796c2d2899f926669a9e22a9808c9a18704f12de298a37"
+        }
+      }
+    },
+    "a3e544f3-532f-46ab-98ed-87353294daf4": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "scenes/scene_01_slam_hook.html",
+          "id": "s1-trigger-assembly",
+          "hfId": "hf-bi2o",
+          "selector": "#s1-trigger-assembly"
+        }
+      ],
+      "label": "Resize layer box",
+      "startedAt": 1796367177312,
+      "endedAt": 1796367177312,
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/fc/fcaa4c59ed891c3d97796c2d2899f926669a9e22a9808c9a18704f12de298a37",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/92/92c460fc56e9aada82bd22bf71cecc175c11638901cc04593aac86cf777af23b"
+        }
+      }
+    },
+    "8873a5d9-a957-4120-83ca-d0865b23b0b5": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "scenes/scene_01_slam_hook.html",
+          "id": "s1-trigger-assembly",
+          "hfId": "hf-bi2o",
+          "selector": "#s1-trigger-assembly"
+        }
+      ],
+      "label": "Undid: Resize layer box",
+      "startedAt": 1796367182520,
+      "endedAt": 1796367182523,
+      "undoes": "a3e544f3-532f-46ab-98ed-87353294daf4",
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/92/92c460fc56e9aada82bd22bf71cecc175c11638901cc04593aac86cf777af23b",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/fc/fcaa4c59ed891c3d97796c2d2899f926669a9e22a9808c9a18704f12de298a37"
+        }
+      }
+    },
+    "1d88ece8-d9c6-49ae-9c6c-4b2e48b996c9": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "scenes/scene_01_slam_hook.html",
+          "id": "s1-trigger-assembly",
+          "hfId": "hf-bi2o",
+          "selector": "#s1-trigger-assembly",
+          "name": "S1 Trigger Assembly"
+        }
+      ],
+      "label": "Edit text",
+      "startedAt": 1796367192053,
+      "endedAt": 1796367192053,
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/fc/fcaa4c59ed891c3d97796c2d2899f926669a9e22a9808c9a18704f12de298a37",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/0a/0a7a9b980a91968eb43d7108888dda81144d648be544c6b1efd9ac9469153c5c"
+        }
+      }
+    },
+    "3c4c6722-e71d-4bac-a59c-23a2b533008c": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "scenes/scene_01_slam_hook.html",
+          "id": "s1-trigger-assembly",
+          "hfId": "hf-bi2o",
+          "selector": "#s1-trigger-assembly"
+        }
+      ],
+      "label": "Resize layer box",
+      "startedAt": 1796367194785,
+      "endedAt": 1796367194785,
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/0a/0a7a9b980a91968eb43d7108888dda81144d648be544c6b1efd9ac9469153c5c",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/f4/f4b190aa98411ec7cf0dbb431d4c1d152dbb7598e3bb04520daa614ca61d2613"
+        }
+      }
+    },
+    "80320967-6fb8-4d00-9cb2-482176b62fe3": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "scenes/scene_01_slam_hook.html",
+          "id": "s1-trigger-assembly",
+          "hfId": "hf-bi2o",
+          "selector": "#s1-trigger-assembly"
+        }
+      ],
+      "label": "Undid: Resize layer box",
+      "startedAt": 1796367211213,
+      "endedAt": 1796367211217,
+      "undoes": "3c4c6722-e71d-4bac-a59c-23a2b533008c",
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/f4/f4b190aa98411ec7cf0dbb431d4c1d152dbb7598e3bb04520daa614ca61d2613",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/0a/0a7a9b980a91968eb43d7108888dda81144d648be544c6b1efd9ac9469153c5c"
+        }
+      }
+    },
+    "289d18fc-d699-45e7-b99a-8e4699046949": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "scenes/scene_01_slam_hook.html",
+          "id": "s1-trigger-assembly",
+          "hfId": "hf-bi2o",
+          "selector": "#s1-trigger-assembly",
+          "name": "S1 Trigger Assembly"
+        }
+      ],
+      "label": "Undid: Edit text",
+      "startedAt": 1796367212176,
+      "endedAt": 1796367212178,
+      "undoes": "1d88ece8-d9c6-49ae-9c6c-4b2e48b996c9",
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/0a/0a7a9b980a91968eb43d7108888dda81144d648be544c6b1efd9ac9469153c5c",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/fc/fcaa4c59ed891c3d97796c2d2899f926669a9e22a9808c9a18704f12de298a37"
+        }
+      }
+    },
+    "8050f880-d2ba-4040-90c0-59d47787e312": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "scenes/scene_01_slam_hook.html",
+          "id": "s1-ripple",
+          "hfId": "hf-jeys",
+          "selector": "#s1-ripple",
+          "name": "S1 Ripple"
+        }
+      ],
+      "label": "Undid: Move layer",
+      "startedAt": 1796367212287,
+      "endedAt": 1796367212288,
+      "undoes": "1b3c5f9c-978d-4c81-9a7e-1372999c2954",
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/fc/fcaa4c59ed891c3d97796c2d2899f926669a9e22a9808c9a18704f12de298a37",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/0d/0d24bf3493f52b5f751d1868aa5510d2d3a306605a58314f8efc0e51ab8a9bac"
+        }
+      }
+    },
+    "231aee0c-59c1-444d-9fba-ab16de658aea": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "scenes/scene_01_slam_hook.html",
+          "id": "s1-ripple",
+          "hfId": "hf-jeys",
+          "selector": "#s1-ripple",
+          "name": "S1 Ripple"
+        }
+      ],
+      "label": "Undid: Move layer",
+      "startedAt": 1796367212666,
+      "endedAt": 1796367212667,
+      "undoes": "4123205a-5f5f-438d-a9a5-0359af22a3f5",
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/0d/0d24bf3493f52b5f751d1868aa5510d2d3a306605a58314f8efc0e51ab8a9bac",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/e5/e59eca5026e0692a33540528109873eaf78cbda0b3d42f1cca4d5aedbe1e72ae"
+        }
+      }
+    },
+    "63a8c11a-487a-4680-bded-5bd5e48724c5": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "scenes/scene_01_slam_hook.html",
+          "id": "s1-ripple",
+          "hfId": "hf-jeys",
+          "selector": "#s1-ripple",
+          "name": "S1 Ripple"
+        }
+      ],
+      "label": "Undid: Resize layer box",
+      "startedAt": 1796367213166,
+      "endedAt": 1796367213167,
+      "undoes": "61af1eeb-eb1c-4eab-bd4d-c044dd3df291",
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/e5/e59eca5026e0692a33540528109873eaf78cbda0b3d42f1cca4d5aedbe1e72ae",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/69/69a10f0a70e3ae59b45130a3b9de17fecb75cf5aac8d1fc99920c54adbfe4ccc"
+        }
+      }
+    },
+    "645810b4-d04e-48d6-8899-9396f8ad91e0": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "scenes/scene_01_slam_hook.html",
+          "id": "s1-trigger-btn",
+          "hfId": "hf-2t5o",
+          "selector": "#s1-trigger-btn",
+          "name": "S1 Trigger Btn"
+        }
+      ],
+      "label": "Undid: Edit layer style",
+      "startedAt": 1796367213901,
+      "endedAt": 1796367213909,
+      "undoes": "fcb034e8-0b5c-4c94-b66e-9c823347c46a",
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/69/69a10f0a70e3ae59b45130a3b9de17fecb75cf5aac8d1fc99920c54adbfe4ccc",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/38/380126f5521b7428ec17e41ba80ca167274d838ad8ae7f46ae07750c383af41e"
+        }
+      }
+    },
+    "4458a7c7-cb0b-417d-bdd1-79f340359e51": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "label": "Undid: Changed outside the app",
+      "startedAt": 1796367215577,
+      "endedAt": 1796367215580,
+      "undoes": "8c604b90-9c2b-486b-8ab8-34f7d191f89e",
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/38/380126f5521b7428ec17e41ba80ca167274d838ad8ae7f46ae07750c383af41e",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/47/47734e33902d20141f46443306749edbe29ec63f03d1f24e42f51fca4565a04e"
+        },
+        "scenes/scene_02_pipeline_flow.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/9c/9c4ae3c02d6e02aa4135d09d7f0d96de546de9918b5b4bafb5142d2f2d5823fc",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/b0/b02dae9dd392fb882a7facf4bd91f39e2a7234341d2b7788192315209b529f34"
+        }
+      }
+    },
+    "a96392f9-afad-4371-bad0-6e83b77749d1": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "scenes/scene_01_slam_hook.html",
+          "id": "s1-trigger-assembly",
+          "hfId": "hf-bi2o",
+          "selector": "#s1-trigger-assembly"
+        }
+      ],
+      "label": "Resize layer box",
+      "startedAt": 1796367218930,
+      "endedAt": 1796367218930,
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/47/47734e33902d20141f46443306749edbe29ec63f03d1f24e42f51fca4565a04e",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/c5/c5c1d72df916e832e155937e80a55dbbc401d73b2f1bd2b419ab10d206f598af"
+        }
+      }
+    },
+    "fa0d0c2c-a43a-48f1-b89f-7de82f398a0e": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "scenes/scene_01_slam_hook.html",
+          "id": "s1-trigger-assembly",
+          "hfId": "hf-bi2o",
+          "selector": "#s1-trigger-assembly"
+        }
+      ],
+      "label": "Undid: Resize layer box",
+      "startedAt": 1796367254396,
+      "endedAt": 1796367254400,
+      "undoes": "a96392f9-afad-4371-bad0-6e83b77749d1",
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/c5/c5c1d72df916e832e155937e80a55dbbc401d73b2f1bd2b419ab10d206f598af",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/47/47734e33902d20141f46443306749edbe29ec63f03d1f24e42f51fca4565a04e"
+        }
+      }
+    },
+    "0de0ce9e-8c8a-43ab-addb-10dc3cec21d6": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "label": "Undid: Changed outside the app",
+      "startedAt": 1796367254896,
+      "endedAt": 1796367254898,
+      "undoes": "e959f0e2-70dd-4cd4-ad27-a5c80679edfe",
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/c3/c33ed13b9f883e8777d3f85f857e5164358fea7a5bd4dc50ba828d2b1fc85f7f",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/11/112c52cff80c854651e064a6cc253aec3e75518de6c7686d6abbbb9f1463e637"
+        }
+      }
+    },
+    "b7e5a04f-2729-407f-b261-00fcbfa74058": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "label": "Undid: Changed outside the app",
+      "startedAt": 1796367254986,
+      "endedAt": 1796367254988,
+      "undoes": "3d4906b4-da64-4882-ac87-380b62a2e825",
+      "files": {
+        "scenes/scene_01_slam_hook.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/47/47734e33902d20141f46443306749edbe29ec63f03d1f24e42f51fca4565a04e",
+          "after": null
+        },
+        "scenes/scene_02_pipeline_flow.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/b0/b02dae9dd392fb882a7facf4bd91f39e2a7234341d2b7788192315209b529f34",
+          "after": null
+        },
+        "scenes/scene_03_lux_anomaly.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/63/635e569eeb62f9ae4cd11656ad368602bf9c3cd613a418d23c2ec9e13fc4e570",
+          "after": null
+        }
+      }
+    },
+    "5d8dc6a9-3f28-4e75-959a-4c6baeb191fd": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "label": "Undid: Changed outside the app",
+      "startedAt": 1796367255059,
+      "endedAt": 1796367255060,
+      "undoes": "6b718b3b-5050-459a-be8f-780336f285b3",
+      "files": {
+        "config.json": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/63/63f654bda4afd449ca09bdd06e7dce09fbc4ff50de92f8087417c7906c293979",
+          "after": null
+        }
+      }
+    },
+    "544f80a6-8910-493a-b0f0-fab420d2bdb2": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "trigger-ripple",
+          "hfId": "hf-fnxu",
+          "selector": "#trigger-ripple",
+          "name": "Trigger Ripple"
+        }
+      ],
+      "label": "Undid: Move layer",
+      "startedAt": 1796367255248,
+      "endedAt": 1796367255267,
+      "undoes": "64e015db-7132-4246-aa27-3a71e87f707f",
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/11/112c52cff80c854651e064a6cc253aec3e75518de6c7686d6abbbb9f1463e637",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/34/34b3cc3726543f878a9e47c9524010afbde019e609076ec9274a345b3ca96943"
+        }
+      }
+    },
+    "a6c69e66-6c98-4d87-bfc4-a10557329246": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "trigger-ripple",
+          "hfId": "hf-fnxu",
+          "selector": "#trigger-ripple",
+          "name": "Trigger Ripple"
+        }
+      ],
+      "label": "Undid: Move layer",
+      "startedAt": 1796367255849,
+      "endedAt": 1796367255852,
+      "undoes": "cf74a8b6-d053-42c0-a1bb-ef20b7da6c3a",
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/34/34b3cc3726543f878a9e47c9524010afbde019e609076ec9274a345b3ca96943",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/a9/a9de5ac95d4ecb02065e80ac49bc82603d0cdf0135d6c6230c57ec5a11fcbc01"
+        }
+      }
+    },
+    "ac205525-028a-4736-9c40-0dc3339b32ce": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "trigger-ripple",
+          "hfId": "hf-fnxu",
+          "selector": "#trigger-ripple",
+          "name": "Trigger Ripple"
+        }
+      ],
+      "label": "Undid: Resize layer box",
+      "startedAt": 1796367255919,
+      "endedAt": 1796367255921,
+      "undoes": "6c81a77d-e46c-4be7-98c6-ed60f746121a",
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/a9/a9de5ac95d4ecb02065e80ac49bc82603d0cdf0135d6c6230c57ec5a11fcbc01",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/0c/0c2da93d21804747f0f16f4ccd5c9429210210a58b387c0fc8c52d514d9158f9"
+        }
+      }
+    },
+    "b792a248-a6ce-4482-8e67-de5b4b1831a9": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-3",
+          "hfId": "hf-q7a4",
+          "selector": "#slam-3",
+          "name": "Slam 3"
+        }
+      ],
+      "label": "Undid: Move timeline clip",
+      "startedAt": 1796367255956,
+      "endedAt": 1796367255959,
+      "undoes": "c85d29bb-0de2-4904-9495-5b12ec800fda",
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/0c/0c2da93d21804747f0f16f4ccd5c9429210210a58b387c0fc8c52d514d9158f9",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/23/23a9c43518c30a91f925b93fec872425b5e1a6e49899e1145d93671d269668d6"
+        }
+      }
+    },
+    "4cb78e65-535e-41d5-9f2c-aad43dea9c19": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-2",
+          "hfId": "hf-f14c",
+          "selector": "#slam-2",
+          "name": "Slam 2"
+        }
+      ],
+      "label": "Undid: Move timeline clip",
+      "startedAt": 1796367256021,
+      "endedAt": 1796367256023,
+      "undoes": "d4949ce9-b151-48a0-ba19-1106da4f0d64",
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/23/23a9c43518c30a91f925b93fec872425b5e1a6e49899e1145d93671d269668d6",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/99/994d277daa3a63dadd09a5f811cee87c42800762c8737a0ccb6dda632d4d9a9a"
+        }
+      }
+    },
+    "dd4bebae-e93c-4a3c-b58a-545901f0e16b": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-1",
+          "hfId": "hf-8tdq",
+          "selector": "#slam-1",
+          "name": "Slam 1"
+        }
+      ],
+      "label": "Undid: Resize timeline clip",
+      "startedAt": 1796367256081,
+      "endedAt": 1796367256083,
+      "undoes": "461805a7-6e51-411e-9d1f-0e87596dfeac",
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/99/994d277daa3a63dadd09a5f811cee87c42800762c8737a0ccb6dda632d4d9a9a",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/70/70924d12708e3d4ec3899700a3434742f3d0e952688d5c7110f94fa82b503901"
+        }
+      }
+    },
+    "b5d6e949-667f-49af-9bf5-1a522187308e": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-2",
+          "hfId": "hf-f14c",
+          "selector": "#slam-2",
+          "name": "Slam 2"
+        }
+      ],
+      "label": "Undid: Resize timeline clip",
+      "startedAt": 1796367256137,
+      "endedAt": 1796367256139,
+      "undoes": "75d3e824-ca0c-42c9-986f-2dab5fde3552",
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/70/70924d12708e3d4ec3899700a3434742f3d0e952688d5c7110f94fa82b503901",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/d8/d8d8b20d29b5b22838367601ad771968768baa3ee69d2dd59a46befcf14086d4"
+        }
+      }
+    },
+    "4ef2368a-60c0-41c4-a4de-b2b786497a8a": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-1",
+          "hfId": "hf-8tdq",
+          "selector": "#slam-1",
+          "name": "Slam 1"
+        }
+      ],
+      "label": "Undid: Resize timeline clip",
+      "startedAt": 1796367256692,
+      "endedAt": 1796367256695,
+      "undoes": "90080e7a-4a06-40fe-896b-b7c5c56ee51f",
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/d8/d8d8b20d29b5b22838367601ad771968768baa3ee69d2dd59a46befcf14086d4",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/89/89b9da325198507f33559a195389d3c1a9f30b9feafd023f703df132c9194492"
+        }
+      }
+    },
+    "ed135170-b94c-42d7-a3b0-82641c6357cd": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-2",
+          "hfId": "hf-f14c",
+          "selector": "#slam-2",
+          "name": "Slam 2"
+        }
+      ],
+      "label": "Undid: Resize timeline clip",
+      "startedAt": 1796367257190,
+      "endedAt": 1796367257192,
+      "undoes": "a5b1ff16-47a1-4081-a254-d1bd5369263d",
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/89/89b9da325198507f33559a195389d3c1a9f30b9feafd023f703df132c9194492",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/be/be6378b963ed8c3236f08dc0f7ac97d0d93377ed3cbd7fb397aaba94a679f8ff"
+        }
+      }
+    },
+    "12209165-57ee-4603-bf9f-c0395cf21ac3": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-3",
+          "hfId": "hf-q7a4",
+          "selector": "#slam-3",
+          "name": "Slam 3"
+        }
+      ],
+      "label": "Undid: Resize timeline clip",
+      "startedAt": 1796367257258,
+      "endedAt": 1796367257260,
+      "undoes": "f2dac038-1fca-4a74-9111-d14b19b57c30",
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/be/be6378b963ed8c3236f08dc0f7ac97d0d93377ed3cbd7fb397aaba94a679f8ff",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/8d/8d0c19771ebbaf5aa1811493bad97578e2beac07794d5dcd7e19e536dcaa2729"
+        }
+      }
+    },
+    "ca4e7973-ff71-4eee-be78-cca04feea8c0": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-3",
+          "hfId": "hf-q7a4",
+          "selector": "#slam-3",
+          "name": "Slam 3"
+        }
+      ],
+      "label": "Undid: Resize timeline clip",
+      "startedAt": 1796367257350,
+      "endedAt": 1796367257352,
+      "undoes": "dd2d983b-945c-45e7-a8bf-0ede216a01da",
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/8d/8d0c19771ebbaf5aa1811493bad97578e2beac07794d5dcd7e19e536dcaa2729",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/e4/e4792636f07f68c5325a8a394b52c773ac52e8c20b63fe1490897bf24056070d"
+        }
+      }
+    },
+    "d6eb4508-be7d-4a3c-b67d-cbeb1ca632bf": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-1",
+          "hfId": "hf-8tdq",
+          "selector": "#slam-1",
+          "name": "Slam 1"
+        }
+      ],
+      "label": "Undid: Resize timeline clip",
+      "startedAt": 1796367257432,
+      "endedAt": 1796367257434,
+      "undoes": "5fdf8122-c486-48fa-8641-9c9b7725d4a5",
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/e4/e4792636f07f68c5325a8a394b52c773ac52e8c20b63fe1490897bf24056070d",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/4d/4d6d3012083b48a7f725607b1a8fd1d4c7b6705c029f76d711a709bba7f29d0d"
+        }
+      }
+    },
+    "d55458f4-ac12-4923-b666-25222eff8b38": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-3",
+          "hfId": "hf-q7a4",
+          "selector": "#slam-3",
+          "name": "Slam 3"
+        }
+      ],
+      "label": "Undid: Resize timeline clip",
+      "startedAt": 1796367257517,
+      "endedAt": 1796367257519,
+      "undoes": "dd70ab50-a0a1-4dd0-8e17-f2a0b44797e2",
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/4d/4d6d3012083b48a7f725607b1a8fd1d4c7b6705c029f76d711a709bba7f29d0d",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/1b/1bc73688a10bacb0c5cc85d8d07c96ac86d00b834cc60bdf9fa7e6f786c34743"
+        }
+      }
+    },
+    "68e1169f-905f-4d5c-9125-972744a80788": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "targets": [
+        {
+          "file": "index.html",
+          "id": "slam-2",
+          "hfId": "hf-f14c",
+          "selector": "#slam-2",
+          "name": "Slam 2"
+        }
+      ],
+      "label": "Undid: Resize timeline clip",
+      "startedAt": 1796367257602,
+      "endedAt": 1796367257604,
+      "undoes": "999b454d-4703-4e6c-9a90-e68664844553",
+      "files": {
+        "index.html": {
+          "before": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/1b/1bc73688a10bacb0c5cc85d8d07c96ac86d00b834cc60bdf9fa7e6f786c34743",
+          "after": "/Users/macbookpro/.cache/hyperframes/history/7a28b3f6-7d88-4d2c-8b7a-4a4b9754b502/blobs/c1/c1adaa866c867de3132ef01e198bee970717d296c4254b61b26b3459bfa0dbb7"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "8c604b90-9c2b-486b-8ab8-34f7d191f89e",
+      "id": "18b5495f-4cd7-4dd0-9125-0c3f836db10a"
+    },
+    "revisions": {
+      "e959f0e2-70dd-4cd4-ad27-a5c80679edfe": [
+        {
+          "id": "b21a02d4-1746-4e8a-82f3-765a196e162b",
+          "scope": "project",
+          "report": "/Users/macbookpro/PROJECTS/puffy-ai-creative-engine/pipelines/hyperframes/act01_pipeline/.hyperframes/artifacts/checks/b21a02d4-1746-4e8a-82f3-765a196e162b.json",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796367016507,
+          "contentHash": "8d70f11f5a109030c71a9522f99b74df8d78bb34611b78833e5e1710316f0b54",
+          "revision": "e959f0e2-70dd-4cd4-ad27-a5c80679edfe",
+          "inputFingerprint": "334b9d47e9b3d18e818a8f55c69e270223dafa2462b14f50e47aa6ae92f5bd7e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "8c604b90-9c2b-486b-8ab8-34f7d191f89e": [
+        {
+          "id": "18b5495f-4cd7-4dd0-9125-0c3f836db10a",
+          "scope": "project",
+          "report": "/Users/macbookpro/PROJECTS/puffy-ai-creative-engine/pipelines/hyperframes/act01_pipeline/.hyperframes/artifacts/checks/18b5495f-4cd7-4dd0-9125-0c3f836db10a.json",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796367056756,
+          "contentHash": "c42f57da15fc995733792f12d86ccbbf92cce6f989acd3ac2d564d670d4c23de",
+          "revision": "8c604b90-9c2b-486b-8ab8-34f7d191f89e",
+          "inputFingerprint": "3fb593e753c8d5cd6d86fbb3557434a2f500e7ffc3affc1df8a509ee96813682",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  }
+}

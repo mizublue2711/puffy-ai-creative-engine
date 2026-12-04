@@ -1,0 +1,2473 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 3,
+    "warningCount": 2,
+    "infoCount": 31,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 0.861,
+        "selector": "#s1-chunk2",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 444.23,
+          "top": 363.61,
+          "right": 1475.77,
+          "bottom": 716,
+          "width": 1031.54,
+          "height": 352.39
+        },
+        "containerSelector": "#s1-chunk3",
+        "text": "IN THE MILLISECOND",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_01_slam_hook.html",
+        "bbox": {
+          "x": 444.23,
+          "y": 363.61,
+          "width": 1031.54,
+          "height": 352.39
+        },
+        "firstSeen": 0,
+        "lastSeen": 0.875,
+        "occurrences": 9,
+        "heldMs": 875,
+        "times": [
+          0,
+          0.125,
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.861,
+          0.875
+        ]
+      },
+      {
+        "code": "clipped_text",
+        "severity": "error",
+        "time": 4.306,
+        "selector": "#s2-type-r1",
+        "message": "Text content is clipped by its own box.",
+        "rect": {
+          "left": 598.1,
+          "top": 767.92,
+          "right": 599.42,
+          "bottom": 784.75,
+          "width": 1.32,
+          "height": 16.83
+        },
+        "text": "> isolate_mattress --model=royal",
+        "fixHint": "Text is 1px x 17px inside 1px x 17px and overflows by up to 326px; widen the text box to at least ~327px, or allow wrapping with max-width/fitTextFontSize.",
+        "overflow": {
+          "right": 326
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 598.1,
+          "y": 767.92,
+          "width": 1.32,
+          "height": 16.83
+        },
+        "firstSeen": 4.306,
+        "lastSeen": 7.75,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          4.306,
+          6.028,
+          7.75
+        ]
+      },
+      {
+        "code": "clipped_text",
+        "severity": "error",
+        "time": 4.306,
+        "selector": "#s2-type-r2",
+        "message": "Text content is clipped by its own box.",
+        "rect": {
+          "left": 606.15,
+          "top": 767.92,
+          "right": 607.47,
+          "bottom": 784.75,
+          "width": 1.32,
+          "height": 16.83
+        },
+        "text": "> preserve_embroidery --strict",
+        "fixHint": "Text is 1px x 17px inside 1px x 17px and overflows by up to 306px; widen the text box to at least ~307px, or allow wrapping with max-width/fitTextFontSize.",
+        "overflow": {
+          "right": 306
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 606.15,
+          "y": 767.92,
+          "width": 1.32,
+          "height": 16.83
+        },
+        "firstSeen": 4.306,
+        "lastSeen": 7.75,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          4.306,
+          6.028,
+          7.75
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 0.125,
+        "selector": "#s1-chunk1",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 556.6,
+          "top": 342.3,
+          "right": 1363.4,
+          "bottom": 737.26,
+          "width": 806.8,
+          "height": 394.96
+        },
+        "containerSelector": "#s1-chunk2",
+        "text": "WHAT HAPPENS",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-tuner-target": "",
+          "data-tuner-id": "s1-chunk1"
+        },
+        "sourceFile": "scenes/scene_01_slam_hook.html",
+        "bbox": {
+          "x": 556.6,
+          "y": 342.3,
+          "width": 806.8,
+          "height": 394.96
+        },
+        "firstSeen": 0.125,
+        "lastSeen": 0.375,
+        "occurrences": 3,
+        "heldMs": 250,
+        "times": [
+          0.125,
+          0.25,
+          0.375
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "warning",
+        "time": 11.194,
+        "selector": "#s3-shadow-plate",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 792.45,
+          "top": 668.31,
+          "right": 1127.55,
+          "bottom": 708.63,
+          "width": 335.1,
+          "height": 40.32
+        },
+        "containerSelector": "#s3-viewport",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 634.08,
+          "top": 341.27,
+          "right": 1285.92,
+          "bottom": 677.27,
+          "width": 651.84,
+          "height": 336
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_03_lux_anomaly.html",
+        "bbox": {
+          "x": 792.45,
+          "y": 668.31,
+          "width": 335.1,
+          "height": 40.32
+        },
+        "firstSeen": 11.194,
+        "lastSeen": 14.639,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          11.194,
+          12.917,
+          14.639
+        ]
+      },
+      {
+        "code": "clipped_text",
+        "severity": "info",
+        "time": 4.306,
+        "selector": "#s2-type-c1",
+        "message": "Text content is clipped by its own box.",
+        "rect": {
+          "left": 598.1,
+          "top": 411.52,
+          "right": 599.42,
+          "bottom": 428.35,
+          "width": 1.32,
+          "height": 16.83
+        },
+        "text": "> isolate_mattress --model=cloud",
+        "fixHint": "Text is 1px x 17px inside 1px x 17px and overflows by up to 326px; widen the text box to at least ~327px, or allow wrapping with max-width/fitTextFontSize.",
+        "overflow": {
+          "right": 326
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 598.1,
+          "y": 411.52,
+          "width": 1.32,
+          "height": 16.83
+        },
+        "firstSeen": 4.306,
+        "lastSeen": 4.306,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.306
+        ]
+      },
+      {
+        "code": "clipped_text",
+        "severity": "info",
+        "time": 4.306,
+        "selector": "#s2-type-c2",
+        "message": "Text content is clipped by its own box.",
+        "rect": {
+          "left": 606.15,
+          "top": 411.52,
+          "right": 607.47,
+          "bottom": 428.35,
+          "width": 1.32,
+          "height": 16.83
+        },
+        "text": "> ground_shadow --contact=0.0cm",
+        "fixHint": "Text is 1px x 17px inside 1px x 17px and overflows by up to 316px; widen the text box to at least ~317px, or allow wrapping with max-width/fitTextFontSize.",
+        "overflow": {
+          "right": 316
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 606.15,
+          "y": 411.52,
+          "width": 1.32,
+          "height": 16.83
+        },
+        "firstSeen": 4.306,
+        "lastSeen": 4.306,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.306
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 6.028,
+        "selector": "#s2-master-repo > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 155.5,
+          "top": 1112.83,
+          "right": 305.67,
+          "bottom": 1131.76,
+          "width": 150.17,
+          "height": 18.93
+        },
+        "containerSelector": "#root",
+        "text": "puffy_lux_raw.png",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 51.76
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 155.5,
+          "y": 1112.83,
+          "width": 150.17,
+          "height": 18.93
+        },
+        "firstSeen": 6.028,
+        "lastSeen": 9.472,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          6.028,
+          7.75,
+          9.472
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 6.028,
+        "selector": "#s2-master-repo > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 155.5,
+          "top": 1135.96,
+          "right": 291.79,
+          "bottom": 1152.79,
+          "width": 136.29,
+          "height": 16.83
+        },
+        "containerSelector": "#root",
+        "text": "TRACK_03 // QUEUED",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 72.79
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 155.5,
+          "y": 1135.96,
+          "width": 136.29,
+          "height": 16.83
+        },
+        "firstSeen": 6.028,
+        "lastSeen": 9.472,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          6.028,
+          7.75,
+          9.472
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 6.028,
+        "selector": "#s2-track-1 > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1809.51,
+          "top": 573.94,
+          "right": 1946.8,
+          "bottom": 596.02,
+          "width": 137.29,
+          "height": 22.08
+        },
+        "containerSelector": "#root",
+        "text": "CLOUD CUTOUT",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 26.8
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 1809.51,
+          "y": 573.94,
+          "width": 137.29,
+          "height": 22.08
+        },
+        "firstSeen": 6.028,
+        "lastSeen": 6.028,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.028
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 6.028,
+        "selector": "#s2-track-2 > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 669.69,
+          "top": 1185.91,
+          "right": 841.29,
+          "bottom": 1207.99,
+          "width": 171.6,
+          "height": 22.08
+        },
+        "containerSelector": "#root",
+        "text": "PROMPT // ROYAL",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 127.99
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 669.69,
+          "y": 1185.91,
+          "width": 171.6,
+          "height": 22.08
+        },
+        "firstSeen": 6.028,
+        "lastSeen": 9.472,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          6.028,
+          9.472
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 6.028,
+        "selector": "#s2-track-2 > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1005.77,
+          "top": 1188.54,
+          "right": 1068.2,
+          "bottom": 1205.36,
+          "width": 62.43,
+          "height": 16.82
+        },
+        "containerSelector": "#root",
+        "text": "NODE 02",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 125.36
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 1005.77,
+          "y": 1188.54,
+          "width": 62.43,
+          "height": 16.82
+        },
+        "firstSeen": 6.028,
+        "lastSeen": 6.028,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.028
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 6.028,
+        "selector": "#s2-type-r1",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 669.69,
+          "top": 1349.42,
+          "right": 1012.9,
+          "bottom": 1372.55,
+          "width": 343.21,
+          "height": 23.13
+        },
+        "containerSelector": "#root",
+        "text": "> isolate_mattress --model=royal",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 292.55
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 669.69,
+          "y": 1349.42,
+          "width": 343.21,
+          "height": 23.13
+        },
+        "firstSeen": 6.028,
+        "lastSeen": 9.472,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          6.028,
+          9.472
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 6.028,
+        "selector": "#s2-type-r2",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 682.52,
+          "top": 1349.42,
+          "right": 1004.28,
+          "bottom": 1372.55,
+          "width": 321.76,
+          "height": 23.13
+        },
+        "containerSelector": "#root",
+        "text": "> preserve_embroidery --strict",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 292.55
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 682.52,
+          "y": 1349.42,
+          "width": 321.76,
+          "height": 23.13
+        },
+        "firstSeen": 6.028,
+        "lastSeen": 9.472,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          6.028,
+          9.472
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 6.028,
+        "selector": "#s2-track-2 > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1208.05,
+          "top": 1137.02,
+          "right": 1322.47,
+          "bottom": 1159.1,
+          "width": 114.42,
+          "height": 22.08
+        },
+        "containerSelector": "#root",
+        "text": "RAW STUDIO",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 79.1
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 1208.05,
+          "y": 1137.02,
+          "width": 114.42,
+          "height": 22.08
+        },
+        "firstSeen": 6.028,
+        "lastSeen": 6.028,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.028
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 6.028,
+        "selector": "#s2-track-2 > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1624.02,
+          "top": 1137.02,
+          "right": 1681.23,
+          "bottom": 1159.1,
+          "width": 57.21,
+          "height": 22.08
+        },
+        "containerSelector": "#root",
+        "text": "INPUT",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 79.1
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 1624.02,
+          "y": 1137.02,
+          "width": 57.21,
+          "height": 22.08
+        },
+        "firstSeen": 6.028,
+        "lastSeen": 6.028,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.028
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 6.028,
+        "selector": "#s2-track-2 > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1809.51,
+          "top": 1141.75,
+          "right": 1946.8,
+          "bottom": 1163.83,
+          "width": 137.29,
+          "height": 22.08
+        },
+        "containerSelector": "#root",
+        "text": "ROYAL CUTOUT",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 26.8,
+          "bottom": 83.83
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 1809.51,
+          "y": 1141.75,
+          "width": 137.29,
+          "height": 22.08
+        },
+        "firstSeen": 6.028,
+        "lastSeen": 6.028,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.028
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 6.028,
+        "selector": "#s2-camera-rig",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -113.68,
+          "top": 242.19,
+          "right": 1905.2,
+          "bottom": 1377.81,
+          "width": 2018.88,
+          "height": 1135.62
+        },
+        "containerSelector": "#scene_02_pipeline_flow > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 113.68,
+          "bottom": 297.81
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": -113.68,
+          "y": 242.19,
+          "width": 2018.88,
+          "height": 1135.62
+        },
+        "firstSeen": 6.028,
+        "lastSeen": 9.472,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          6.028,
+          7.75,
+          9.472
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 6.028,
+        "selector": "#s2-master-repo",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -8.53,
+          "top": 791.07,
+          "right": 454.13,
+          "bottom": 1207.47,
+          "width": 462.66,
+          "height": 416.39
+        },
+        "containerSelector": "#root",
+        "text": "MASTER REPO 3 ASSETS puffy_cloud_raw.png TRACK_0",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 127.47
+        },
+        "dataAttributes": {
+          "data-tuner-target": "",
+          "data-tuner-id": "s2-master-repo"
+        },
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": -8.53,
+          "y": 791.07,
+          "width": 462.66,
+          "height": 416.39
+        },
+        "firstSeen": 6.028,
+        "lastSeen": 7.75,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          6.028,
+          7.75
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 6.028,
+        "selector": "#s2-track-1 > div:nth-of-type(3)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1783.22,
+          "top": 547.13,
+          "right": 2308.97,
+          "bottom": 883.6,
+          "width": 525.75,
+          "height": 336.48
+        },
+        "containerSelector": "#root",
+        "text": "CLOUD CUTOUT [STATUS: 200 OK]",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 388.97
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 1783.22,
+          "y": 547.13,
+          "width": 525.75,
+          "height": 336.48
+        },
+        "firstSeen": 6.028,
+        "lastSeen": 7.75,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          6.028,
+          7.75
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 7.75,
+        "selector": "#s2-master-repo > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -200.2,
+          "top": 504.5,
+          "right": -73.48,
+          "bottom": 526.73,
+          "width": 126.72,
+          "height": 22.23
+        },
+        "containerSelector": "#root",
+        "text": "MASTER REPO",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 200.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": -200.2,
+          "y": 504.5,
+          "width": 126.72,
+          "height": 22.23
+        },
+        "firstSeen": 7.75,
+        "lastSeen": 9.472,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.75,
+          9.472
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 7.75,
+        "selector": "#s2-master-repo > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -65.74,
+          "top": 574.9,
+          "right": 103.24,
+          "bottom": 593.96,
+          "width": 168.98,
+          "height": 19.06
+        },
+        "containerSelector": "#root",
+        "text": "puffy_cloud_raw.png",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 65.74
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": -65.74,
+          "y": 574.9,
+          "width": 168.98,
+          "height": 19.06
+        },
+        "firstSeen": 7.75,
+        "lastSeen": 9.472,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.75,
+          9.472
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 7.75,
+        "selector": "#s2-master-repo > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -65.74,
+          "top": 598.2,
+          "right": 71.48,
+          "bottom": 615.14,
+          "width": 137.22,
+          "height": 16.94
+        },
+        "containerSelector": "#root",
+        "text": "TRACK_01 // ACTIVE",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 65.74
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": -65.74,
+          "y": 598.2,
+          "width": 137.22,
+          "height": 16.94
+        },
+        "firstSeen": 7.75,
+        "lastSeen": 9.472,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.75,
+          9.472
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 7.75,
+        "selector": "#s2-master-repo > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -65.74,
+          "top": 685.01,
+          "right": 103.24,
+          "bottom": 704.07,
+          "width": 168.98,
+          "height": 19.06
+        },
+        "containerSelector": "#root",
+        "text": "puffy_royal_raw.png",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 65.74
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": -65.74,
+          "y": 685.01,
+          "width": 168.98,
+          "height": 19.06
+        },
+        "firstSeen": 7.75,
+        "lastSeen": 9.472,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.75,
+          9.472
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 7.75,
+        "selector": "#s2-master-repo > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -65.74,
+          "top": 708.3,
+          "right": 71.48,
+          "bottom": 725.24,
+          "width": 137.22,
+          "height": 16.94
+        },
+        "containerSelector": "#root",
+        "text": "TRACK_02 // ACTIVE",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 65.74
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": -65.74,
+          "y": 708.3,
+          "width": 137.22,
+          "height": 16.94
+        },
+        "firstSeen": 7.75,
+        "lastSeen": 9.472,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.75,
+          9.472
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 7.75,
+        "selector": "#s2-track-1 > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1599.59,
+          "top": 252.53,
+          "right": 1737.82,
+          "bottom": 274.76,
+          "width": 138.23,
+          "height": 22.23
+        },
+        "containerSelector": "#lego-tuner-dock",
+        "text": "CLOUD CUTOUT",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.89,
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 1599.59,
+          "y": 252.53,
+          "width": 138.23,
+          "height": 22.23
+        },
+        "firstSeen": 7.75,
+        "lastSeen": 7.75,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.75
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 7.75,
+        "selector": "#s2-status-1",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1898.26,
+          "top": 254.12,
+          "right": 2062.25,
+          "bottom": 273.17,
+          "width": 163.99,
+          "height": 19.05
+        },
+        "containerSelector": "#root",
+        "text": "[STATUS: 200 OK]",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 142.25
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 1898.26,
+          "y": 254.12,
+          "width": 163.99,
+          "height": 19.05
+        },
+        "firstSeen": 7.75,
+        "lastSeen": 7.75,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.75
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 7.75,
+        "selector": "#s2-track-2 > div:nth-of-type(2)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 967.55,
+          "top": 797.23,
+          "right": 1496.9,
+          "bottom": 1136.02,
+          "width": 529.35,
+          "height": 338.78
+        },
+        "containerSelector": "#root",
+        "text": "RAW STUDIO INPUT",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 56.02
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 967.55,
+          "y": 797.23,
+          "width": 529.35,
+          "height": 338.78
+        },
+        "firstSeen": 7.75,
+        "lastSeen": 7.75,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.75
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 7.75,
+        "selector": "#s2-track-2 > div:nth-of-type(3)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1573.13,
+          "top": 797.23,
+          "right": 2102.48,
+          "bottom": 1136.02,
+          "width": 529.35,
+          "height": 338.78
+        },
+        "containerSelector": "#root",
+        "text": "ROYAL CUTOUT [STATUS: 200 OK]",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 182.48,
+          "bottom": 56.02
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 1573.13,
+          "y": 797.23,
+          "width": 529.35,
+          "height": 338.78
+        },
+        "firstSeen": 7.75,
+        "lastSeen": 7.75,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.75
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 9.472,
+        "selector": "#s2-master-repo > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -530.07,
+          "top": 377.28,
+          "right": -456.8,
+          "bottom": 394.56,
+          "width": 73.27,
+          "height": 17.28
+        },
+        "containerSelector": "#root",
+        "text": "3 ASSETS",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 530.07
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": -530.07,
+          "y": 377.28,
+          "width": 73.27,
+          "height": 17.28
+        },
+        "firstSeen": 9.472,
+        "lastSeen": 9.472,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.472
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 9.472,
+        "selector": "#s2-track-1 > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -192.2,
+          "top": 162.9,
+          "right": -15.94,
+          "bottom": 185.58,
+          "width": 176.26,
+          "height": 22.68
+        },
+        "containerSelector": "#root",
+        "text": "PROMPT // CLOUD",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 192.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": -192.2,
+          "y": 162.9,
+          "width": 176.26,
+          "height": 22.68
+        },
+        "firstSeen": 9.472,
+        "lastSeen": 9.472,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.472
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 9.472,
+        "selector": "#s2-type-c1",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -192.2,
+          "top": 295.2,
+          "right": 160.32,
+          "bottom": 318.96,
+          "width": 352.52,
+          "height": 23.76
+        },
+        "containerSelector": "#root",
+        "text": "> isolate_mattress --model=cloud",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 192.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": -192.2,
+          "y": 295.2,
+          "width": 352.52,
+          "height": 23.76
+        },
+        "firstSeen": 9.472,
+        "lastSeen": 9.472,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.472
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 9.472,
+        "selector": "#s2-type-c2",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -192.2,
+          "top": 330.84,
+          "right": 149.3,
+          "bottom": 354.6,
+          "width": 341.5,
+          "height": 23.76
+        },
+        "containerSelector": "#root",
+        "text": "> ground_shadow --contact=0.0cm",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 192.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": -192.2,
+          "y": 330.84,
+          "width": 341.5,
+          "height": 23.76
+        },
+        "firstSeen": 9.472,
+        "lastSeen": 9.472,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.472
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 9.472,
+        "selector": "#s2-track-1 > div:nth-of-type(1)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -219.2,
+          "top": 133.2,
+          "right": 256,
+          "bottom": 392.4,
+          "width": 475.2,
+          "height": 259.2
+        },
+        "containerSelector": "#root",
+        "text": "PROMPT // CLOUD NODE 01 > isolate_mattress --mod",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 219.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": -219.2,
+          "y": 133.2,
+          "width": 475.2,
+          "height": 259.2
+        },
+        "firstSeen": 9.472,
+        "lastSeen": 9.472,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.472
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 9.472,
+        "selector": "#s2-track-2 > div:nth-of-type(1)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -219.2,
+          "top": 716.4,
+          "right": 256,
+          "bottom": 975.6,
+          "width": 475.2,
+          "height": 259.2
+        },
+        "containerSelector": "#root",
+        "text": "PROMPT // ROYAL NODE 02 > isolate_mattress --mod",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 219.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": -219.2,
+          "y": 716.4,
+          "width": 475.2,
+          "height": 259.2
+        },
+        "firstSeen": 9.472,
+        "lastSeen": 9.472,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.472
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.194,
+        "selector": "#s3-camera-rig",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -115.2,
+          "top": 25.2,
+          "right": 2035.2,
+          "bottom": 1234.8,
+          "width": 2150.4,
+          "height": 1209.6
+        },
+        "containerSelector": "#scene_03_lux_anomaly > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 115.2,
+          "right": 115.2,
+          "bottom": 154.8
+        },
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_03_lux_anomaly.html",
+        "bbox": {
+          "x": -115.2,
+          "y": 25.2,
+          "width": 2150.4,
+          "height": 1209.6
+        },
+        "firstSeen": 11.194,
+        "lastSeen": 14.639,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          11.194,
+          14.639
+        ]
+      }
+    ],
+    "duration": 15.5,
+    "samples": [
+      0.861,
+      2.583,
+      4.306,
+      6.028,
+      7.75,
+      9.472,
+      11.194,
+      12.917,
+      14.639
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 36,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": false,
+    "errorCount": 3,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 3.66:1; WCAG AA requires 4.5:1.",
+        "text": "TRACK_01 // ACTIVE",
+        "fg": "rgb(100,116,139)",
+        "bg": "rgb(22,26,35)",
+        "ratio": 3.66,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(116,131,151)",
+        "large": false,
+        "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > aside > div:nth-of-type(2) > div > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 275.3599853515625,
+          "y": 497.32000732421875,
+          "width": 105.3421630859375,
+          "height": 10.55999755859375
+        },
+        "time": 4.306,
+        "times": [
+          4.306,
+          7.75
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 3.66:1; WCAG AA requires 4.5:1.",
+        "text": "TRACK_02 // ACTIVE",
+        "fg": "rgb(100,116,139)",
+        "bg": "rgb(22,26,35)",
+        "ratio": 3.66,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(116,131,151)",
+        "large": false,
+        "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > aside > div:nth-of-type(3) > div > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 275.3599853515625,
+          "y": 565.9599609375,
+          "width": 105.3421630859375,
+          "height": 10.56005859375
+        },
+        "time": 4.306,
+        "times": [
+          4.306,
+          7.75
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 3.66:1; WCAG AA requires 4.5:1.",
+        "text": "TRACK_03 // QUEUED",
+        "fg": "rgb(100,116,139)",
+        "bg": "rgb(22,26,35)",
+        "ratio": 3.66,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(116,131,151)",
+        "large": false,
+        "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > aside > div:nth-of-type(4) > div > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 275.3599853515625,
+          "y": 634.5999755859375,
+          "width": 94.2562255859375,
+          "height": 10.55999755859375
+        },
+        "time": 4.306,
+        "times": [
+          4.306,
+          7.75
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      0.861,
+      4.306,
+      7.75,
+      11.194,
+      14.639
+    ],
+    "checked": 126,
+    "passed": 120
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 9,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"IN THE MILLISECOND\" (3 words) is on screen 1.00 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "IN THE MILLISECOND",
+        "selector": "#s1-chunk2",
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_01_slam_hook.html",
+        "bbox": {
+          "x": 402.97,
+          "y": 349.5,
+          "width": 1114.06,
+          "height": 380.5799999999999
+        },
+        "time": 0,
+        "words": 3,
+        "seconds": 0.996,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 0,
+            "opacity": 1,
+            "heightPx": 381
+          },
+          {
+            "time": 0.125,
+            "opacity": 1,
+            "heightPx": 381
+          },
+          {
+            "time": 0.25,
+            "opacity": 1,
+            "heightPx": 381
+          },
+          {
+            "time": 0.375,
+            "opacity": 1,
+            "heightPx": 381
+          },
+          {
+            "time": 0.5,
+            "opacity": 1,
+            "heightPx": 381
+          },
+          {
+            "time": 0.625,
+            "opacity": 1,
+            "heightPx": 353
+          },
+          {
+            "time": 0.75,
+            "opacity": 1,
+            "heightPx": 352
+          },
+          {
+            "time": 0.875,
+            "opacity": 1,
+            "heightPx": 352
+          },
+          {
+            "time": 1,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.25,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 16 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 23 text elements stay under it for 0.5 s or more, the smallest \"3 ASSETS\" at 8 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "3 ASSETS",
+        "selector": "#s2-master-repo > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 391.98,
+          "y": 436.96,
+          "width": 43.86,
+          "height": 10.34
+        },
+        "time": 3.125,
+        "times": [
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          5,
+          5,
+          7.75,
+          7.75,
+          7.75,
+          7.75,
+          7.75,
+          7.75,
+          8.75
+        ],
+        "fontPx": 7.76,
+        "floorPx": 28,
+        "seconds": 3.125,
+        "elements": [
+          {
+            "selector": "#s2-master-repo > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "3 ASSETS",
+            "fontPx": 7.76,
+            "time": 3.125,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#s2-master-repo > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "TRACK_01 // ACTIVE",
+            "fontPx": 7.76,
+            "time": 3.125,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#s2-master-repo > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "TRACK_02 // ACTIVE",
+            "fontPx": 7.76,
+            "time": 3.125,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#s2-master-repo > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "TRACK_03 // QUEUED",
+            "fontPx": 7.76,
+            "time": 3.125,
+            "seconds": 1.875
+          },
+          {
+            "selector": "#s2-track-1 > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "NODE 01",
+            "fontPx": 7.76,
+            "time": 3.125,
+            "seconds": 6.625
+          },
+          {
+            "selector": "#s2-track-2 > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "NODE 02",
+            "fontPx": 7.76,
+            "time": 7.75,
+            "seconds": 2
+          },
+          {
+            "selector": "#s2-master-repo > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "puffy_cloud_raw.png",
+            "fontPx": 9.05,
+            "time": 3.125,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#s2-master-repo > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "puffy_royal_raw.png",
+            "fontPx": 9.05,
+            "time": 3.125,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#s2-master-repo > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "puffy_lux_raw.png",
+            "fontPx": 9.05,
+            "time": 3.125,
+            "seconds": 1.875
+          },
+          {
+            "selector": "#s2-master-repo > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "MASTER REPO",
+            "fontPx": 10.34,
+            "time": 3.125,
+            "seconds": 3
+          },
+          {
+            "selector": "#s2-track-1 > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "PROMPT // CLOUD",
+            "fontPx": 10.34,
+            "time": 3.125,
+            "seconds": 3.375
+          },
+          {
+            "selector": "#s2-track-1 > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "RAW STUDIO",
+            "fontPx": 10.34,
+            "time": 3.125,
+            "seconds": 6.625
+          },
+          {
+            "selector": "#s2-track-2 > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "PROMPT // ROYAL",
+            "fontPx": 10.34,
+            "time": 3.125,
+            "seconds": 1.875
+          },
+          {
+            "selector": "#s2-track-1 > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "INPUT",
+            "fontPx": 10.34,
+            "time": 5,
+            "seconds": 4.75
+          },
+          {
+            "selector": "#s2-track-1 > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "CLOUD CUTOUT",
+            "fontPx": 10.34,
+            "time": 5,
+            "seconds": 4.75
+          },
+          {
+            "selector": "#s2-track-2 > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "RAW STUDIO",
+            "fontPx": 10.34,
+            "time": 7.75,
+            "seconds": 2
+          },
+          {
+            "selector": "#s2-track-2 > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "INPUT",
+            "fontPx": 10.34,
+            "time": 7.75,
+            "seconds": 2
+          },
+          {
+            "selector": "#s2-track-2 > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "ROYAL CUTOUT",
+            "fontPx": 10.34,
+            "time": 7.75,
+            "seconds": 2
+          },
+          {
+            "selector": "#s2-type-c1",
+            "text": "> isolate_mattress --model=cloud",
+            "fontPx": 10.99,
+            "time": 3.125,
+            "seconds": 6.625
+          },
+          {
+            "selector": "#s2-type-c2",
+            "text": "> ground_shadow --contact=0.0cm",
+            "fontPx": 10.99,
+            "time": 3.125,
+            "seconds": 6.625
+          },
+          {
+            "selector": "#s2-type-r1",
+            "text": "> isolate_mattress --model=royal",
+            "fontPx": 10.99,
+            "time": 7.75,
+            "seconds": 2
+          },
+          {
+            "selector": "#s2-type-r2",
+            "text": "> preserve_embroidery --strict",
+            "fontPx": 10.99,
+            "time": 7.75,
+            "seconds": 2
+          },
+          {
+            "selector": "#s2-status-1",
+            "text": "[STATUS: 200 OK]",
+            "fontPx": 14.82,
+            "time": 8.75,
+            "seconds": 1
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"> isolate_mattress --model=royal > preserve_embroidery --...\" (7 words) is on screen 1.50 s (±0.01 s), under its 1.95 s floor: hold it about 0.5 s + 0.3 s a word (2.60 s here) before it leaves or changes; see references/motion.md.",
+        "text": "> isolate_mattress --model=royal > preserve_embroidery --strict",
+        "selector": "#s2-track-2 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_02_pipeline_flow.html",
+        "bbox": {
+          "x": 714.25,
+          "y": 864,
+          "width": 342.73,
+          "height": 57.75
+        },
+        "time": 8.203,
+        "words": 7,
+        "seconds": 1.5,
+        "floorSeconds": 1.95,
+        "measured": [
+          {
+            "time": 7.875,
+            "opacity": 1,
+            "heightPx": 23
+          },
+          {
+            "time": 8,
+            "opacity": 1,
+            "heightPx": 23
+          },
+          {
+            "time": 8.125,
+            "opacity": 1,
+            "heightPx": 23
+          },
+          {
+            "time": 8.25,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 8.375,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 8.5,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 8.625,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 9.25,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 9.375,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 9.5,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 9.625,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 9.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, the smallest \"[ERR: PHYSICS_DRIFT]\" at 14 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "[ERR: PHYSICS_DRIFT]",
+        "selector": "#s3-status-err",
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_03_lux_anomaly.html",
+        "bbox": {
+          "x": 1054.52,
+          "y": 314.39,
+          "width": 216.84,
+          "height": 20.16
+        },
+        "time": 10.625,
+        "times": [
+          9.75,
+          10.5,
+          10.625,
+          11,
+          11.875,
+          11.875
+        ],
+        "fontPx": 14,
+        "floorPx": 28,
+        "seconds": 4.5,
+        "elements": [
+          {
+            "selector": "#s3-status-err",
+            "text": "[ERR: PHYSICS_DRIFT]",
+            "fontPx": 14,
+            "time": 10.625,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#s3-anomaly-badge",
+            "text": "⚠️ ANOMALY: DECOUPLED SHADOW",
+            "fontPx": 15,
+            "time": 11,
+            "seconds": 4.125
+          },
+          {
+            "selector": "div.s3-hdr > span:nth-of-type(1)",
+            "text": "TRACK 03 // LUX CUTOUT",
+            "fontPx": 16,
+            "time": 9.75,
+            "seconds": 5.375
+          },
+          {
+            "selector": "#s3-btn-enter",
+            "text": "✨ enter-to-dream",
+            "fontPx": 21,
+            "time": 11.875,
+            "seconds": 3
+          },
+          {
+            "selector": "#s3-metric-readout",
+            "text": "+24.5cm",
+            "fontPx": 22,
+            "time": 10.5,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#s3-btn-delete",
+            "text": "🗑️ Delete",
+            "fontPx": 22,
+            "time": 11.875,
+            "seconds": 3.125
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"✨ enter-to-dream\" (3 words) is on screen 0.77 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "✨ enter-to-dream",
+        "selector": "#s3-btn-enter",
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_03_lux_anomaly.html",
+        "bbox": {
+          "x": 954.67,
+          "y": 805.48,
+          "width": 232.39,
+          "height": 30.5
+        },
+        "time": 14.336,
+        "words": 3,
+        "seconds": 0.766,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 14,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 14.125,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 14.25,
+            "opacity": 1,
+            "heightPx": 28
+          },
+          {
+            "time": 14.375,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 14.5,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 14.625,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 14.75,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 14.875,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 15,
+            "opacity": 1,
+            "heightPx": 50
+          },
+          {
+            "time": 15.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.375,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"+24.5cm\" (1 word) is on screen 0.83 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "+24.5cm",
+        "selector": "#s3-metric-readout",
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_03_lux_anomaly.html",
+        "bbox": {
+          "x": 991.37,
+          "y": 452.64,
+          "width": 99.96999999999991,
+          "height": 31.370000000000005
+        },
+        "time": 14.672,
+        "words": 1,
+        "seconds": 0.832,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 14.375,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 14.5,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 14.625,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 14.75,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 14.875,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 15,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 15.125,
+            "opacity": 1,
+            "heightPx": 64
+          },
+          {
+            "time": 15.25,
+            "opacity": 1,
+            "heightPx": 107
+          },
+          {
+            "time": 15.375,
+            "opacity": 1,
+            "heightPx": 46
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"TRACK 03 // LUX CUTOUT\" (4 words) is on screen 0.10 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "TRACK 03 // LUX CUTOUT",
+        "selector": "div.s3-hdr > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_03_lux_anomaly.html",
+        "bbox": {
+          "x": 483.81,
+          "y": 59.94,
+          "width": 391.71,
+          "height": 34.370000000000005
+        },
+        "time": 14.969,
+        "words": 4,
+        "seconds": 0.102,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 14.625,
+            "opacity": 1,
+            "heightPx": 21
+          },
+          {
+            "time": 14.75,
+            "opacity": 1,
+            "heightPx": 23
+          },
+          {
+            "time": 14.875,
+            "opacity": 1,
+            "heightPx": 26
+          },
+          {
+            "time": 15,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 15.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.375,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"⚠️ ANOMALY: DECOUPLED SHADOW\" (4 words) is on screen 0.54 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "⚠️ ANOMALY: DECOUPLED SHADOW",
+        "selector": "#s3-anomaly-badge",
+        "dataAttributes": {},
+        "sourceFile": "scenes/scene_03_lux_anomaly.html",
+        "bbox": {
+          "x": 733.1,
+          "y": 659.68,
+          "width": 453.80000000000007,
+          "height": 32.73000000000002
+        },
+        "time": 14.969,
+        "words": 4,
+        "seconds": 0.535,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 14.625,
+            "opacity": 1,
+            "heightPx": 20
+          },
+          {
+            "time": 14.75,
+            "opacity": 1,
+            "heightPx": 22
+          },
+          {
+            "time": 14.875,
+            "opacity": 1,
+            "heightPx": 25
+          },
+          {
+            "time": 15,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 15.125,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 15.25,
+            "opacity": 1,
+            "heightPx": 74
+          },
+          {
+            "time": 15.375,
+            "opacity": 1,
+            "heightPx": 120
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 124
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

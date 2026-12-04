@@ -1,0 +1,211 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0B0D11;
+      font-family: 'Outfit', sans-serif;
+      color: #F8FAFC;
+    }
+
+    #s1-shake-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .s1-chunk {
+      position: absolute;
+      font-family: 'Outfit', sans-serif;
+      font-size: 160px;
+      font-weight: 900;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      text-align: center;
+      text-transform: uppercase;
+      white-space: pre-line;
+      color: #F8FAFC;
+      text-shadow: 0 0 42px rgba(0, 229, 255, 0.25);
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    #s1-trigger-assembly {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 44px;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    #s1-question {
+      font-size: 130px;
+      font-weight: 900;
+      line-height: 1;
+      color: #00E5FF;
+      text-shadow: 0 0 36px rgba(0, 229, 255, 0.75), 0 0 80px rgba(0, 229, 255, 0.35);
+    }
+
+    #s1-trigger-btn {
+      width: var(--trigger-w, 680px);
+      height: var(--trigger-h, 128px);
+      border-radius: 18px;
+      background: rgba(11, 16, 24, 0.94);
+      border: 2px solid #00E5FF;
+      box-shadow: 0 0 32px rgba(0, 229, 255, 0.45), inset 0 0 24px rgba(0, 229, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #F8FAFC;
+      text-transform: uppercase;
+    }
+
+    #s1-ripple {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 3px solid #00E5FF;
+      box-shadow: 0 0 36px rgba(0, 229, 255, 0.85);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #s1-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 34px;
+      height: 34px;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.7));
+    }
+  </style>
+
+  <div data-hf-id="hf-ioar" id="root" data-composition-id="scene_01_slam_hook" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-9o5x" id="s1-shake-wrap">
+      <div data-hf-id="hf-mkg3" id="s1-chunk1" class="s1-chunk" data-tuner-target="" data-tuner-id="s1-chunk1">WHAT
+HAPPENS</div>
+      <div data-hf-id="hf-rqpj" id="s1-chunk2" class="s1-chunk">IN THE
+MILLISECOND</div>
+      <div data-hf-id="hf-8qex" id="s1-chunk3" class="s1-chunk">AFTER
+YOU HIT</div>
+
+      <div data-hf-id="hf-bi2o" id="s1-trigger-assembly" data-tuner-target="" data-tuner-id="s1-trigger">
+        <div style="font-size: 200px" data-hf-id="hf-ep4v" id="s1-question">?</div>
+        <div style="clip-path: inset(0.17px 0px 0px 0px)" data-hf-id="hf-2t5o" id="s1-trigger-btn">⚡ TRIGGER</div>
+        <div data-hf-studio-original-display="" data-hf-studio-original-box-sizing="" data-hf-studio-original-flex-shrink="" data-hf-studio-original-flex-grow="" data-hf-studio-original-flex-basis="" data-hf-studio-original-max-height="" data-hf-studio-original-max-width="" data-hf-studio-original-min-height="" data-hf-studio-original-min-width="" data-hf-studio-original-box-height="140" data-hf-studio-original-box-width="140" data-hf-studio-original-height="" data-hf-studio-original-width="" data-hf-studio-box-size="true" style="--hf-studio-width: 289px; --hf-studio-height: 289px; width: 289px; height: 289px; min-width: 0px; min-height: 0px; max-width: none; max-height: none; flex-basis: 289px; flex-grow: 0; flex-shrink: 0; box-sizing: border-box" data-hf-id="hf-jeys" id="s1-ripple"></div>
+      </div>
+    </div>
+
+    <svg data-hf-id="hf-ftnv" id="s1-cursor" viewBox="0 0 24 24" aria-hidden="true">
+      <path data-hf-id="hf-k2cu" d="M4 2 L20 11 L13 13.5 L10 21 Z" fill="#FFFFFF" stroke="#00E5FF" stroke-width="1.6" stroke-linejoin="round" />
+    </svg>
+  </div>
+
+  <script>
+    (function () {
+      const cfg = (window.__ACT01_CONFIG__ && window.__ACT01_CONFIG__.scene01_hook) || {
+        slamScale: 2.1,
+        chunk1: { lines: ['WHAT', 'HAPPENS'], start: 0.0, duration: 0.5, fontSize: 160 },
+        chunk2: { lines: ['IN THE', 'MILLISECOND'], start: 0.5, duration: 0.5, fontSize: 160 },
+        chunk3: { lines: ['AFTER', 'YOU HIT'], start: 1.0, duration: 0.5, fontSize: 160 },
+        triggerKey: { label: 'TRIGGER', width: 680, height: 128, appearAt: 1.5, clickAt: 2.53 },
+        questionMark: { size: 130, color: '#00E5FF' }
+      };
+
+      const c1 = document.getElementById('s1-chunk1');
+      const c2 = document.getElementById('s1-chunk2');
+      const c3 = document.getElementById('s1-chunk3');
+      const qEl = document.getElementById('s1-question');
+      const btnEl = document.getElementById('s1-trigger-btn');
+
+      c1.textContent = cfg.chunk1.lines.join('\n');
+      c2.textContent = cfg.chunk2.lines.join('\n');
+      c3.textContent = cfg.chunk3.lines.join('\n');
+      c1.style.fontSize = cfg.chunk1.fontSize + 'px';
+      c2.style.fontSize = cfg.chunk2.fontSize + 'px';
+      c3.style.fontSize = cfg.chunk3.fontSize + 'px';
+      qEl.style.fontSize = cfg.questionMark.size + 'px';
+      qEl.style.color = cfg.questionMark.color;
+      btnEl.textContent = '⚡ ' + cfg.triggerKey.label;
+      btnEl.style.width = 'var(--trigger-w, ' + cfg.triggerKey.width + 'px)';
+      btnEl.style.height = 'var(--trigger-h, ' + cfg.triggerKey.height + 'px)';
+
+gsap.set("#s1-ripple", { x: 0.095, y: -93.075 });
+      const tl = gsap.timeline({ paused: true });
+
+      // Chunk 1 (0.0s -> 0.5s) with strict sequential autoAlpha gating
+      tl.fromTo(
+        '#s1-chunk1',
+        { scale: cfg.slamScale || 2.1, autoAlpha: 0, filter: 'blur(16px)' },
+        { scale: 1.0, autoAlpha: 1, filter: 'blur(0px)', duration: 0.28, ease: 'power4.out' },
+        cfg.chunk1.start
+      )
+        .fromTo('#s1-shake-wrap', { x: 0, y: 0 }, { x: -10, y: 6, duration: 0.04 }, 0.24)
+        .to('#s1-shake-wrap', { x: 8, y: -5, duration: 0.04 }, 0.28)
+        .to('#s1-shake-wrap', { x: 0, y: 0, duration: 0.05 }, 0.32)
+        .set('#s1-chunk1', { autoAlpha: 0 }, cfg.chunk2.start);
+
+      // Chunk 2 (0.5s -> 1.0s)
+      tl.fromTo(
+        '#s1-chunk2',
+        { scale: 1.08, autoAlpha: 1 },
+        { scale: 1.0, autoAlpha: 1, duration: 0.14, ease: 'power2.out', immediateRender: false },
+        cfg.chunk2.start
+      ).set('#s1-chunk2', { autoAlpha: 0 }, cfg.chunk3.start);
+
+      // Chunk 3 (1.0s -> 1.5s)
+      tl.fromTo(
+        '#s1-chunk3',
+        { scale: 1.08, autoAlpha: 1 },
+        { scale: 1.0, autoAlpha: 1, duration: 0.14, ease: 'power2.out', immediateRender: false },
+        cfg.chunk3.start
+      ).set('#s1-chunk3', { autoAlpha: 0 }, cfg.triggerKey.appearAt);
+
+      // Trigger Assembly (1.5s -> 3.0s)
+      tl.fromTo(
+        '#s1-trigger-assembly',
+        { autoAlpha: 0, scale: 0.92, y: 20 },
+        { autoAlpha: 1, scale: 1.0, y: 0, duration: 0.35, ease: 'power3.out' },
+        cfg.triggerKey.appearAt
+      )
+        .fromTo('#s1-question', { y: 0 }, { y: -10, duration: 0.45, ease: 'sine.inOut' }, 1.85)
+        .to('#s1-question', { y: 0, duration: 0.45, ease: 'sine.inOut' }, 2.3);
+
+      // Cursor tracks in & clicks TRIGGER at 2.53s -> Shockwave -> Fade out
+      tl.fromTo(
+        '#s1-cursor',
+        { autoAlpha: 0, x: 1320, y: 840 },
+        { autoAlpha: 1, x: 960, y: 625, duration: 0.35, ease: 'power3.out' },
+        2.18
+      )
+        .to('#s1-trigger-btn', { scale: 0.96, duration: 0.06 }, cfg.triggerKey.clickAt)
+        .to('#s1-trigger-btn', { scale: 1.0, duration: 0.12 }, cfg.triggerKey.clickAt + 0.06)
+        .fromTo(
+          '#s1-ripple',
+          { autoAlpha: 0.95, scale: 0.6 },
+          { autoAlpha: 0, scale: 4.4, duration: 0.42, ease: 'power2.out' },
+          cfg.triggerKey.clickAt
+        )
+        .to('#s1-shake-wrap', { autoAlpha: 0, scale: 0.85, duration: 0.32, ease: 'power2.in' }, 2.66)
+        .to('#s1-cursor', { autoAlpha: 0, duration: 0.2 }, 2.66);
+
+      window.__timelines['scene_01_slam_hook'] = tl;
+    })();
+  </script>
+</template>

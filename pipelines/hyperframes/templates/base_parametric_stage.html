@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+  <title>HyperFrames Parametric Stage (1920x1080 @ 30fps)</title>
+
+  <!-- GSAP Core (deterministic timeline engine) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background-color: #0B0D11;
+      color: #F8FAFC;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background-color: #0B0D11;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hardware-accelerated static SVG dot-grid (32px pitch, cyan 0.12) */
+    #stage-dot-grid {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      transform: translateZ(0);
+      will-change: transform;
+    }
+
+    /* Parametric content mount */
+    #scene-root {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 48px;
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 16px;
+      background: rgba(15, 20, 28, 0.72);
+    }
+
+    .stage-kicker {
+      font-size: 16px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #00E5FF;
+      font-weight: 600;
+    }
+
+    .stage-title {
+      font-size: 64px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #F8FAFC;
+    }
+  </style>
+</head>
+<body>
+  <main
+    id="stage"
+    data-composition-id="base_parametric_stage"
+    data-width="1920"
+    data-height="1080"
+    data-fps="30"
+    data-duration="5"
+  >
+    <svg id="stage-dot-grid" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" aria-hidden="true">
+      <defs>
+        <pattern id="cyan-dot-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="1.25" fill="rgba(0, 229, 255, 0.12)" />
+        </pattern>
+      </defs>
+      <rect width="1920" height="1080" fill="url(#cyan-dot-grid)" />
+    </svg>
+
+    <section id="scene-root" data-tuner-target data-tuner-id="scene-root">
+      <div class="stage-kicker">HYPERFRAMES // 1920x1080 @ 30FPS</div>
+      <h1 class="stage-title">Base Parametric Stage</h1>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const stage = document.getElementById('stage');
+      const compositionId = stage.dataset.compositionId || 'base_parametric_stage';
+      window.__timelines = window.__timelines || {};
+
+      async function bootstrapStage() {
+        // Gate timeline binding on font readiness to prevent FOUT
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        // Deterministic paused GSAP timeline
+        const tl = gsap.timeline({ paused: true });
+        tl.from('#scene-root', {
+          opacity: 0,
+          y: 28,
+          duration: 0.8,
+          ease: 'power3.out',
+        });
+        tl.to('#scene-root', {
+          duration: 4.2, // Total = 5.0s (150 frames @ 30fps)
+        });
+
+        window.__timelines[compositionId] = tl;
+
+        // Conditional Lego Spatial Tuner injection (?debug=true or preview server)
+        const params = new URLSearchParams(window.location.search);
+        const isDebug = params.get('debug') === 'true';
+        const isPreviewHost =
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1' ||
+          Boolean(window.__HYPERFRAMES_PREVIEW__);
+
+        if (isDebug || isPreviewHost) {
+          const script = document.createElement('script');
+          script.src = './lego_spatial_tuner.js';
+          script.onload = function () {
+            if (window.LegoSpatialTuner) {
+              window.LegoSpatialTuner.init();
+            }
+          };
+          document.body.appendChild(script);
+        }
+      }
+
+      bootstrapStage();
+    })();
+  </script>
+</body>
+</html>

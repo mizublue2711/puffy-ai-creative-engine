@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+  <title>Act 01 — HyperFrames Parametric Pipeline (15.5s @ 30fps)</title>
+
+  <!-- Fonts: Space Grotesk + JetBrains Mono (gated by document.fonts.ready) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- GSAP Core -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+
+  <style>
+    :root {
+      --bg-void: #0B0D11;
+      --cyan: #00E5FF;
+      --cyan-soft: rgba(0, 229, 255, 0.22);
+      --red-alert: #FF3B5C;
+      --green-ok: #10B981;
+      --card-fill: rgba(14, 19, 29, 0.94);
+
+      /* Lego Spatial Tuner Parametric Tokens */
+      --slam-scale: 2.1;
+      --trigger-w: 680px;
+      --trigger-h: 128px;
+      --track-gap-y: 210px;
+      --mattress-scale: 1.45;
+      --line-glow: 0.85;
+      --shadow-gap-y: 52px;
+      --alert-offset-x: 0px;
+      --dilemma-offset-y: 64px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background-color: var(--bg-void);
+      color: #F8FAFC;
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background-color: var(--bg-void);
+      overflow: hidden;
+    }
+
+    /* Hardware-accelerated static SVG dot-grid */
+    #stage-dot-grid {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      transform: translateZ(0);
+      z-index: 1;
+    }
+
+    /* =========================================
+       BEAT 0: SLAM TYPOGRAPHY & CYBER TRIGGER
+       ========================================= */
+    #beat0-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    #beat0-shake {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slam-chunk {
+      position: absolute;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 160px;
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      text-align: center;
+      text-transform: uppercase;
+      white-space: pre-line;
+      color: #F8FAFC;
+      text-shadow: 0 0 42px rgba(0, 229, 255, 0.25);
+      opacity: 0;
+    }
+
+    #trigger-assembly {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 44px;
+      opacity: 0;
+    }
+
+    #trigger-question {
+      font-size: 130px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--cyan);
+      text-shadow: 0 0 36px rgba(0, 229, 255, 0.75), 0 0 80px rgba(0, 229, 255, 0.35);
+    }
+
+    #cyber-trigger-btn {
+      position: relative;
+      width: var(--trigger-w);
+      height: var(--trigger-h);
+      border-radius: 18px;
+      background: rgba(11, 16, 24, 0.92);
+      border: 2px solid var(--cyan);
+      box-shadow:
+        0 0 32px rgba(0, 229, 255, 0.45),
+        inset 0 0 24px rgba(0, 229, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #F8FAFC;
+      text-transform: uppercase;
+    }
+
+    #trigger-ripple {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 3px solid var(--cyan);
+      box-shadow: 0 0 36px rgba(0, 229, 255, 0.85);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* =========================================
+       BEAT 1, 2, 3: 3-TRACK PIPELINE MATRIX
+       ========================================= */
+    #camera-rig {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      transform-origin: 960px 540px;
+      opacity: 0;
+    }
+
+    #pipeline-world {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2800px;
+      height: 1440px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding: 80px 100px;
+      gap: 180px;
+    }
+
+    /* Master Repo Node (Left) */
+    #master-repo-node {
+      position: relative;
+      width: 440px;
+      flex-shrink: 0;
+      background: var(--card-fill);
+      border: 1px solid rgba(0, 229, 255, 0.38);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 28px rgba(0, 229, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .node-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+
+    .node-badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.14);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+    }
+
+    .repo-thumbs {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .repo-thumb-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .repo-thumb-row img {
+      width: 96px;
+      height: 58px;
+      object-fit: contain;
+    }
+
+    .repo-thumb-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: #CBD5E1;
+    }
+
+    .repo-thumb-meta span.sub {
+      font-size: 12px;
+      color: #64748B;
+    }
+
+    /* SVG Bezier Connectors */
+    #bezier-layer {
+      position: absolute;
+      inset: 0;
+      width: 2800px;
+      height: 1440px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bezier-base {
+      fill: none;
+      stroke: rgba(0, 229, 255, 0.16);
+      stroke-width: 3;
+    }
+
+    .bezier-pulse {
+      fill: none;
+      stroke: var(--cyan);
+      stroke-width: 4;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 calc(14px * var(--line-glow)) rgba(0, 229, 255, var(--line-glow)));
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+    }
+
+    .bezier-pulse-red {
+      stroke: var(--red-alert);
+      filter: drop-shadow(0 0 calc(14px * var(--line-glow)) rgba(255, 59, 92, var(--line-glow)));
+    }
+
+    /* 3 Parallel Track Rows */
+    #tracks-column {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: var(--track-gap-y);
+    }
+
+    .pipeline-track {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 72px;
+    }
+
+    /* Prompt Node */
+    .prompt-card {
+      width: 440px;
+      height: 240px;
+      background: var(--card-fill);
+      border: 1px solid var(--cyan-soft);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .prompt-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      line-height: 1.5;
+      color: #E2E8F0;
+      overflow: hidden;
+      white-space: pre-wrap;
+    }
+
+    .typewriter-line {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 2px solid var(--cyan);
+      width: 0;
+    }
+
+    /* Raw & Result Cards (75-80% mattress viewport) */
+    .stage-card {
+      position: relative;
+      width: 500px;
+      height: 320px;
+      background: var(--card-fill);
+      border: 1px solid var(--cyan-soft);
+      border-radius: 20px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+    }
+
+    .card-viewport {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      overflow: visible;
+    }
+
+    .mattress-asset {
+      width: 78%;
+      height: 78%;
+      object-fit: contain;
+      transform: scale(var(--mattress-scale));
+      transform-origin: center center;
+    }
+
+    .laser-sweep {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      box-shadow: 0 0 22px 6px rgba(0, 229, 255, 0.7);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .status-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--green-ok);
+      opacity: 0;
+    }
+
+    .status-pill.is-error {
+      background: rgba(255, 59, 92, 0.14);
+      border-color: rgba(255, 59, 92, 0.5);
+      color: var(--red-alert);
+    }
+
+    /* =========================================
+       BEAT 3: LUX ANOMALY & META-CHOICE
+       ========================================= */
+    #lux-result-card {
+      overflow: visible;
+      border-color: rgba(255, 59, 92, 0.48);
+    }
+
+    #lux-shadow-plate {
+      position: absolute;
+      bottom: 24px;
+      width: 320px;
+      height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0) 72%);
+      opacity: 0.75;
+    }
+
+    #lux-metric-line {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 2px;
+      height: 0px;
+      border-left: 2px dashed var(--red-alert);
+      transform: translateX(-50%);
+      opacity: 0;
+    }
+
+    #lux-metric-readout {
+      position: absolute;
+      left: calc(50% + 16px);
+      top: 58%;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--red-alert);
+      background: rgba(11, 13, 17, 0.92);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 59, 92, 0.45);
+      opacity: 0;
+      white-space: nowrap;
+    }
+
+    #lux-anomaly-badge {
+      position: absolute;
+      bottom: -44px;
+      left: calc(50% + var(--alert-offset-x));
+      transform: translateX(-50%);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #FFE4E9;
+      background: rgba(255, 59, 92, 0.22);
+      border: 1px solid var(--red-alert);
+      box-shadow: 0 0 22px rgba(255, 59, 92, 0.45);
+      padding: 6px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+      opacity: 0;
+    }
+
+    #meta-choice-zone {
+      position: absolute;
+      left: 1710px;
+      top: calc(1140px + var(--dilemma-offset-y));
+      width: 920px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+      z-index: 20;
+    }
+
+    #dilemma-copy {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.4;
+      text-align: center;
+      color: #E2E8F0;
+    }
+
+    #dilemma-copy .accent {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    #dilemma-buttons {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .dilemma-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 16px 34px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(14, 19, 29, 0.94);
+      color: #CBD5E1;
+    }
+
+    #btn-delete.is-hovered {
+      border-color: var(--red-alert);
+      color: #FFE4E9;
+      box-shadow: 0 0 24px rgba(255, 59, 92, 0.35);
+    }
+
+    #btn-enter-dream {
+      border: 2px solid var(--cyan);
+      color: #F8FAFC;
+      background: rgba(0, 229, 255, 0.14);
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.4);
+    }
+
+    /* Animated Virtual Cursor */
+    #virtual-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 34px;
+      height: 34px;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.7));
+    }
+
+    /* Final Macro Dive Fade-to-Void Overlay */
+    #void-fade {
+      position: absolute;
+      inset: 0;
+      background: #0B0D11;
+      opacity: 0;
+      z-index: 80;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <main data-hf-id="hf-7sw8" id="stage" data-composition-id="act01_pipeline" data-width="1920" data-height="1080" data-fps="30" data-duration="3.5">
+    <!-- Static Hardware-Accelerated Dot Grid -->
+    <svg data-hf-id="hf-dhb2" id="stage-dot-grid" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" aria-hidden="true">
+      <defs data-hf-id="hf-mh0t">
+        <pattern data-hf-id="hf-xzrg" id="cyan-dot-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+          <circle data-hf-id="hf-sobd" cx="1" cy="1" r="1.25" fill="rgba(0, 229, 255, 0.12)" />
+        </pattern>
+      </defs>
+      <rect data-hf-id="hf-tnpj" width="1920" height="1080" fill="url(#cyan-dot-grid)" />
+    </svg>
+
+    <!-- BEAT 0: Slam Typography & Cyber Trigger -->
+    <section data-hf-id="hf-q4yv" id="beat0-layer">
+      <div data-hf-id="hf-eyra" id="beat0-shake">
+        <div data-hf-id="hf-8tdq" id="slam-1" class="slam-chunk" data-tuner-target="" data-tuner-id="slam-1" data-start="0" data-duration="1.75" data-media-start="0">WHAT
+HAPPENS</div>
+        <div data-hf-id="hf-f14c" id="slam-2" class="slam-chunk" data-start="1" data-duration="1.83" data-media-start="0.67">IN THE
+MILLISECOND</div>
+        <div data-hf-id="hf-q7a4" id="slam-3" class="slam-chunk" data-start="1.5" data-duration="2" data-media-start="1">AFTER
+YOU HIT</div>
+
+        <div data-hf-id="hf-rxfn" id="trigger-assembly" data-tuner-target="" data-tuner-id="trigger-assembly">
+          <div data-hf-id="hf-9lbh" id="trigger-question">?</div>
+          <div data-hf-id="hf-dafr" id="cyber-trigger-btn">⚡ TRIGGER</div>
+          <div data-hf-id="hf-fnxu" id="trigger-ripple"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 1, 2, 3: Camera Rig + Pipeline World -->
+    <section data-hf-id="hf-qqz5" id="camera-rig">
+      <div data-hf-id="hf-k2so" id="pipeline-world">
+        <!-- Glowing SVG Bezier Lines -->
+        <svg data-hf-id="hf-pi1e" id="bezier-layer" viewBox="0 0 2800 1440" aria-hidden="true">
+          <!-- Track 1 (Cloud) -->
+          <path data-hf-id="hf-ipen" class="bezier-base" d="M 540 720 C 660 720, 620 260, 720 260 L 2450 260" />
+          <path data-hf-id="hf-v04g" id="pulse-track-1" class="bezier-pulse" d="M 540 720 C 660 720, 620 260, 720 260 L 2450 260" />
+
+          <!-- Track 2 (Royal) -->
+          <path data-hf-id="hf-y9kj" class="bezier-base" d="M 540 720 L 2450 720" />
+          <path data-hf-id="hf-bz9z" id="pulse-track-2" class="bezier-pulse" d="M 540 720 L 2450 720" />
+
+          <!-- Track 3 (Lux) -->
+          <path data-hf-id="hf-yevh" class="bezier-base" d="M 540 720 C 660 720, 620 1180, 720 1180 L 2450 1180" />
+          <path data-hf-id="hf-u9qf" id="pulse-track-3" class="bezier-pulse bezier-pulse-red" d="M 540 720 C 660 720, 620 1180, 720 1180 L 2450 1180" />
+        </svg>
+
+        <!-- Master Repo Node -->
+        <aside data-hf-id="hf-as8p" id="master-repo-node" data-tuner-target="" data-tuner-id="master-repo">
+          <div data-hf-id="hf-k2f2" class="node-header">
+            <span data-hf-id="hf-exgd">MASTER REPO</span>
+            <span data-hf-id="hf-1z7p" class="node-badge">3 ASSETS</span>
+          </div>
+          <div data-hf-id="hf-xecq" class="repo-thumbs">
+            <div data-hf-id="hf-tuwg" class="repo-thumb-row">
+              <img data-hf-id="hf-rfvy" src="assets/products/puffy_cloud_45deg_dirty.png" alt="Raw Cloud">
+              <div data-hf-id="hf-txcj" class="repo-thumb-meta">
+                <span data-hf-id="hf-00nn">puffy_cloud_raw.png</span>
+                <span data-hf-id="hf-gsod" class="sub">TRACK_01 // QUEUED</span>
+              </div>
+            </div>
+            <div data-hf-id="hf-u0zs" class="repo-thumb-row">
+              <img data-hf-id="hf-kx72" src="assets/products/puffy_royal_45deg_dirty.png" alt="Raw Royal">
+              <div data-hf-id="hf-60dv" class="repo-thumb-meta">
+                <span data-hf-id="hf-d9kd">puffy_royal_raw.png</span>
+                <span data-hf-id="hf-o5uw" class="sub">TRACK_02 // QUEUED</span>
+              </div>
+            </div>
+            <div data-hf-id="hf-su2p" class="repo-thumb-row">
+              <img data-hf-id="hf-bd9q" src="assets/products/puffy_lux_45deg_dirty.png" alt="Raw Lux">
+              <div data-hf-id="hf-5m2u" class="repo-thumb-meta">
+                <span data-hf-id="hf-zjcr">puffy_lux_raw.png</span>
+                <span data-hf-id="hf-e0qv" class="sub">TRACK_03 // QUEUED</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- 3 Parallel Flexbox Pipeline Tracks -->
+        <div data-hf-id="hf-41sc" id="tracks-column">
+          <!-- TRACK 1: CLOUD -->
+          <div data-hf-id="hf-cegm" id="track-1" class="pipeline-track" data-tuner-target="" data-tuner-id="track-1">
+            <div data-hf-id="hf-4w5l" class="prompt-card">
+              <div data-hf-id="hf-c4ki" class="node-header">
+                <span data-hf-id="hf-7t6a">PROMPT // CLOUD</span>
+                <span data-hf-id="hf-jx6a" class="node-badge">NODE 01</span>
+              </div>
+              <div data-hf-id="hf-as14" class="prompt-code">
+                <div data-hf-id="hf-t1pe" id="type-cloud-1" class="typewriter-line">&gt; isolate_mattress --model=cloud</div>
+                <div data-hf-id="hf-uuuq" id="type-cloud-2" class="typewriter-line">&gt; ground_shadow --contact=0.0cm</div>
+              </div>
+            </div>
+
+            <div data-hf-id="hf-yxmm" id="cloud-raw-card" class="stage-card">
+              <div data-hf-id="hf-civj" class="node-header"><span data-hf-id="hf-1ghp">RAW STUDIO</span><span data-hf-id="hf-eo7r">INPUT</span></div>
+              <div data-hf-id="hf-lm6d" class="card-viewport">
+                <img data-hf-id="hf-rkif" class="mattress-asset" src="assets/products/puffy_cloud_45deg_dirty.png" alt="Cloud Raw">
+              </div>
+            </div>
+
+            <div data-hf-id="hf-6dm7" id="cloud-result-card" class="stage-card">
+              <div data-hf-id="hf-cx6k" class="node-header">
+                <span data-hf-id="hf-qfyq">CLOUD CUTOUT</span>
+                <span data-hf-id="hf-c56t" id="status-cloud" class="status-pill">[STATUS: 200 OK]</span>
+              </div>
+              <div data-hf-id="hf-fis9" class="card-viewport">
+                <img data-hf-id="hf-1olq" id="cloud-clean-img" class="mattress-asset" style="opacity: 0;" src="assets/products/puffy_cloud_45deg_clean.png" alt="Cloud Clean">
+                <div data-hf-id="hf-dgyd" id="laser-cloud" class="laser-sweep"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TRACK 2: ROYAL -->
+          <div data-hf-id="hf-fjmq" id="track-2" class="pipeline-track" data-tuner-target="" data-tuner-id="track-2">
+            <div data-hf-id="hf-qv99" class="prompt-card">
+              <div data-hf-id="hf-dbhl" class="node-header">
+                <span data-hf-id="hf-95ec">PROMPT // ROYAL</span>
+                <span data-hf-id="hf-kbhb" class="node-badge">NODE 02</span>
+              </div>
+              <div data-hf-id="hf-3qlc" class="prompt-code">
+                <div data-hf-id="hf-1zgq" id="type-royal-1" class="typewriter-line">&gt; isolate_mattress --model=royal</div>
+                <div data-hf-id="hf-qxzr" id="type-royal-2" class="typewriter-line">&gt; preserve_embroidery --strict</div>
+              </div>
+            </div>
+
+            <div data-hf-id="hf-ysqo" id="royal-raw-card" class="stage-card">
+              <div data-hf-id="hf-dpsm" class="node-header"><span data-hf-id="hf-4qfl">RAW STUDIO</span><span data-hf-id="hf-tdef">INPUT</span></div>
+              <div data-hf-id="hf-gppc" class="card-viewport">
+                <img data-hf-id="hf-l7wz" class="mattress-asset" src="assets/products/puffy_royal_45deg_dirty.png" alt="Royal Raw">
+              </div>
+            </div>
+
+            <div data-hf-id="hf-hk5h" id="royal-result-card" class="stage-card">
+              <div data-hf-id="hf-e43n" class="node-header">
+                <span data-hf-id="hf-vsjc">ROYAL CUTOUT</span>
+                <span data-hf-id="hf-29pj" id="status-royal" class="status-pill">[STATUS: 200 OK]</span>
+              </div>
+              <div data-hf-id="hf-gbeb" class="card-viewport">
+                <img data-hf-id="hf-2cp0" id="royal-clean-img" class="mattress-asset" style="opacity: 0;" src="assets/products/puffy_royal_45deg_clean.png" alt="Royal Clean">
+                <div data-hf-id="hf-xasb" id="laser-royal" class="laser-sweep"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TRACK 3: LUX (ANOMALY) -->
+          <div data-hf-id="hf-rvc2" id="track-3" class="pipeline-track" data-tuner-target="" data-tuner-id="track-3">
+            <div data-hf-id="hf-s26c" class="prompt-card">
+              <div data-hf-id="hf-eieo" class="node-header">
+                <span data-hf-id="hf-8c7u">PROMPT // LUX</span>
+                <span data-hf-id="hf-kpsc" class="node-badge">NODE 03</span>
+              </div>
+              <div data-hf-id="hf-2jo9" class="prompt-code">
+                <div data-hf-id="hf-k5ia" id="type-lux-1" class="typewriter-line">&gt; isolate_mattress --model=lux</div>
+                <div data-hf-id="hf-6eux" id="type-lux-2" class="typewriter-line">&gt; lock_floor_plane --strict</div>
+              </div>
+            </div>
+
+            <div data-hf-id="hf-vmhi" id="lux-raw-card" class="stage-card">
+              <div data-hf-id="hf-4hu5" class="node-header"><span data-hf-id="hf-5xco">RAW STUDIO</span><span data-hf-id="hf-sz3e">INPUT</span></div>
+              <div data-hf-id="hf-ebv6" class="card-viewport">
+                <img data-hf-id="hf-z3xb" class="mattress-asset" src="assets/products/puffy_lux_45deg_dirty.png" alt="Lux Raw">
+              </div>
+            </div>
+
+            <div data-hf-id="hf-py9k" id="lux-result-card" class="stage-card" data-tuner-target="" data-tuner-id="lux-result">
+              <div data-hf-id="hf-4w56" class="node-header">
+                <span data-hf-id="hf-kfju">LUX CUTOUT</span>
+                <span data-hf-id="hf-q4a0" id="status-lux" class="status-pill is-error">[ERR: PHYSICS_DRIFT]</span>
+              </div>
+              <div data-hf-id="hf-dxk5" class="card-viewport">
+                <div data-hf-id="hf-mjfq" id="lux-shadow-plate"></div>
+                <img data-hf-id="hf-na78" id="lux-clean-img" class="mattress-asset" src="assets/products/puffy_lux_45deg_clean.png" alt="Lux Clean">
+                <div data-hf-id="hf-44is" id="lux-metric-line"></div>
+                <div data-hf-id="hf-8xo9" id="lux-metric-readout">+00.0cm</div>
+              </div>
+              <div data-hf-id="hf-i61j" id="lux-anomaly-badge">⚠️ ANOMALY: DECOUPLED SHADOW</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BEAT 3 LOWER INTERACTION ZONE: META-CHOICE DILEMMA -->
+        <div data-hf-id="hf-wy6s" id="meta-choice-zone" data-tuner-target="" data-tuner-id="meta-choice">
+          <div data-hf-id="hf-svrt" id="dilemma-copy">
+            What happens when you don't hit Delete...<br data-hf-id="hf-x5px">
+            but dare to press <span data-hf-id="hf-gpmv" class="accent">[✨ Enter to Dream]</span>
+          </div>
+          <div data-hf-id="hf-nn6w" id="dilemma-buttons">
+            <div data-hf-id="hf-jnw4" id="btn-delete" class="dilemma-btn">🗑️ Delete</div>
+            <div data-hf-id="hf-zyqz" id="btn-enter-dream" class="dilemma-btn">✨ enter-to-dream</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Virtual Pointer Cursor -->
+    <svg data-hf-id="hf-z5dq" id="virtual-cursor" viewBox="0 0 24 24" aria-hidden="true">
+      <path data-hf-id="hf-k2cu" d="M4 2 L20 11 L13 13.5 L10 21 Z" fill="#FFFFFF" stroke="#00E5FF" stroke-width="1.6" stroke-linejoin="round" />
+    </svg>
+
+    <!-- Final Macro Dive Void Fade -->
+    <div data-hf-id="hf-jycu" id="void-fade"></div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const stage = document.getElementById('stage');
+      const compositionId = stage.dataset.compositionId || 'act01_pipeline';
+      window.__timelines = window.__timelines || {};
+
+      const TUNER_PARAMS = {
+        slamScale: 2.1,
+        triggerWidth: 680,
+        triggerHeight: 128,
+        trackGapY: 210,
+        mattressScale: 1.45,
+        lineGlowIntensity: 0.85,
+        shadowGapY: 52,
+        alertOffsetX: 0,
+        dilemmaOffsetY: 64,
+        auditHud: false,
+      };
+
+      const TUNER_SCHEMA = {
+        slamScale: { min: 1.5, max: 2.5, step: 0.05, label: 'Beat0 Slam Scale' },
+        triggerWidth: { min: 500, max: 800, step: 4, label: 'Trigger Width' },
+        triggerHeight: { min: 100, max: 160, step: 2, label: 'Trigger Height' },
+        trackGapY: { min: 160, max: 280, step: 4, label: 'Track Gap Y' },
+        mattressScale: { min: 1.2, max: 2.0, step: 0.05, label: 'Mattress Scale' },
+        lineGlowIntensity: { min: 0.2, max: 1.0, step: 0.05, label: 'Line Glow' },
+        shadowGapY: { min: 30, max: 80, step: 2, label: 'Lux Shadow Gap' },
+        alertOffsetX: { min: -120, max: 120, step: 2, label: 'Alert Offset X' },
+        dilemmaOffsetY: { min: 40, max: 100, step: 2, label: 'Dilemma Offset Y' },
+      };
+
+      function applyCssTokens(p) {
+        const root = document.documentElement.style;
+        root.setProperty('--slam-scale', String(p.slamScale));
+        root.setProperty('--trigger-w', `${p.triggerWidth}px`);
+        root.setProperty('--trigger-h', `${p.triggerHeight}px`);
+        root.setProperty('--track-gap-y', `${p.trackGapY}px`);
+        root.setProperty('--mattress-scale', String(p.mattressScale));
+        root.setProperty('--line-glow', String(p.lineGlowIntensity));
+        root.setProperty('--shadow-gap-y', `${p.shadowGapY}px`);
+        root.setProperty('--alert-offset-x', `${p.alertOffsetX}px`);
+        root.setProperty('--dilemma-offset-y', `${p.dilemmaOffsetY}px`);
+      }
+
+      function buildMasterTimeline() {
+        const tl = gsap.timeline({ paused: true });
+        const readoutEl = document.getElementById('lux-metric-readout');
+        const metricState = { cm: 0 };
+
+        // ============================================================
+        // BEAT 0: SLAM TYPOGRAPHY & CYBER TRIGGER (0.000s -> 3.000s)
+        // ============================================================
+        // f0-f15 (0.000s - 0.500s): Chunk 1 "WHAT\nHAPPENS"
+        tl.fromTo(
+          '#slam-1',
+          { scale: TUNER_PARAMS.slamScale, opacity: 0, filter: 'blur(16px)' },
+          { scale: 1.0, opacity: 1, filter: 'blur(0px)', duration: 0.032, ease: 'power4.out' },
+          0
+        );
+        // Subtle deterministic screen-shake on slam impact
+        tl.to('#beat0-shake', { x: -10, y: 6, duration: 0.04 }, 0.24)
+          .to('#beat0-shake', { x: 8, y: -5, duration: 0.04 }, 0.28)
+          .to('#beat0-shake', { x: 0, y: 0, duration: 0.05 }, 0.32);
+
+        // f15-f30 (0.500s - 1.000s): Chunk 2 "IN THE\nMILLISECOND"
+        tl.set('#slam-1', { opacity: 0 }, 0.056)
+          .fromTo(
+            '#slam-2',
+            { scale: 1.08, opacity: 1 },
+            { scale: 1.0, duration: 0.017, ease: 'power2.out' },
+            1.059
+          );
+
+        // f30-f45 (1.000s - 1.500s): Chunk 3 "AFTER\nYOU HIT"
+        tl.set('#slam-2', { opacity: 0 }, 1.118)
+          .fromTo(
+            '#slam-3',
+            { scale: 1.08, opacity: 1 },
+            { scale: 1.0, duration: 0.018, ease: 'power2.out' },
+            1.129
+          );
+
+        // f45-f76 (1.500s - 2.533s): Text vanishes; [?] + Cyber [⚡ TRIGGER] settle
+        tl.set('#slam-3', { opacity: 0 }, 1.194)
+          .fromTo(
+            '#trigger-assembly',
+            { opacity: 0, scale: 0.92, y: 20 },
+            { opacity: 1, scale: 1.0, y: 0, duration: 0.35, ease: 'power3.out' },
+            1.5
+          )
+          .to('#trigger-question', { y: -10, duration: 0.5, ease: 'sine.inOut' }, 1.85)
+          .to('#trigger-question', { y: 0, duration: 0.5, ease: 'sine.inOut' }, 2.35);
+
+        // f76-f90 (2.533s - 3.000s): Cursor tracks in & clicks TRIGGER -> shockwave -> transition
+        tl.fromTo(
+          '#virtual-cursor',
+          { opacity: 0, x: 1320, y: 840 },
+          { opacity: 1, x: 960, y: 625, duration: 0.35, ease: 'power3.out' },
+          2.18
+        )
+          .to('#cyber-trigger-btn', { scale: 0.96, duration: 0.06 }, 2.533)
+          .to('#cyber-trigger-btn', { scale: 1.0, duration: 0.12 }, 2.593)
+          .fromTo(
+            '#trigger-ripple',
+            { opacity: 0.95, scale: 0.6 },
+            { opacity: 0, scale: 4.4, duration: 0.44, ease: 'power2.out' },
+            2.533
+          )
+          .to('#beat0-layer', { opacity: 0, scale: 0.85, duration: 0.35, ease: 'power2.in' }, 2.65)
+          .to('#virtual-cursor', { opacity: 0, duration: 0.2 }, 2.65);
+
+        // ============================================================
+        // BEAT 1 & 2: THREE-TRACK FLEXBOX PIPELINE (3.000s -> 9.667s)
+        // ============================================================
+        // f90-f140 (3.000s - 4.667s): Wide overview (hold 1.0s) -> push into Master Repo
+        tl.fromTo(
+          '#camera-rig',
+          { opacity: 0, scale: 0.62, x: -240, y: -120 },
+          { opacity: 1, scale: 0.66, x: -220, y: -110, duration: 0.333, ease: 'power2.out' },
+          3.0
+        )
+          // Hold wide overview 3.333s -> 4.333s (30f), then push into Master Repo
+          .to('#camera-rig', { scale: 1.15, x: 420, y: -140, duration: 0.334, ease: 'power2.inOut' }, 4.333);
+
+        // f140-f225 (4.667s - 7.500s): Track 1 (Cloud)
+        tl.to('#pulse-track-1', { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut' }, 4.667)
+          .to('#camera-rig', { scale: 1.05, x: -20, y: 270, duration: 0.45, ease: 'power2.inOut' }, 4.667)
+          .to('#type-cloud-1', { width: '100%', duration: 0.55, ease: 'steps(28)' }, 4.9)
+          .to('#type-cloud-2', { width: '100%', duration: 0.55, ease: 'steps(28)' }, 5.45)
+          .to('#camera-rig', { scale: 1.08, x: -920, y: 270, duration: 0.65, ease: 'power2.inOut' }, 5.85)
+          .fromTo('#laser-cloud', { opacity: 0, y: 0 }, { opacity: 1, y: 230, duration: 0.45, ease: 'power1.inOut' }, 6.45)
+          .to('#laser-cloud', { opacity: 0, duration: 0.15 }, 6.9)
+          .to('#cloud-clean-img', { opacity: 1, duration: 0.25 }, 6.75)
+          .to('#status-cloud', { opacity: 1, duration: 0.2 }, 7.0);
+
+        // f225-f290 (7.500s - 9.667s): Track 2 (Royal)
+        tl.to('#pulse-track-2', { strokeDashoffset: 0, duration: 0.65, ease: 'power2.inOut' }, 7.5)
+          .to('#camera-rig', { scale: 1.05, x: -20, y: -180, duration: 0.4, ease: 'power2.inOut' }, 7.5)
+          .to('#type-royal-1', { width: '100%', duration: 0.45, ease: 'steps(28)' }, 7.75)
+          .to('#type-royal-2', { width: '100%', duration: 0.45, ease: 'steps(28)' }, 8.2)
+          .to('#camera-rig', { scale: 1.08, x: -920, y: -180, duration: 0.55, ease: 'power2.inOut' }, 8.45)
+          .fromTo('#laser-royal', { opacity: 0, y: 0 }, { opacity: 1, y: 230, duration: 0.4, ease: 'power1.inOut' }, 8.95)
+          .to('#laser-royal', { opacity: 0, duration: 0.15 }, 9.35)
+          .to('#royal-clean-img', { opacity: 1, duration: 0.25 }, 9.2)
+          .to('#status-royal', { opacity: 1, duration: 0.2 }, 9.4);
+
+        // ============================================================
+        // BEAT 3: LUX ANOMALY & META-CHOICE (9.667s -> 15.500s)
+        // ============================================================
+        // f290-f340 (9.667s - 11.333s): Track 3 Lux Glitch (+50.2cm decoupled shadow)
+        tl.to('#pulse-track-3', { strokeDashoffset: 0, duration: 0.55, ease: 'power2.inOut' }, 9.667)
+          .to('#camera-rig', { scale: 1.05, x: -20, y: -620, duration: 0.35, ease: 'power2.inOut' }, 9.667)
+          .to('#type-lux-1', { width: '100%', duration: 0.35, ease: 'steps(26)' }, 9.85)
+          .to('#type-lux-2', { width: '100%', duration: 0.35, ease: 'steps(26)' }, 10.15)
+          .to('#camera-rig', { scale: 1.18, x: -980, y: -640, duration: 0.45, ease: 'power2.inOut' }, 10.35)
+          // Decoupled Shadow + Lux Float
+          .to('#lux-clean-img', { y: -34, duration: 0.42, ease: 'power2.out' }, 10.72)
+          .to('#lux-shadow-plate', { y: TUNER_PARAMS.shadowGapY, scaleX: 0.88, opacity: 0.9, duration: 0.42, ease: 'power2.out' }, 10.72)
+          .to('#lux-metric-line', { opacity: 1, height: 68, duration: 0.35, ease: 'power2.out' }, 10.78)
+          .to('#lux-metric-readout', { opacity: 1, duration: 0.15 }, 10.8)
+          .to(
+            metricState,
+            {
+              cm: 50.2,
+              duration: 0.42,
+              ease: 'power2.out',
+              onUpdate: () => {
+                readoutEl.textContent = `+${metricState.cm.toFixed(1)}cm`;
+              },
+            },
+            10.78
+          )
+          .to('#status-lux', { opacity: 1, duration: 0.15 }, 10.9)
+          // Blinking Anomaly Badge
+          .to('#lux-anomaly-badge', { opacity: 1, duration: 0.1 }, 10.95)
+          .to('#lux-anomaly-badge', { opacity: 0.25, duration: 0.12 }, 11.08)
+          .to('#lux-anomaly-badge', { opacity: 1, duration: 0.12 }, 11.2);
+
+        // f340-f425 (11.333s - 14.167s): Reframe to Dilemma + Cursor hesitation -> snap
+        tl.to('#camera-rig', { scale: 0.95, x: -1020, y: -760, duration: 0.55, ease: 'power2.inOut' }, 11.333)
+          .to('#meta-choice-zone', { opacity: 1, duration: 0.45, ease: 'power2.out' }, 11.65)
+          // Cursor enters and hovers on Delete for 1.20s (12.15s -> 13.35s)
+          .fromTo(
+            '#virtual-cursor',
+            { opacity: 0, x: 520, y: 980 },
+            { opacity: 1, x: 790, y: 895, duration: 0.45, ease: 'power2.out', immediateRender: false },
+            11.8
+          )
+          .to('#btn-delete', { borderColor: '#FF3B5C', color: '#FFE4E9', duration: 0.15 }, 12.25)
+          // 1.20s hesitation hold, then magnetic snap to Enter to Dream
+          .to('#btn-delete', { borderColor: 'rgba(255,255,255,0.2)', color: '#CBD5E1', duration: 0.15 }, 13.45)
+          .to('#virtual-cursor', { x: 1095, y: 895, duration: 0.42, ease: 'back.out(1.7)' }, 13.45);
+
+        // f425-f465 (14.167s - 15.500s): Click Enter -> Exponential Macro Dive to #0B0D11
+        tl.to('#btn-enter-dream', { scale: 0.95, duration: 0.06 }, 14.167)
+          .to('#btn-enter-dream', { scale: 1.05, boxShadow: '0 0 64px rgba(0, 229, 255, 0.95)', duration: 0.14 }, 14.227)
+          .to('#virtual-cursor', { opacity: 0, duration: 0.18 }, 14.227)
+          .to('#camera-rig', { scale: 9.5, x: -1150, y: -900, duration: 1.15, ease: 'expo.in' }, 14.25)
+          .to('#void-fade', { opacity: 1, duration: 0.35, ease: 'power2.in' }, 15.15)
+          .set('#void-fade', { opacity: 1 }, 15.5);
+
+        return tl;
+      }
+
+      async function bootstrap() {
+        applyCssTokens(TUNER_PARAMS);
+
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        let masterTl = buildMasterTimeline();
+        window.__timelines[compositionId] = masterTl;
+
+        const params = new URLSearchParams(window.location.search);
+        const isDebug = params.get('debug') === 'true';
+        const isPreviewHost =
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1' ||
+          Boolean(window.__HYPERFRAMES_PREVIEW__);
+
+        if (isDebug || isPreviewHost) {
+          const script = document.createElement('script');
+          script.src = 'assets/lego_spatial_tuner.js';
+          script.onload = function () {
+            if (window.LegoSpatialTuner) {
+              window.LegoSpatialTuner.init({
+                params: TUNER_PARAMS,
+                schema: TUNER_SCHEMA,
+                targetSelector: '[data-tuner-target]',
+                onChange: (next) => {
+                  Object.assign(TUNER_PARAMS, next);
+                  applyCssTokens(TUNER_PARAMS);
+                  const prevProgress = masterTl.progress();
+                  masterTl.kill();
+                  masterTl = buildMasterTimeline();
+                  masterTl.progress(prevProgress);
+                  window.__timelines[compositionId] = masterTl;
+                },
+              });
+            }
+          };
+          document.body.appendChild(script);
+        }
+      }
+
+      bootstrap();
+    })();
+  </script>
+</body>
+</html>

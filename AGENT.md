@@ -34,6 +34,8 @@ All human engineers and autonomous coding agents operating within `puffy-ai-crea
 ---
 
 ### 4. Active 3D Runtimes & Anti-Ghost File Protocol
+> **Scope Boundary Notice**: Sections 4 & 5 apply strictly to `webapp/`. All video engineering under `pipelines/remotion` and `pipelines/hyperframes` is governed exclusively by `docs/VIDEO_PIPELINE_PROTOCOL.md`.
+
 Never edit, delete, or assume file roles without reverse-tracing from the active scene graphs. The project maintains two verified active 3D viewports:
 1. **Showroom Hero 3D Viewport**: `webapp/src/components/canvas/puffy-hero-3d/PuffyFloatingHero3D.tsx` -> `sceneModuleRef.current`
 2. **Bedroom Sanctuary 3D Viewport**: `webapp/src/components/canvas/bedroom/BedroomSanctuaryScene.tsx` (Host of `SceneCaptureDock` and interactive mattress configurations).
@@ -46,6 +48,8 @@ Never edit, delete, or assume file roles without reverse-tracing from the active
 ---
 
 ### 5. Mandatory UI Localization & Language Integrity
+> **Scope Boundary Notice**: Sections 4 & 5 apply strictly to `webapp/`. All video engineering under `pipelines/remotion` and `pipelines/hyperframes` is governed exclusively by `docs/VIDEO_PIPELINE_PROTOCOL.md`.
+
 #### A. Default Language & Terminology
 * **English (US) is the STRICT DEFAULT language** across the entire UI and codebase.
 * All button labels, tooltips, modal headers, status indicators, and metrics must use professional American bedding and industrial design terminology (e.g., *"Explode 10 Layers"*, *"Assemble Mattress"*, *"Modern Bedroom Sanctuary"*, *"Composite Brand Logo"*).

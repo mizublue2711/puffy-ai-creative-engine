@@ -12,6 +12,424 @@
 │   │   ├── .gitkeep
 │   │   └── remotion-capital-primitives.md
 │   └── last_bundle_hash
+├── .agents/
+│   └── skills/
+│       ├── figma/
+│       │   ├── scripts/
+│       │   │   ├── lib/
+│       │   │   │   ├── literal-media-input.mjs
+│       │   │   │   └── windows-exe-search.mjs
+│       │   │   └── verify-motion.mjs
+│       │   └── SKILL.md
+│       ├── hyperframes/
+│       │   ├── assets/
+│       │   │   └── frame-presets/
+│       │   │       ├── biennale-yellow/
+│       │   │       │   ├── caption-skin.html
+│       │   │       │   ├── frame-showcase.html
+│       │   │       │   └── FRAME.md
+│       │   │       ├── blockframe/
+│       │   │       │   ├── caption-skin.html
+│       │   │       │   ├── frame-showcase.html
+│       │   │       │   └── FRAME.md
+│       │   │       ├── blue-professional/
+│       │   │       │   ├── caption-skin.html
+│       │   │       │   ├── frame-showcase.html
+│       │   │       │   └── FRAME.md
+│       │   │       ├── bold-poster/
+│       │   │       │   ├── caption-skin.html
+│       │   │       │   ├── frame-showcase.html
+│       │   │       │   └── FRAME.md
+│       │   │       ├── broadside/
+│       │   │       │   ├── caption-skin.html
+│       │   │       │   ├── frame-showcase.html
+│       │   │       │   └── FRAME.md
+│       │   │       ├── capsule/
+│       │   │       │   ├── caption-skin.html
+│       │   │       │   ├── frame-showcase.html
+│       │   │       │   └── FRAME.md
+│       │   │       ├── cartesian/
+│       │   │       │   ├── caption-skin.html
+│       │   │       │   ├── frame-showcase.html
+│       │   │       │   └── FRAME.md
+│       │   │       ├── cobalt-grid/
+│       │   │       │   ├── caption-skin.html
+│       │   │       │   ├── frame-showcase.html
+│       │   │       │   └── FRAME.md
+│       │   │       ├── code-editorial/
+│       │   │       │   ├── fonts/
+│       │   │       │   │   ├── EBGaramond-400.woff2
+│       │   │       │   │   ├── EBGaramond-700.woff2
+│       │   │       │   │   ├── Inter-400.woff2
+│       │   │       │   │   ├── Inter-700.woff2
+│       │   │       │   │   ├── JetBrainsMono-400.woff2
+│       │   │       │   │   ├── JetBrainsMono-700.woff2
+│       │   │       │   │   ├── OFL-eb-garamond.txt
+│       │   │       │   │   ├── OFL-inter.txt
+│       │   │       │   │   └── OFL-jetbrains-mono.txt
+│       │   │       │   ├── caption-skin.html
+│       │   │       │   ├── frame-showcase.html
+│       │   │       │   └── FRAME.md
+│       │   │       ├── coral/
+│       │   │       │   ├── caption-skin.html
+│       │   │       │   ├── frame-showcase.html
+│       │   │       │   └── FRAME.md
+│       │   │       ├── creative-mode/
+│       │   │       │   ├── caption-skin.html
+│       │   │       │   ├── frame-showcase.html
+│       │   │       │   └── FRAME.md
+│       │   │       ├── daisy-days/
+│       │   │       │   ├── caption-skin.html
+│       │   │       │   ├── frame-showcase.html
+│       │   │       │   └── FRAME.md
+│       │   │       └── editorial-forest/
+│       │   │           ├── caption-skin.html
+│       │   │           ├── frame-showcase.html
+│       │   │           └── FRAME.md
+│       │   ├── references/
+│       │   │   ├── types/
+│       │   │   │   ├── 3d.md
+│       │   │   │   ├── character.md
+│       │   │   │   ├── data.md
+│       │   │   │   ├── explainer.md
+│       │   │   │   ├── launch.md
+│       │   │   │   ├── music.md
+│       │   │   │   └── vertical.md
+│       │   │   ├── captions.md
+│       │   │   ├── film.md
+│       │   │   ├── format.md
+│       │   │   ├── look.md
+│       │   │   ├── motion.md
+│       │   │   ├── overlays.md
+│       │   │   ├── path-tracing.md
+│       │   │   ├── plugin-installation.md
+│       │   │   ├── review.md
+│       │   │   ├── runtimes.md
+│       │   │   ├── skill-lifecycle.md
+│       │   │   ├── sound.md
+│       │   │   ├── spec.md
+│       │   │   ├── story.md
+│       │   │   ├── storyboard-format.md
+│       │   │   └── storyboard.md
+│       │   ├── scripts/
+│       │   │   ├── lib/
+│       │   │   │   ├── link-safe-write.mjs
+│       │   │   │   ├── link-safe-write.test.mjs
+│       │   │   │   ├── literal-media-input.mjs
+│       │   │   │   ├── main-module.mjs
+│       │   │   │   ├── main-module.test.mjs
+│       │   │   │   ├── trusted-package.mjs
+│       │   │   │   ├── windows-exe-search.mjs
+│       │   │   │   └── windows-exe-search.test.mjs
+│       │   │   ├── bake-basemap.mjs
+│       │   │   ├── bake-basemap.test.mjs
+│       │   │   ├── literal-media-paths.test.mjs
+│       │   │   ├── locate.mjs
+│       │   │   ├── locate.test.mjs
+│       │   │   ├── plugin-cli.mjs
+│       │   │   └── plugin-cli.test.mjs
+│       │   └── SKILL.md
+│       ├── hyperframes-cli/
+│       │   ├── references/
+│       │   │   ├── beats.md
+│       │   │   ├── cloud.md
+│       │   │   ├── cloudrun.md
+│       │   │   ├── compare-and-batch.md
+│       │   │   ├── conventions.md
+│       │   │   ├── doctor-browser.md
+│       │   │   ├── feedback.md
+│       │   │   ├── init-and-scaffold.md
+│       │   │   ├── lambda.md
+│       │   │   ├── lint-validate-inspect.md
+│       │   │   ├── preview-render.md
+│       │   │   ├── unattended.md
+│       │   │   └── upgrade-info-misc.md
+│       │   └── SKILL.md
+│       ├── hyperframes-registry/
+│       │   ├── examples/
+│       │   │   ├── add-block.md
+│       │   │   └── add-component.md
+│       │   ├── references/
+│       │   │   ├── component-quality-bar.md
+│       │   │   ├── contributing.md
+│       │   │   ├── demo-html-pattern.md
+│       │   │   ├── discovery.md
+│       │   │   ├── install-locations.md
+│       │   │   ├── placeholder-material.md
+│       │   │   ├── search.md
+│       │   │   ├── templates.md
+│       │   │   ├── wiring-blocks.md
+│       │   │   └── wiring-components.md
+│       │   └── SKILL.md
+│       ├── media-use/
+│       │   ├── audio/
+│       │   │   ├── assets/
+│       │   │   │   └── sfx/
+│       │   │   │       ├── chime.mp3
+│       │   │   │       ├── click-soft.mp3
+│       │   │   │       ├── click.mp3
+│       │   │   │       ├── CREDITS.md
+│       │   │   │       ├── error.mp3
+│       │   │   │       ├── glitch-1.mp3
+│       │   │   │       ├── glitch-2.mp3
+│       │   │   │       ├── glitch-3.mp3
+│       │   │   │       ├── impact-bass-1.mp3
+│       │   │   │       ├── impact-bass-2.mp3
+│       │   │   │       ├── key-press.mp3
+│       │   │   │       ├── manifest.json
+│       │   │   │       ├── notification.mp3
+│       │   │   │       ├── ping.mp3
+│       │   │   │       ├── pop.mp3
+│       │   │   │       ├── riser.mp3
+│       │   │   │       ├── sparkle.mp3
+│       │   │   │       ├── typing.mp3
+│       │   │   │       ├── whoosh-cinematic.mp3
+│       │   │   │       ├── whoosh-short.mp3
+│       │   │   │       └── whoosh.mp3
+│       │   │   ├── references/
+│       │   │   │   ├── captions/
+│       │   │   │   │   ├── authoring.md
+│       │   │   │   │   ├── motion.md
+│       │   │   │   │   └── transcript-handling.md
+│       │   │   │   ├── bgm.md
+│       │   │   │   ├── remove-background.md
+│       │   │   │   ├── requirements.md
+│       │   │   │   ├── sfx.md
+│       │   │   │   ├── transcribe.md
+│       │   │   │   ├── tts-to-captions.md
+│       │   │   │   └── tts.md
+│       │   │   └── scripts/
+│       │   │       ├── lib/
+│       │   │       │   ├── audio-carve.mjs
+│       │   │       │   ├── audio-meta.mjs
+│       │   │       │   ├── audio-meta.test.mjs
+│       │   │       │   ├── bgm-volume.mjs
+│       │   │       │   ├── bgm.launch.test.mjs
+│       │   │       │   ├── bgm.mjs
+│       │   │       │   ├── bgm.test.mjs
+│       │   │       │   ├── concurrency.mjs
+│       │   │       │   ├── concurrency.test.mjs
+│       │   │       │   ├── gemini-auth.mjs
+│       │   │       │   ├── gemini-auth.py
+│       │   │       │   ├── gemini-auth.test.mjs
+│       │   │       │   ├── gemini-auth_test.py
+│       │   │       │   ├── gemini-tts.mjs
+│       │   │       │   ├── gemini-tts.test.mjs
+│       │   │       │   ├── heygen.mjs
+│       │   │       │   ├── heygen.test.mjs
+│       │   │       │   ├── main-module.mjs
+│       │   │       │   ├── media-input.mjs
+│       │   │       │   ├── media-record.mjs
+│       │   │       │   ├── media-record.test.mjs
+│       │   │       │   ├── openverse.mjs
+│       │   │       │   ├── project-path.mjs
+│       │   │       │   ├── project-path.test.mjs
+│       │   │       │   ├── python.mjs
+│       │   │       │   ├── python.test.mjs
+│       │   │       │   ├── recording.mjs
+│       │   │       │   ├── sfx.mjs
+│       │   │       │   ├── sfx.test.mjs
+│       │   │       │   ├── tts.cleanup.test.mjs
+│       │   │       │   ├── tts.mjs
+│       │   │       │   ├── tts.spawn.test.mjs
+│       │   │       │   ├── tts.test.mjs
+│       │   │       │   ├── voice-credit.mjs
+│       │   │       │   └── voice-credit.test.mjs
+│       │   │       ├── audio.mjs
+│       │   │       ├── audio.test.mjs
+│       │   │       ├── carve.mjs
+│       │   │       ├── carve.test.mjs
+│       │   │       ├── extract-audio-data.py
+│       │   │       ├── extract-audio-data.test.mjs
+│       │   │       ├── gemini-pipeline.test.mjs
+│       │   │       ├── heygen-tts.mjs
+│       │   │       ├── heygen-tts.test.mjs
+│       │   │       ├── heygen-voice.mjs
+│       │   │       ├── heygen-voice.test.mjs
+│       │   │       ├── lyria-recipe.py
+│       │   │       ├── lyria-recipe.test.mjs
+│       │   │       ├── media-input.test.mjs
+│       │   │       ├── recording.test.mjs
+│       │   │       ├── trusted-program.test.mjs
+│       │   │       ├── trusted_program.py
+│       │   │       ├── wait-bgm.mjs
+│       │   │       └── wait-bgm.test.mjs
+│       │   ├── luts/
+│       │   │   ├── index.json
+│       │   │   └── README.md
+│       │   ├── references/
+│       │   │   ├── audio.md
+│       │   │   ├── grading.md
+│       │   │   ├── heygen.md
+│       │   │   ├── local.md
+│       │   │   ├── media-treatment-recipes.md
+│       │   │   ├── media-treatments.md
+│       │   │   ├── memory.md
+│       │   │   ├── meta.md
+│       │   │   ├── mixing.md
+│       │   │   ├── operations.md
+│       │   │   ├── resolve.md
+│       │   │   ├── setup-providers.md
+│       │   │   └── telemetry-dashboard.md
+│       │   ├── scripts/
+│       │   │   ├── lib/
+│       │   │   │   ├── config-lock.mjs
+│       │   │   │   ├── credit-limit.mjs
+│       │   │   │   ├── cutlist.mjs
+│       │   │   │   ├── duck.mjs
+│       │   │   │   ├── error-diffusion.mjs
+│       │   │   │   ├── index-gen.mjs
+│       │   │   │   ├── link-safe-write.mjs
+│       │   │   │   ├── literal-media-input.mjs
+│       │   │   │   ├── manifest.mjs
+│       │   │   │   ├── media-fetch.mjs
+│       │   │   │   ├── media-home.mjs
+│       │   │   │   ├── npx-sync.mjs
+│       │   │   │   ├── parakeet-words.mjs
+│       │   │   │   ├── prefs-store.mjs
+│       │   │   │   ├── received-env.mjs
+│       │   │   │   ├── recipe-store.mjs
+│       │   │   │   ├── telemetry-opt-out.mjs
+│       │   │   │   ├── telemetry.mjs
+│       │   │   │   ├── telemetry.test.mjs
+│       │   │   │   ├── terminal-text.mjs
+│       │   │   │   ├── transcriptCutFade.mjs
+│       │   │   │   ├── windows-exe-search.mjs
+│       │   │   │   └── words.mjs
+│       │   │   ├── audio-duck.mjs
+│       │   │   ├── compatibility.test.mjs
+│       │   │   ├── dither.mjs
+│       │   │   ├── dither.test.mjs
+│       │   │   ├── eval.mjs
+│       │   │   ├── memory-output.test.mjs
+│       │   │   ├── prefs.mjs
+│       │   │   ├── recipe.mjs
+│       │   │   ├── resolve-plugin.test.mjs
+│       │   │   ├── resolve.mjs
+│       │   │   ├── transcribe.mjs
+│       │   │   ├── transcribe.test.mjs
+│       │   │   ├── transcript-cut.mjs
+│       │   │   └── transcript-cut.test.mjs
+│       │   ├── .gitignore
+│       │   └── SKILL.md
+│       ├── remotion-to-hyperframes/
+│       │   ├── assets/
+│       │   │   ├── test-corpus/
+│       │   │   │   ├── tier-1-title-card/
+│       │   │   │   │   ├── hf-src/
+│       │   │   │   │   │   ├── compositions/
+│       │   │   │   │   │   │   └── title.html
+│       │   │   │   │   │   └── index.html
+│       │   │   │   │   ├── remotion-src/
+│       │   │   │   │   │   ├── src/
+│       │   │   │   │   │   │   ├── index.ts
+│       │   │   │   │   │   │   ├── Root.tsx
+│       │   │   │   │   │   │   └── TitleCard.tsx
+│       │   │   │   │   │   ├── package.json
+│       │   │   │   │   │   ├── remotion.config.ts
+│       │   │   │   │   │   └── tsconfig.json
+│       │   │   │   │   ├── .gitignore
+│       │   │   │   │   ├── expected.json
+│       │   │   │   │   └── README.md
+│       │   │   │   ├── tier-2-multi-scene/
+│       │   │   │   │   ├── hf-src/
+│       │   │   │   │   │   ├── compositions/
+│       │   │   │   │   │   │   ├── scene-1.html
+│       │   │   │   │   │   │   ├── scene-2.html
+│       │   │   │   │   │   │   └── scene-3.html
+│       │   │   │   │   │   └── index.html
+│       │   │   │   │   ├── remotion-src/
+│       │   │   │   │   │   ├── src/
+│       │   │   │   │   │   │   ├── index.ts
+│       │   │   │   │   │   │   ├── MultiScene.tsx
+│       │   │   │   │   │   │   └── Root.tsx
+│       │   │   │   │   │   ├── package.json
+│       │   │   │   │   │   ├── remotion.config.ts
+│       │   │   │   │   │   └── tsconfig.json
+│       │   │   │   │   ├── .gitignore
+│       │   │   │   │   ├── expected.json
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   └── setup.sh
+│       │   │   │   ├── tier-3-data-driven/
+│       │   │   │   │   ├── hf-src/
+│       │   │   │   │   │   ├── compositions/
+│       │   │   │   │   │   │   ├── scene-1.html
+│       │   │   │   │   │   │   ├── scene-2.html
+│       │   │   │   │   │   │   └── scene-3.html
+│       │   │   │   │   │   └── index.html
+│       │   │   │   │   ├── remotion-src/
+│       │   │   │   │   │   ├── src/
+│       │   │   │   │   │   │   ├── components/
+│       │   │   │   │   │   │   │   ├── AnimatedNumber.tsx
+│       │   │   │   │   │   │   │   ├── StatCard.tsx
+│       │   │   │   │   │   │   │   └── UnderlinedText.tsx
+│       │   │   │   │   │   │   ├── scenes/
+│       │   │   │   │   │   │   │   ├── OutroScene.tsx
+│       │   │   │   │   │   │   │   ├── StatsScene.tsx
+│       │   │   │   │   │   │   │   └── TitleScene.tsx
+│       │   │   │   │   │   │   ├── index.ts
+│       │   │   │   │   │   │   ├── Root.tsx
+│       │   │   │   │   │   │   └── Stargazed.tsx
+│       │   │   │   │   │   ├── package.json
+│       │   │   │   │   │   ├── remotion.config.ts
+│       │   │   │   │   │   └── tsconfig.json
+│       │   │   │   │   ├── .gitignore
+│       │   │   │   │   ├── expected.json
+│       │   │   │   │   └── README.md
+│       │   │   │   ├── tier-4-escape-hatch/
+│       │   │   │   │   ├── cases/
+│       │   │   │   │   │   ├── 01-use-state.tsx
+│       │   │   │   │   │   ├── 02-use-effect-deps.tsx
+│       │   │   │   │   │   ├── 03-async-metadata.tsx
+│       │   │   │   │   │   ├── 04-third-party-react.tsx
+│       │   │   │   │   │   ├── 05-lambda-config.tsx
+│       │   │   │   │   │   ├── 06-warnings-only.tsx
+│       │   │   │   │   │   ├── 07-custom-hook.tsx
+│       │   │   │   │   │   └── 08-mixed.tsx
+│       │   │   │   │   ├── expected.json
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   └── validate.sh
+│       │   │   │   ├── .gitignore
+│       │   │   │   └── run.sh
+│       │   │   └── .gitkeep
+│       │   ├── references/
+│       │   │   ├── api-map.md
+│       │   │   ├── escape-hatch.md
+│       │   │   ├── eval.md
+│       │   │   ├── fonts.md
+│       │   │   ├── limitations.md
+│       │   │   ├── lottie.md
+│       │   │   ├── media.md
+│       │   │   ├── parameters.md
+│       │   │   ├── sequencing.md
+│       │   │   ├── timing.md
+│       │   │   └── transitions.md
+│       │   ├── scripts/
+│       │   │   ├── tests/
+│       │   │   │   ├── fixtures/
+│       │   │   │   │   ├── blocker.tsx
+│       │   │   │   │   └── clean.tsx
+│       │   │   │   ├── boxSizing.test.mjs
+│       │   │   │   ├── corpusCli.test.mjs
+│       │   │   │   └── smoke.sh
+│       │   │   ├── .gitkeep
+│       │   │   └── lint_source.py
+│       │   └── SKILL.md
+│       ├── reverse-any-video/
+│       │   ├── references/
+│       │   │   ├── animated.md
+│       │   │   ├── match.md
+│       │   │   ├── people.md
+│       │   │   └── start.md
+│       │   └── SKILL.md
+│       ├── slideshow/
+│       │   ├── references/
+│       │   │   └── standalone-harness.md
+│       │   └── SKILL.md
+│       └── style-sampling/
+│           ├── references/
+│           │   └── remix.md
+│           └── SKILL.md
 ├── .github/
 │   └── workflows/
 │       ├── pomelli_sync.yml
@@ -532,6 +950,7 @@
 │   ├── CENTRALIZED_ASSET_VAULT_PIPELINE_PROTOCOL.md
 │   ├── RUNBOOK_HOTFIXES.md
 │   ├── ui-rules.md
+│   ├── VIDEO_PIPELINE_PROTOCOL.md
 │   └── 🛡️ THE BULLETPROOF UI DOCK PROTOCOL
 ├── notebooklm_export/
 │   ├── .agent_skills.txt
@@ -565,6 +984,184 @@
 │   │   └── sample_task.json
 │   ├── common/
 │   │   └── asset_resolver.mjs
+│   ├── hyperframes/
+│   │   ├── act01_pipeline/
+│   │   │   ├── .hyperframes/
+│   │   │   │   ├── artifacts/
+│   │   │   │   │   └── checks/
+│   │   │   │   │       ├── 18b5495f-4cd7-4dd0-9125-0c3f836db10a.json
+│   │   │   │   │       └── b21a02d4-1746-4e8a-82f3-765a196e162b.json
+│   │   │   │   ├── backup/
+│   │   │   │   │   ├── 2026-12-04T05-38-02-728Z-aW5kZXguaHRtbA
+│   │   │   │   │   ├── 2026-12-04T05-38-02-773Z-aW5kZXguaHRtbA
+│   │   │   │   │   ├── 2026-12-04T05-38-04-758Z-aW5kZXguaHRtbA
+│   │   │   │   │   ├── 2026-12-04T05-38-04-802Z-aW5kZXguaHRtbA
+│   │   │   │   │   ├── 2026-12-04T05-38-07-457Z-aW5kZXguaHRtbA
+│   │   │   │   │   ├── 2026-12-04T05-38-07-495Z-aW5kZXguaHRtbA
+│   │   │   │   │   ├── 2026-12-04T05-38-22-987Z-aW5kZXguaHRtbA
+│   │   │   │   │   ├── 2026-12-04T05-38-23-031Z-aW5kZXguaHRtbA
+│   │   │   │   │   ├── 2026-12-04T05-38-26-044Z-aW5kZXguaHRtbA
+│   │   │   │   │   ├── 2026-12-04T05-38-30-130Z-aW5kZXguaHRtbA
+│   │   │   │   │   ├── 2026-12-04T06-52-20-787Z-c2NlbmVzL3NjZW5lXzAxX3NsYW1faG9vay5odG1s
+│   │   │   │   │   ├── 2026-12-04T06-52-38-550Z-c2NlbmVzL3NjZW5lXzAxX3NsYW1faG9vay5odG1s
+│   │   │   │   │   ├── 2026-12-04T06-52-38-596Z-c2NlbmVzL3NjZW5lXzAxX3NsYW1faG9vay5odG1s
+│   │   │   │   │   ├── 2026-12-04T06-52-40-783Z-c2NlbmVzL3NjZW5lXzAxX3NsYW1faG9vay5odG1s
+│   │   │   │   │   ├── 2026-12-04T06-52-49-533Z-c2NlbmVzL3NjZW5lXzAxX3NsYW1faG9vay5odG1s
+│   │   │   │   │   ├── 2026-12-04T06-52-57-304Z-c2NlbmVzL3NjZW5lXzAxX3NsYW1faG9vay5odG1s
+│   │   │   │   │   ├── 2026-12-04T06-53-14-780Z-c2NlbmVzL3NjZW5lXzAxX3NsYW1faG9vay5odG1s
+│   │   │   │   │   └── 2026-12-04T06-53-38-924Z-c2NlbmVzL3NjZW5lXzAxX3NsYW1faG9vay5odG1s
+│   │   │   │   ├── preview/
+│   │   │   │   │   └── decb62e49eb9dc9870b9558350623531.html
+│   │   │   │   ├── video-state-lock/
+│   │   │   │   ├── history-id
+│   │   │   │   └── video-state.json
+│   │   │   ├── .thumbnails/
+│   │   │   │   ├── v5_bb7984e99b5c10ab_41a97e193b95deab_jpeg_source_index.html_1920x1080_1920x1080_1796362710132_0.00.jpg
+│   │   │   │   ├── v5_e37f86fbe8adf234_1a31a1fa16930b19_jpeg_source_index.html_1920x1080_1920x1080_1796360346124_0.00.jpg
+│   │   │   │   ├── v5_e7447dc02fd8fe03_d17d404ea3b3e3f4_jpeg_source_index.html_1920x1080_1920x1080_1796366983202_0.00.jpg
+│   │   │   │   ├── v5_v3_03fc3bb612f9af42_cde8fe553786ba33_jpeg_preview_index.html_1920x1080_240x135_1796362703032_1.75_deafb7b03cc22376_0.jpg
+│   │   │   │   ├── v5_v3_03fc3bb612f9af42_cde8fe553786ba33_jpeg_preview_index.html_1920x1080_240x135_1796362703032_3.00.jpg
+│   │   │   │   ├── v5_v3_062485b86c466623_7c1ec266f2e10442_jpeg_preview_index.html_1920x1080_240x135_1796362682775_1.50_a4cdf2d69de3a3be_0.jpg
+│   │   │   │   ├── v5_v3_062485b86c466623_7c1ec266f2e10442_jpeg_preview_index.html_1920x1080_240x135_1796362682775_1.50_c92c147335a77f7d_0.jpg
+│   │   │   │   ├── v5_v3_062485b86c466623_7c1ec266f2e10442_jpeg_preview_index.html_1920x1080_240x135_1796362682775_3.00.jpg
+│   │   │   │   ├── v5_v3_0f4ee0cd62be5439_3574123eb191c891_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367158597_1.49_542300dcc01cd49d_0.jpg
+│   │   │   │   ├── v5_v3_0f4ee0cd62be5439_3574123eb191c891_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367158597_2.52.jpg
+│   │   │   │   ├── v5_v3_0f4ee0cd62be5439_3574123eb191c891_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367158597_3.00.jpg
+│   │   │   │   ├── v5_v3_1162dccc4c03b5c0_8909d72be3be38e5_jpeg_preview_index.html_1920x1080_240x135_1796362706046_1.75_deafb7b03cc22376_0.jpg
+│   │   │   │   ├── v5_v3_1162dccc4c03b5c0_8909d72be3be38e5_jpeg_preview_index.html_1920x1080_240x135_1796362706046_3.00.jpg
+│   │   │   │   ├── v5_v3_1275e2a9d22a5aad_f69687af9678e597_jpeg_preview_index.html_1920x1080_240x135_1796362665768_1.50_a4cdf2d69de3a3be_0.jpg
+│   │   │   │   ├── v5_v3_1275e2a9d22a5aad_f69687af9678e597_jpeg_preview_index.html_1920x1080_240x135_1796362665768_1.50_c92c147335a77f7d_0.jpg
+│   │   │   │   ├── v5_v3_1275e2a9d22a5aad_f69687af9678e597_jpeg_preview_index.html_1920x1080_240x135_1796362665768_3.00.jpg
+│   │   │   │   ├── v5_v3_1dcb7eda72b6b055_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_0_1.49_542300dcc01cd49d_0.jpg
+│   │   │   │   ├── v5_v3_1dcb7eda72b6b055_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_0_2.52.jpg
+│   │   │   │   ├── v5_v3_2e0fc748cb5b6b82_0343e790e9d1cf94_jpeg_preview_index.html_1920x1080_240x135_1796362679410_1.50_a4cdf2d69de3a3be_0.jpg
+│   │   │   │   ├── v5_v3_2e0fc748cb5b6b82_0343e790e9d1cf94_jpeg_preview_index.html_1920x1080_240x135_1796362679410_1.50_c92c147335a77f7d_0.jpg
+│   │   │   │   ├── v5_v3_2e0fc748cb5b6b82_0343e790e9d1cf94_jpeg_preview_index.html_1920x1080_240x135_1796362679410_3.00.jpg
+│   │   │   │   ├── v5_v3_3f0dd5bd4861ab18_cf82e86169e2eb6d_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367218924_1.49_542300dcc01cd49d_0.jpg
+│   │   │   │   ├── v5_v3_3f0dd5bd4861ab18_cf82e86169e2eb6d_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367218924_2.52.jpg
+│   │   │   │   ├── v5_v3_3f0dd5bd4861ab18_cf82e86169e2eb6d_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367218924_3.00.jpg
+│   │   │   │   ├── v5_v3_503c513d15384fac_d17d404ea3b3e3f4_jpeg_preview_index.html_1920x1080_240x135_1796366983202_3.00.jpg
+│   │   │   │   ├── v5_v3_50b804f1394a8c33_396ca662edd9b668_jpeg_preview_index.html_1920x1080_240x135_1796362621383_3.00.jpg
+│   │   │   │   ├── v5_v3_50b804f1394a8c33_396ca662edd9b668_jpeg_preview_index.html_1920x1080_240x135_1796362621383_7.75_a4cdf2d69de3a3be_0.jpg
+│   │   │   │   ├── v5_v3_50b804f1394a8c33_396ca662edd9b668_jpeg_preview_index.html_1920x1080_240x135_1796362621383_7.75_c92c147335a77f7d_0.jpg
+│   │   │   │   ├── v5_v3_50b804f1394a8c33_396ca662edd9b668_jpeg_preview_index.html_1920x1080_240x135_1796362621383_7.75_deafb7b03cc22376_0.jpg
+│   │   │   │   ├── v5_v3_5365a2df4f64da0c_d17d404ea3b3e3f4_jpeg_preview_index.html_1920x1080_240x135_1796366983202_3.00.jpg
+│   │   │   │   ├── v5_v3_5a0780239c877f89_d17d404ea3b3e3f4_jpeg_preview_index.html_1920x1080_240x135_1796366983202_3.00.jpg
+│   │   │   │   ├── v5_v3_60a11fa3954b2057_96aeef77bd5c2e96_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367026218_1.50.jpg
+│   │   │   │   ├── v5_v3_60a11fa3954b2057_96aeef77bd5c2e96_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367026218_3.00.jpg
+│   │   │   │   ├── v5_v3_63f66e10c852d96b_9d7fc2f3c21ff922_jpeg_preview_index.html_1920x1080_240x135_1796362687496_1.50_a4cdf2d69de3a3be_0.jpg
+│   │   │   │   ├── v5_v3_63f66e10c852d96b_9d7fc2f3c21ff922_jpeg_preview_index.html_1920x1080_240x135_1796362687496_1.50_c92c147335a77f7d_0.jpg
+│   │   │   │   ├── v5_v3_63f66e10c852d96b_9d7fc2f3c21ff922_jpeg_preview_index.html_1920x1080_240x135_1796362687496_1.75_a4cdf2d69de3a3be_0.jpg
+│   │   │   │   ├── v5_v3_63f66e10c852d96b_9d7fc2f3c21ff922_jpeg_preview_index.html_1920x1080_240x135_1796362687496_1.75_c92c147335a77f7d_0.jpg
+│   │   │   │   ├── v5_v3_63f66e10c852d96b_9d7fc2f3c21ff922_jpeg_preview_index.html_1920x1080_240x135_1796362687496_1.75_deafb7b03cc22376_0.jpg
+│   │   │   │   ├── v5_v3_63f66e10c852d96b_9d7fc2f3c21ff922_jpeg_preview_index.html_1920x1080_240x135_1796362687496_3.00.jpg
+│   │   │   │   ├── v5_v3_711c554e2a3f04fc_9e0f805e5d2fb59e_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367169534_1.49_542300dcc01cd49d_0.jpg
+│   │   │   │   ├── v5_v3_711c554e2a3f04fc_9e0f805e5d2fb59e_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367169534_2.52.jpg
+│   │   │   │   ├── v5_v3_711c554e2a3f04fc_9e0f805e5d2fb59e_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367169534_3.00.jpg
+│   │   │   │   ├── v5_v3_711c554e2a3f04fc_9e0f805e5d2fb59e_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367182522_1.49_542300dcc01cd49d_0.jpg
+│   │   │   │   ├── v5_v3_711c554e2a3f04fc_9e0f805e5d2fb59e_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367182522_2.52.jpg
+│   │   │   │   ├── v5_v3_711c554e2a3f04fc_9e0f805e5d2fb59e_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367182522_3.00.jpg
+│   │   │   │   ├── v5_v3_7488441cc33c20ef_d17d404ea3b3e3f4_jpeg_preview_index.html_1920x1080_240x135_1796366983202_3.00.jpg
+│   │   │   │   ├── v5_v3_7cd761461c1b0f23_c4c3fc07c43a0abf_jpeg_preview_index.html_1920x1080_240x135_1796362610745_3.00.jpg
+│   │   │   │   ├── v5_v3_7cd761461c1b0f23_c4c3fc07c43a0abf_jpeg_preview_index.html_1920x1080_240x135_1796362610745_7.75_a4cdf2d69de3a3be_0.jpg
+│   │   │   │   ├── v5_v3_7cd761461c1b0f23_c4c3fc07c43a0abf_jpeg_preview_index.html_1920x1080_240x135_1796362610745_7.75_c92c147335a77f7d_0.jpg
+│   │   │   │   ├── v5_v3_7cd761461c1b0f23_c4c3fc07c43a0abf_jpeg_preview_index.html_1920x1080_240x135_1796362610745_7.75_deafb7b03cc22376_0.jpg
+│   │   │   │   ├── v5_v3_8dee9662e49cfb82_d7e203623760b5b2_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367194781_1.49_542300dcc01cd49d_0.jpg
+│   │   │   │   ├── v5_v3_8dee9662e49cfb82_d7e203623760b5b2_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367194781_2.52.jpg
+│   │   │   │   ├── v5_v3_8dee9662e49cfb82_d7e203623760b5b2_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367194781_3.00.jpg
+│   │   │   │   ├── v5_v3_9047fe4b8560839a_df9614e7ae8a955e_jpeg_preview_index.html_1920x1080_240x135_1796362637707_3.00.jpg
+│   │   │   │   ├── v5_v3_9047fe4b8560839a_df9614e7ae8a955e_jpeg_preview_index.html_1920x1080_240x135_1796362637707_7.75_a4cdf2d69de3a3be_0.jpg
+│   │   │   │   ├── v5_v3_9047fe4b8560839a_df9614e7ae8a955e_jpeg_preview_index.html_1920x1080_240x135_1796362637707_7.75_c92c147335a77f7d_0.jpg
+│   │   │   │   ├── v5_v3_908d335a85a5c596_0f41423d5704bcb9_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796366971302_3.00.jpg
+│   │   │   │   ├── v5_v3_9329ab7b6ad64726_0d438fe61020679b_jpeg_preview_index.html_1920x1080_240x135_1796362653662_1.50_a4cdf2d69de3a3be_0.jpg
+│   │   │   │   ├── v5_v3_9329ab7b6ad64726_0d438fe61020679b_jpeg_preview_index.html_1920x1080_240x135_1796362653662_1.50_c92c147335a77f7d_0.jpg
+│   │   │   │   ├── v5_v3_9329ab7b6ad64726_0d438fe61020679b_jpeg_preview_index.html_1920x1080_240x135_1796362653662_3.00.jpg
+│   │   │   │   ├── v5_v3_9329ab7b6ad64726_0d438fe61020679b_jpeg_preview_index.html_1920x1080_240x135_1796362653662_7.75_a4cdf2d69de3a3be_0.jpg
+│   │   │   │   ├── v5_v3_9329ab7b6ad64726_0d438fe61020679b_jpeg_preview_index.html_1920x1080_240x135_1796362653662_7.75_c92c147335a77f7d_0.jpg
+│   │   │   │   ├── v5_v3_9bf8bba6fd76125c_62650a4de5979a87_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367215578_1.49_542300dcc01cd49d_0.jpg
+│   │   │   │   ├── v5_v3_9bf8bba6fd76125c_62650a4de5979a87_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367215578_2.52.jpg
+│   │   │   │   ├── v5_v3_9bf8bba6fd76125c_62650a4de5979a87_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367215578_3.00.jpg
+│   │   │   │   ├── v5_v3_b68ff6b5976f13d6_277fb888a720cbff_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796367215580_3.00.jpg
+│   │   │   │   ├── v5_v3_b80692d24c9586b8_a26a2c608ac4303f_jpeg_preview_index.html_1920x1080_240x135_1796362634763_3.00.jpg
+│   │   │   │   ├── v5_v3_b80692d24c9586b8_a26a2c608ac4303f_jpeg_preview_index.html_1920x1080_240x135_1796362634763_7.75_a4cdf2d69de3a3be_0.jpg
+│   │   │   │   ├── v5_v3_b80692d24c9586b8_a26a2c608ac4303f_jpeg_preview_index.html_1920x1080_240x135_1796362634763_7.75_c92c147335a77f7d_0.jpg
+│   │   │   │   ├── v5_v3_b80692d24c9586b8_a26a2c608ac4303f_jpeg_preview_index.html_1920x1080_240x135_1796362640081_3.00.jpg
+│   │   │   │   ├── v5_v3_b80692d24c9586b8_a26a2c608ac4303f_jpeg_preview_index.html_1920x1080_240x135_1796362640081_7.75_a4cdf2d69de3a3be_0.jpg
+│   │   │   │   ├── v5_v3_b80692d24c9586b8_a26a2c608ac4303f_jpeg_preview_index.html_1920x1080_240x135_1796362640081_7.75_c92c147335a77f7d_0.jpg
+│   │   │   │   ├── v5_v3_bb7984e99b5c10ab_41a97e193b95deab_jpeg_preview_index.html_1920x1080_240x135_1796362710132_1.75_026bccfe44bc8c39_0.jpg
+│   │   │   │   ├── v5_v3_bb7984e99b5c10ab_41a97e193b95deab_jpeg_preview_index.html_1920x1080_240x135_1796362710132_1.75_410bf3674d53b0a2_0.jpg
+│   │   │   │   ├── v5_v3_bb7984e99b5c10ab_41a97e193b95deab_jpeg_preview_index.html_1920x1080_240x135_1796362710132_1.75_7fd6c860a39d1b0e_0.jpg
+│   │   │   │   ├── v5_v3_bb7984e99b5c10ab_41a97e193b95deab_jpeg_preview_index.html_1920x1080_240x135_1796362710132_1.75_8dbab767fcc610b3_0.jpg
+│   │   │   │   ├── v5_v3_bb7984e99b5c10ab_41a97e193b95deab_jpeg_preview_index.html_1920x1080_240x135_1796362710132_1.75_a4cdf2d69de3a3be_0.jpg
+│   │   │   │   ├── v5_v3_bb7984e99b5c10ab_41a97e193b95deab_jpeg_preview_index.html_1920x1080_240x135_1796362710132_1.75_c92c147335a77f7d_0.jpg
+│   │   │   │   ├── v5_v3_bb7984e99b5c10ab_41a97e193b95deab_jpeg_preview_index.html_1920x1080_240x135_1796362710132_1.75_deafb7b03cc22376_0.jpg
+│   │   │   │   ├── v5_v3_bb7984e99b5c10ab_41a97e193b95deab_jpeg_preview_index.html_1920x1080_240x135_1796362710132_1.75_ebab8a151ce301c1_0.jpg
+│   │   │   │   ├── v5_v3_bb7984e99b5c10ab_41a97e193b95deab_jpeg_preview_index.html_1920x1080_240x135_1796362710132_2.84.jpg
+│   │   │   │   ├── v5_v3_bb7984e99b5c10ab_41a97e193b95deab_jpeg_preview_index.html_1920x1080_240x135_1796362710132_3.00.jpg
+│   │   │   │   ├── v5_v3_bda96cbedfffc8af_a8c812619ff0bfc5_jpeg_preview_index.html_1920x1080_240x135_1796362684804_1.50_deafb7b03cc22376_0.jpg
+│   │   │   │   ├── v5_v3_bda96cbedfffc8af_a8c812619ff0bfc5_jpeg_preview_index.html_1920x1080_240x135_1796362684804_3.00.jpg
+│   │   │   │   ├── v5_v3_bec2bbd6d77a7389_053864528bf62b01_jpeg_preview_index.html_1920x1080_240x135_1796362668503_1.50_a4cdf2d69de3a3be_0.jpg
+│   │   │   │   ├── v5_v3_bec2bbd6d77a7389_053864528bf62b01_jpeg_preview_index.html_1920x1080_240x135_1796362668503_1.50_c92c147335a77f7d_0.jpg
+│   │   │   │   ├── v5_v3_bec2bbd6d77a7389_053864528bf62b01_jpeg_preview_index.html_1920x1080_240x135_1796362668503_3.00.jpg
+│   │   │   │   ├── v5_v3_c5331581dbf2ddd3_e242e56167563c36_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367140789_1.49_3151e4a2018b7d30_0.jpg
+│   │   │   │   ├── v5_v3_c5331581dbf2ddd3_e242e56167563c36_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367140789_1.49_542300dcc01cd49d_0.jpg
+│   │   │   │   ├── v5_v3_c5331581dbf2ddd3_e242e56167563c36_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367140789_1.50.jpg
+│   │   │   │   ├── v5_v3_c5331581dbf2ddd3_e242e56167563c36_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367140789_2.52.jpg
+│   │   │   │   ├── v5_v3_c5331581dbf2ddd3_e242e56167563c36_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367140789_3.00.jpg
+│   │   │   │   ├── v5_v3_d1ce1d67462cc5c6_248b3621e21e4238_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367177305_1.49_542300dcc01cd49d_0.jpg
+│   │   │   │   ├── v5_v3_d1ce1d67462cc5c6_248b3621e21e4238_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367177305_2.52.jpg
+│   │   │   │   ├── v5_v3_d1ce1d67462cc5c6_248b3621e21e4238_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367177305_3.00.jpg
+│   │   │   │   ├── v5_v3_d585d5228251fa44_477af44a46c23f91_jpeg_preview_index.html_1920x1080_240x135_1796362644959_3.00.jpg
+│   │   │   │   ├── v5_v3_d585d5228251fa44_477af44a46c23f91_jpeg_preview_index.html_1920x1080_240x135_1796362644959_7.75_a4cdf2d69de3a3be_0.jpg
+│   │   │   │   ├── v5_v3_d585d5228251fa44_477af44a46c23f91_jpeg_preview_index.html_1920x1080_240x135_1796362644959_7.75_c92c147335a77f7d_0.jpg
+│   │   │   │   ├── v5_v3_d585d5228251fa44_477af44a46c23f91_jpeg_preview_index.html_1920x1080_240x135_1796362644959_7.75_deafb7b03cc22376_0.jpg
+│   │   │   │   ├── v5_v3_dabf68ed2e510c88_95a8097f52c94649_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796367027571_3.00.jpg
+│   │   │   │   ├── v5_v3_df09efd5b92079c8_d17d404ea3b3e3f4_jpeg_preview_index.html_1920x1080_240x135_1796366983202_3.00.jpg
+│   │   │   │   ├── v5_v3_e37f86fbe8adf234_1a31a1fa16930b19_jpeg_preview_index.html_1920x1080_240x135_1796360346124_3.00.jpg
+│   │   │   │   ├── v5_v3_e37f86fbe8adf234_1a31a1fa16930b19_jpeg_preview_index.html_1920x1080_240x135_1796360346124_7.75_026bccfe44bc8c39_0.jpg
+│   │   │   │   ├── v5_v3_e37f86fbe8adf234_1a31a1fa16930b19_jpeg_preview_index.html_1920x1080_240x135_1796360346124_7.75_17f5aef13e29134f_0.jpg
+│   │   │   │   ├── v5_v3_e37f86fbe8adf234_1a31a1fa16930b19_jpeg_preview_index.html_1920x1080_240x135_1796360346124_7.75_410bf3674d53b0a2_0.jpg
+│   │   │   │   ├── v5_v3_e37f86fbe8adf234_1a31a1fa16930b19_jpeg_preview_index.html_1920x1080_240x135_1796360346124_7.75_7fd6c860a39d1b0e_0.jpg
+│   │   │   │   ├── v5_v3_e37f86fbe8adf234_1a31a1fa16930b19_jpeg_preview_index.html_1920x1080_240x135_1796360346124_7.75_8e78f15f14953661_0.jpg
+│   │   │   │   ├── v5_v3_e37f86fbe8adf234_1a31a1fa16930b19_jpeg_preview_index.html_1920x1080_240x135_1796360346124_7.75_a4cdf2d69de3a3be_0.jpg
+│   │   │   │   ├── v5_v3_e37f86fbe8adf234_1a31a1fa16930b19_jpeg_preview_index.html_1920x1080_240x135_1796360346124_7.75_c92c147335a77f7d_0.jpg
+│   │   │   │   ├── v5_v3_e37f86fbe8adf234_1a31a1fa16930b19_jpeg_preview_index.html_1920x1080_240x135_1796360346124_7.75_deafb7b03cc22376_0.jpg
+│   │   │   │   ├── v5_v3_e37f86fbe8adf234_1a31a1fa16930b19_jpeg_preview_index.html_1920x1080_240x135_1796360346124_7.75_ebab8a151ce301c1_0.jpg
+│   │   │   │   ├── v5_v3_e37f86fbe8adf234_1a31a1fa16930b19_jpeg_preview_index.html_1920x1080_240x135_1796360346124_8.29.jpg
+│   │   │   │   ├── v5_v3_e7447dc02fd8fe03_d17d404ea3b3e3f4_jpeg_preview_index.html_1920x1080_240x135_1796366983202_3.00.jpg
+│   │   │   │   ├── v5_v3_eb5b577cf342c21b_d17d404ea3b3e3f4_jpeg_preview_index.html_1920x1080_240x135_1796366983202_3.00.jpg
+│   │   │   │   ├── v5_v3_f41132ca69f4b0bf_d17d404ea3b3e3f4_jpeg_preview_index.html_1920x1080_240x135_1796366983202_3.00.jpg
+│   │   │   │   ├── v5_v3_f504589bb3e53a56_fa52e01dd80aff78_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367160784_1.49_542300dcc01cd49d_0.jpg
+│   │   │   │   ├── v5_v3_f504589bb3e53a56_fa52e01dd80aff78_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367160784_2.52.jpg
+│   │   │   │   ├── v5_v3_f504589bb3e53a56_fa52e01dd80aff78_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367160784_3.00.jpg
+│   │   │   │   ├── v5_v3_f736f26355c25310_d17d404ea3b3e3f4_jpeg_preview_index.html_1920x1080_240x135_1796366983202_3.00.jpg
+│   │   │   │   ├── v5_v3_f7d8976df0445308_f2275cbce448504a_jpeg_preview_index.html_1920x1080_240x135_1796362650663_3.00.jpg
+│   │   │   │   ├── v5_v3_f7d8976df0445308_f2275cbce448504a_jpeg_preview_index.html_1920x1080_240x135_1796362650663_7.75_a4cdf2d69de3a3be_0.jpg
+│   │   │   │   ├── v5_v3_f7d8976df0445308_f2275cbce448504a_jpeg_preview_index.html_1920x1080_240x135_1796362650663_7.75_c92c147335a77f7d_0.jpg
+│   │   │   │   ├── v5_v3_f9c7c0e2be7f29df_c756e5f2f6bdb46c_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367192045_1.49_542300dcc01cd49d_0.jpg
+│   │   │   │   ├── v5_v3_f9c7c0e2be7f29df_c756e5f2f6bdb46c_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367192045_2.52.jpg
+│   │   │   │   ├── v5_v3_f9c7c0e2be7f29df_c756e5f2f6bdb46c_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367192045_3.00.jpg
+│   │   │   │   ├── v5_v3_f9c7c0e2be7f29df_c756e5f2f6bdb46c_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367211215_2.52.jpg
+│   │   │   │   └── v5_v3_fffda2a3c6178064_d17d404ea3b3e3f4_jpeg_preview_index.html_1920x1080_240x135_1796366983202_3.00.jpg
+│   │   │   ├── assets/
+│   │   │   │   ├── products/
+│   │   │   │   │   ├── puffy_cloud_45deg_clean.png
+│   │   │   │   │   ├── puffy_cloud_45deg_dirty.png
+│   │   │   │   │   ├── puffy_lux_45deg_clean.png
+│   │   │   │   │   ├── puffy_lux_45deg_dirty.png
+│   │   │   │   │   ├── puffy_royal_45deg_clean.png
+│   │   │   │   │   └── puffy_royal_45deg_dirty.png
+│   │   │   │   └── lego_spatial_tuner.js
+│   │   │   ├── scenes/
+│   │   │   ├── config.js
+│   │   │   └── index.html
+│   │   └── templates/
+│   │       ├── .hyperframes/
+│   │       │   └── preview/
+│   │       │       └── 5cc62aaca64db276e67a2d2c65440c15.html
+│   │       ├── base_parametric_stage.html
+│   │       ├── index.html
+│   │       └── lego_spatial_tuner.js
 │   ├── n8n/
 │   │   └── .gitkeep
 │   └── remotion/
@@ -1042,6 +1639,7 @@
 ├── package-lock.json
 ├── package.json
 ├── README.md
+├── skills-lock.json
 ├── STATE.json
 ├── TREE.txt
 ├── tsconfig.json

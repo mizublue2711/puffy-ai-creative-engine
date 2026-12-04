@@ -1,21 +1,22 @@
 {
   "schema_version": "1.0.0",
   "project_name": "puffy-ai-creative-engine",
-  "last_updated": "2026-12-03T19:19:00+07:00",
+  "last_updated": "2026-12-04T14:50:00+07:00",
   "active_task": {
-    "task_id": "TASK-UI-POLISH-04",
-    "description": "Consolidate bottom dock and localize UI to English",
+    "task_id": "ACT_01_REFACTOR_MODULAR_HYPERFRAMES_AND_TOKEN_MINIMAL_QA",
+    "description": "Modularize Act 01 HyperFrames pipeline (15.5s / 465f @ 30fps) with config.json, 3 isolated <template> scenes, Lego Spatial Tuner, and two-tier JSON QA",
     "lead_orchestrator": "NotebookLM",
     "assigned_worker": "An (Antigravity)",
-    "current_phase": "Phase 2: Validation & Gating",
-    "status": "IN_PROGRESS",
+    "current_phase": "Human Review Gate (Preview on :3002)",
+    "status": "READY_FOR_REVIEW",
     "pending_approvals": [
-      "Confirm Zero Non-ASCII strings outside translations.ts",
-      "Verify clean build exit code 0"
+      "Human director visual review on http://localhost:3002/#project/act01_pipeline",
+      "Final MP4 render approval"
     ],
     "completed_milestones": [
-      "Phase 1: Streamline top-left badge and eliminate duplicated pills",
-      "Phase 2: Setup lightweight i18n translations dictionary"
+      "INFRA_STEP_0: Patched AGENT.md (Sections 4 & 5), created VIDEO_PIPELINE_PROTOCOL.md, installed 9 HyperFrames skills, scaffolded Lego Spatial Tuner & base_parametric_stage.html",
+      "ACT_01_REFACTOR: Extracted config.json + config.js, decomposed into scene_01_slam_hook.html (3.0s), scene_02_pipeline_flow.html (6.67s), scene_03_lux_anomaly.html (5.83s), and master index.html (15.5s)",
+      "QA: Tier 1 lint --json (0 errors, 0 warnings) & Tier 2 check --json (0 layout/runtime/audio errors)"
     ]
   },
   "lockdown_registry": {
