@@ -1332,6 +1332,7 @@
 │       │   └── Root.tsx
 │       ├── .capital-lock.json
 │       ├── .gitkeep
+│       ├── out_meadow_pan.png
 │       ├── out_seam_frame465.png
 │       ├── package-lock.json
 │       ├── package.json

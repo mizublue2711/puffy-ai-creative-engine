@@ -1,6 +1,7 @@
 import React from "react";
 import {
   AbsoluteFill,
+  Easing,
   Img,
   Sequence,
   Video,
@@ -11,10 +12,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import act1Manifest from "../config/act1_manifest.json";
-import {
-  DustField,
-  computeMeadowSurfaceSkimCamera,
-} from "../components";
+import { DustField } from "../components";
 
 export interface Act01WoolMeadowStageProps {
   /** Camera choreography mode (default: 'surface_skim' 5-beat sequence) */
@@ -94,20 +92,20 @@ const CORNER_BRACKET_BASE: React.CSSProperties = {
   pointerEvents: "none",
 };
 
+const SCENE_DURATION_FRAMES = act1Manifest.durationInFrames; // 300 frames (10.0s @ 30fps)
+const BEAT5_HANDOFF_START = 180; // 4.0s (120f) 360° tour from f180..300
+const BEAT5_CROSSFADE_FRAMES = 15;
+
 /**
  * Act01WoolMeadowStage
  * 4-Tier Equidistant Frosted Glass Slate Architecture (1200x750, Z: 0 / 70 / 140 / 210px)
- * driven by the deterministic 5-Beat Choreography solver.
+ * with monotonic slow-motion push-in, subtle left pan, and 4.0s 360° tour handoff.
  */
-export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = ({
-  cameraMode = "surface_skim",
-}) => {
+export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const isSkim = cameraMode === "surface_skim";
-  const skimCam = isSkim ? computeMeadowSurfaceSkimCamera(frame, fps) : null;
+  const { fps } = useVideoConfig();
 
-  // Typewriter title reveal in Beat 1 -> Beat 2
+  // Typewriter title reveal in opening beat
   const typedCharCount = Math.floor(
     interpolate(frame, [4, 46], [0, TITLE_TEXT.length], {
       extrapolateLeft: "clamp",
@@ -116,96 +114,66 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = ({
   );
   const typedTitle = TITLE_TEXT.slice(0, typedCharCount);
   const cursorVisible = frame < 60 && Math.floor(frame / 6) % 2 === 0;
-  const headerOpacity = isSkim
-    ? interpolate(frame, [0, 10, 255, 275], [0, 1, 1, 0], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-      })
-    : interpolate(frame, [0, 10, 210, 228], [0, 1, 1, 0], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-      });
-
-  // Classic mode fallback springs
-  const explodeSpring =
-    frame >= 60
-      ? spring({
-          frame: frame - 60,
-          fps,
-          config: { damping: 18, mass: 1.2 },
-        })
-      : 0;
-  const collapseSpring =
-    frame >= 210
-      ? spring({
-          frame: frame - 210,
-          fps,
-          config: { damping: 15, stiffness: 120, mass: 1.0 },
-        })
-      : 0;
-
-  const stageFactor = skimCam
-    ? skimCam.stageFactor
-    : Math.max(0, explodeSpring - collapseSpring);
-
-  const rotateX = skimCam
-    ? skimCam.rotateX
-    : stageFactor * act1Manifest.cameraTilt.rotateX;
-  const rotateZ = skimCam
-    ? skimCam.rotateZ
-    : stageFactor * act1Manifest.cameraTilt.rotateZ;
-  const driftY = interpolate(frame, [60, 210], [0, 8], {
+  const headerOpacity = interpolate(frame, [0, 10, 165, 185], [0, 1, 1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const rotateY = skimCam ? skimCam.rotateY : stageFactor * driftY;
-  const stageScale = skimCam ? skimCam.stageScale : 1 - stageFactor * 0.2;
-  const stageTranslateX = skimCam ? skimCam.translateX : 0;
-  const stageTranslateY = skimCam ? skimCam.translateY : 0;
 
-  // Equidistant 70px Z-offsets across the 4 Frosted Glass Slates (0px in Beat 1 & Beat 4+)
+  // One-way Z-layer depth separation (monotonic 0 -> 1, zero snapback or oscillation)
+  const depthFactor =
+    frame >= 18
+      ? spring({
+          frame: frame - 18,
+          fps,
+          config: { damping: 22, stiffness: 90, mass: 1.1 },
+        })
+      : 0;
+
+  // Monotonic Kinematics: Slow-motion push-in + subtle single-direction left pan
+  const cameraScale = interpolate(frame, [0, SCENE_DURATION_FRAMES], [1.0, 1.15], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
+  const cameraRotateY = interpolate(frame, [0, SCENE_DURATION_FRAMES], [0, -3.0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.inOut(Easing.quad),
+  });
+  const cameraTranslateX = interpolate(frame, [0, SCENE_DURATION_FRAMES], [0, -35], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  // Equidistant 70px Z-offsets across the 4 Frosted Glass Slates for 3D parallax
   const zTier1 = 0;
-  const zTier2 = 70 * stageFactor;
-  const zTier3 = 140 * stageFactor;
-  const zTier4 = 210 * stageFactor;
+  const zTier2 = 70 * depthFactor;
+  const zTier3 = 140 * depthFactor;
+  const zTier4 = 210 * depthFactor;
 
-  // Subtle sine floating on Tier 3 Mattress (active only when exploded)
-  const mattressFloatY =
-    stageFactor * Math.sin(((frame - 74) / 75) * Math.PI * 2) * 10;
-
-  // Specular reflection sweep across glass panes during Beat 3 surface skim (115..225)
-  const specularOffsetPct = interpolate(frame, [115, 225], [22, 78], {
+  // Monotonic specular reflection sweep across glass panes
+  const specularOffsetPct = interpolate(frame, [0, SCENE_DURATION_FRAMES], [22, 78], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  // Tier 4 HUD & Dock visibility
+  // Tier 4 HUD & Dock visibility (fades cleanly into Beat 5 360° tour)
   const hudOpacity = interpolate(
     frame,
-    [0, 12, 265, 280],
+    [0, 12, 165, 185],
     [0.92, 1, 1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
+  const dockOpacity = hudOpacity;
 
-  // Beat 3 UI Dock deconfliction: fade to 0.15 during surface skim (115-225) so mattress is 100% unobstructed
-  const dockSkimFactor = isSkim
-    ? interpolate(frame, [110, 122, 215, 228], [0, 1, 1, 0], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-      })
-    : 0;
-  const dockOpacity = hudOpacity * interpolate(dockSkimFactor, [0, 1], [1, 0.15]);
-
-  // Beat 5 (280-345): Crossfade to 360° cinematic WebM tour
-  const handoffStart = isSkim ? 280 : act1Manifest.handoffFrame;
-  const videoOpacity = skimCam
-    ? skimCam.videoOpacity
-    : interpolate(
-        frame,
-        [handoffStart, handoffStart + 6],
-        [0, 1],
-        { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-      );
+  // Beat 5 (f180..300, 120f = 4.0s): 15-frame crossfade to 360° cinematic WebM tour
+  const handoffStart = BEAT5_HANDOFF_START;
+  const videoOpacity = interpolate(
+    frame,
+    [handoffStart, handoffStart + BEAT5_CROSSFADE_FRAMES],
+    [0, 1],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+  );
   const stageOpacity = 1 - videoOpacity;
 
   return (
@@ -243,7 +211,8 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = ({
             width: 1920,
             height: 1080,
             transformStyle: "preserve-3d",
-            transform: `translate3d(${stageTranslateX.toFixed(1)}px, ${stageTranslateY.toFixed(1)}px, 0px) scale(${stageScale.toFixed(4)}) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) rotateZ(${rotateZ.toFixed(2)}deg)`,
+            transformOrigin: "center center",
+            transform: `scale(${cameraScale.toFixed(4)}) rotateY(${cameraRotateY.toFixed(2)}deg) translateX(${cameraTranslateX.toFixed(1)}px)`,
           }}
         >
           {/* TIER 1 (Z = 0px): THE_WIREFRAME_BASE_SCREEN */}
@@ -366,12 +335,11 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = ({
                 filter: "blur(12px)",
               }}
             />
-            {/* Floating Puffy Royal Mattress Cutout */}
+            {/* Puffy Royal Mattress Cutout (static anchor, zero oscillation) */}
             <div
               style={{
                 position: "absolute",
                 inset: 0,
-                transform: `translateY(${mattressFloatY.toFixed(2)}px)`,
               }}
             >
               <Img
@@ -429,7 +397,7 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = ({
               count={24}
               tint="#FFFFFF"
               spread={0.25}
-              progress={frame / durationInFrames}
+              progress={Math.min(1, frame / SCENE_DURATION_FRAMES)}
             />
 
             {/* Top Perimeter Frosted Glass Header Bar (keeps center 100% clear over mattress) */}
@@ -591,9 +559,9 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = ({
         </div>
       </div>
 
-      {/* Beat 5 (280-345): Smooth Crossfade to 360° Cinematic Tour */}
+      {/* Beat 5 (f180..300, 120f = 4.0s): Smooth Crossfade to 360° Cinematic Tour */}
       {frame >= handoffStart && (
-        <Sequence from={handoffStart} durationInFrames={durationInFrames - handoffStart}>
+        <Sequence from={handoffStart} durationInFrames={SCENE_DURATION_FRAMES - handoffStart}>
           <AbsoluteFill style={{ opacity: videoOpacity }}>
             <Video
               src={staticFile(act1Manifest.cinematicTourSource)}

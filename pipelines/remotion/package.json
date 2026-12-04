@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "start": "remotion studio src/index.ts",
     "dev": "remotion studio src/index.ts",
     "build": "tsc --noEmit",
     "render:hero": "remotion render src/index.ts PuffyHeroVideo out/puffy-hero-16x9.mp4 --props=./sample_props.json"
