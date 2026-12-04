@@ -4,11 +4,11 @@
   "resolution": "1920x1080",
   "fps": 30,
   "durationSec": 8,
-  "generatedAt": "2026-12-04T17:58:18.500Z",
+  "generatedAt": "2026-12-04T18:14:24.877Z",
   "shots": [
     {
       "id": "shot01_classic_japandi_cloud",
-      "file": "shot01_classic_japandi_cloud.webm",
+      "file": "shot01_classic_japandi_cloud.mp4",
       "room": "classic",
       "style": "japandi",
       "registryStyle": "japandi",
@@ -19,13 +19,13 @@
       "fps": 30,
       "frames": 240,
       "durationSec": 8,
-      "bytes": 7567244,
-      "codec": "vp9",
+      "bytes": 13850407,
+      "codec": "h264",
       "cameraTrajectory": "BEDROOM_SPLINE -> BEDROOM_TARGET"
     },
     {
       "id": "shot02_modern_nordic_lux",
-      "file": "shot02_modern_nordic_lux.webm",
+      "file": "shot02_modern_nordic_lux.mp4",
       "room": "modern",
       "style": "nordic",
       "registryStyle": "nordic-coastal",
@@ -36,13 +36,13 @@
       "fps": 30,
       "frames": 240,
       "durationSec": 8,
-      "bytes": 7862093,
-      "codec": "vp9",
+      "bytes": 16047925,
+      "codec": "h264",
       "cameraTrajectory": "BEDROOM_SPLINE -> BEDROOM_TARGET"
     },
     {
       "id": "shot03_classic_midcentury_royal",
-      "file": "shot03_classic_midcentury_royal.webm",
+      "file": "shot03_classic_midcentury_royal.mp4",
       "room": "classic",
       "style": "mid_century",
       "registryStyle": "mid-century",
@@ -53,13 +53,13 @@
       "fps": 30,
       "frames": 240,
       "durationSec": 8,
-      "bytes": 7776498,
-      "codec": "vp9",
+      "bytes": 14929345,
+      "codec": "h264",
       "cameraTrajectory": "BEDROOM_SPLINE -> BEDROOM_TARGET"
     },
     {
       "id": "shot04_modern_urban_cloud",
-      "file": "shot04_modern_urban_cloud.webm",
+      "file": "shot04_modern_urban_cloud.mp4",
       "room": "modern",
       "style": "urban_loft",
       "registryStyle": "urban-loft",
@@ -70,13 +70,13 @@
       "fps": 30,
       "frames": 240,
       "durationSec": 8,
-      "bytes": 7779120,
-      "codec": "vp9",
+      "bytes": 14973200,
+      "codec": "h264",
       "cameraTrajectory": "BEDROOM_SPLINE -> BEDROOM_TARGET"
     },
     {
       "id": "shot05_classic_nordic_lux",
-      "file": "shot05_classic_nordic_lux.webm",
+      "file": "shot05_classic_nordic_lux.mp4",
       "room": "classic",
       "style": "nordic",
       "registryStyle": "nordic-coastal",
@@ -87,13 +87,13 @@
       "fps": 30,
       "frames": 240,
       "durationSec": 8,
-      "bytes": 7597451,
-      "codec": "vp9",
+      "bytes": 14140891,
+      "codec": "h264",
       "cameraTrajectory": "BEDROOM_SPLINE -> BEDROOM_TARGET"
     },
     {
       "id": "shot06_modern_japandi_royal",
-      "file": "shot06_modern_japandi_royal.webm",
+      "file": "shot06_modern_japandi_royal.mp4",
       "room": "modern",
       "style": "japandi",
       "registryStyle": "japandi",
@@ -104,13 +104,13 @@
       "fps": 30,
       "frames": 240,
       "durationSec": 8,
-      "bytes": 7773480,
-      "codec": "vp9",
+      "bytes": 16594568,
+      "codec": "h264",
       "cameraTrajectory": "BEDROOM_SPLINE -> BEDROOM_TARGET"
     },
     {
       "id": "shot07_classic_urban_lux",
-      "file": "shot07_classic_urban_lux.webm",
+      "file": "shot07_classic_urban_lux.mp4",
       "room": "classic",
       "style": "urban_loft",
       "registryStyle": "urban-loft",
@@ -121,13 +121,13 @@
       "fps": 30,
       "frames": 240,
       "durationSec": 8,
-      "bytes": 7541788,
-      "codec": "vp9",
+      "bytes": 13862516,
+      "codec": "h264",
       "cameraTrajectory": "BEDROOM_SPLINE -> BEDROOM_TARGET"
     },
     {
       "id": "shot08_hero_classic_japandi_royal",
-      "file": "shot08_hero_classic_japandi_royal.webm",
+      "file": "shot08_hero_classic_japandi_royal.mp4",
       "room": "classic",
       "style": "japandi",
       "registryStyle": "japandi",
@@ -138,8 +138,8 @@
       "fps": 30,
       "frames": 240,
       "durationSec": 8,
-      "bytes": 7645243,
-      "codec": "vp9",
+      "bytes": 14709966,
+      "codec": "h264",
       "cameraTrajectory": "BEDROOM_SPLINE -> BEDROOM_TARGET"
     }
   ]

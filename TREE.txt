@@ -1293,14 +1293,14 @@
 │       │       │   └── puffy_cloud_logo.svg
 │       │       └── act2/
 │       │           ├── act2_manifest.json
-│       │           ├── shot01_classic_japandi_cloud.webm
-│       │           ├── shot02_modern_nordic_lux.webm
-│       │           ├── shot03_classic_midcentury_royal.webm
-│       │           ├── shot04_modern_urban_cloud.webm
-│       │           ├── shot05_classic_nordic_lux.webm
-│       │           ├── shot06_modern_japandi_royal.webm
-│       │           ├── shot07_classic_urban_lux.webm
-│       │           └── shot08_hero_classic_japandi_royal.webm
+│       │           ├── shot01_classic_japandi_cloud.mp4
+│       │           ├── shot02_modern_nordic_lux.mp4
+│       │           ├── shot03_classic_midcentury_royal.mp4
+│       │           ├── shot04_modern_urban_cloud.mp4
+│       │           ├── shot05_classic_nordic_lux.mp4
+│       │           ├── shot06_modern_japandi_royal.mp4
+│       │           ├── shot07_classic_urban_lux.mp4
+│       │           └── shot08_hero_classic_japandi_royal.mp4
 │       ├── src/
 │       │   ├── components/
 │       │   │   ├── motion/

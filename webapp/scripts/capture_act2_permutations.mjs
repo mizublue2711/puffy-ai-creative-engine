@@ -76,14 +76,21 @@ function spawnFfmpegEncoder(outPath) {
     '-vcodec', 'mjpeg',
     '-framerate', String(FPS),
     '-i', '-',
-    '-c:v', 'libvpx-vp9',
+    '-vf', 'scale=in_range=pc:out_range=tv,format=yuv420p',
+    '-c:v', 'libx264',
+    '-profile:v', 'high',
+    '-level', '4.1',
+    '-preset', 'fast',
+    '-crf', '16',
     '-pix_fmt', 'yuv420p',
-    '-g', '30',
-    '-keyint_min', '30',
-    '-b:v', '8M',
-    '-crf', '18',
-    '-deadline', 'good',
-    '-cpu-used', '2',
+    '-color_range', 'tv',
+    '-colorspace', 'bt709',
+    '-color_primaries', 'bt709',
+    '-color_trc', 'bt709',
+    '-g', '15',
+    '-keyint_min', '15',
+    '-sc_threshold', '0',
+    '-movflags', '+faststart',
     '-an',
     outPath,
   ];
@@ -219,7 +226,7 @@ async function main() {
         throw new Error(`Unknown style "${shot.style}" in shot "${shot.id}"`);
       }
 
-      const outFilename = `${shot.id}.webm`;
+      const outFilename = `${shot.id}.mp4`;
       const outPath = path.join(OUT_DIR, outFilename);
       console.log(`\n[capture_act2] (${i + 1}/${MANIFEST.length}) Preparing ${shot.id} (${shot.room} / ${registryStyle} / ${shot.bedFrame} / ${shot.mattress})...`);
 
