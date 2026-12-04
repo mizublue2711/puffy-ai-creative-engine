@@ -130,12 +130,7 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
     },
   );
 
-  // Immediate one-way Z-layer opening lift (f0+) + Phase 2 mechanical Snap-to-Plane collapse (f180..240)
-  const depthOpen = spring({
-    frame,
-    fps,
-    config: { damping: 22, stiffness: 90, mass: 1.1 },
-  });
+  // Phase 2 mechanical Snap-to-Plane Z-collapse (f180..240 -> 1.0..0.0)
   const zDispersion = interpolate(
     frame,
     [PHASE2_SNAP_START, PHASE2_SNAP_END],
@@ -146,7 +141,6 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
       extrapolateRight: "clamp",
     },
   );
-  const depthFactor = depthOpen * zDispersion;
 
   // Phase 1 (f0..180) inertia entry push-in & pan -> Phase 2 (f180..240) centered Snap-to-Plane
   const snapProgress = interpolate(
@@ -229,11 +223,32 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
     extrapolateRight: "clamp",
   });
 
-  // Equidistant 70px Z-offsets across the 4 Frosted Glass Slates (collapse to 0px at f300)
+  // Staggered Spring Z-offsets across the 4 Frosted Glass Slates (f0 / f8 / f20 / f32), collapsing to 0px in Phase 2
   const zTier1 = 0;
-  const zTier2 = 70 * depthFactor;
-  const zTier3 = 140 * depthFactor;
-  const zTier4 = 210 * depthFactor;
+  const zTier2 =
+    (frame >= 8
+      ? spring({
+          frame: Math.max(0, frame - 8),
+          fps,
+          config: { damping: 14, mass: 0.8, stiffness: 120 },
+        }) * 70
+      : 0) * zDispersion;
+  const zTier3 =
+    (frame >= 20
+      ? spring({
+          frame: Math.max(0, frame - 20),
+          fps,
+          config: { damping: 12, mass: 0.9, stiffness: 110 },
+        }) * 160
+      : 0) * zDispersion;
+  const zTier4 =
+    (frame >= 32
+      ? spring({
+          frame: Math.max(0, frame - 32),
+          fps,
+          config: { damping: 13, mass: 0.7, stiffness: 130 },
+        }) * 240
+      : 0) * zDispersion;
 
   // Monotonic specular reflection sweep across glass panes
   const specularOffsetPct = interpolate(frame, [0, PHASE2_SNAP_END], [22, 78], {
