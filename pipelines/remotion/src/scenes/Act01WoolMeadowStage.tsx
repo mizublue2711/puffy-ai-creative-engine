@@ -129,21 +129,28 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
         })
       : 0;
 
-  // Monotonic Kinematics: Slow-motion push-in + subtle single-direction left pan
-  const cameraScale = interpolate(frame, [0, SCENE_DURATION_FRAMES], [1.0, 1.15], {
+  // Monotonic Kinematics (f0..180): Slow-motion push-in + subtle left pan on 2.5D Oblique Stage Rig
+  const scale = interpolate(frame, [0, BEAT5_HANDOFF_START], [1.0, 1.18], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   });
-  const cameraRotateY = interpolate(frame, [0, SCENE_DURATION_FRAMES], [0, -3.0], {
+  const panX = interpolate(frame, [0, BEAT5_HANDOFF_START], [0, -45], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.quad),
   });
-  const cameraTranslateX = interpolate(frame, [0, SCENE_DURATION_FRAMES], [0, -35], {
+  const panY = interpolate(frame, [0, BEAT5_HANDOFF_START], [0, -18], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
+    easing: Easing.inOut(Easing.quad),
   });
+  const rotationDelta = interpolate(frame, [0, BEAT5_HANDOFF_START], [0, -3.5], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.inOut(Easing.quad),
+  });
+  const obliqueRotateZ = -18 + rotationDelta;
 
   // Equidistant 70px Z-offsets across the 4 Frosted Glass Slates for 3D parallax
   const zTier1 = 0;
@@ -195,13 +202,14 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
         }}
       />
 
-      {/* 2.5D Perspective Stage */}
+      {/* 2.5D Perspective Stage (Oblique Stage Rig) */}
       <div
         style={{
           position: "absolute",
           inset: 0,
-          perspective: "1400px",
+          perspective: "1200px",
           perspectiveOrigin: "50% 50%",
+          transformStyle: "preserve-3d",
           opacity: stageOpacity,
         }}
       >
@@ -212,7 +220,7 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
             height: 1080,
             transformStyle: "preserve-3d",
             transformOrigin: "center center",
-            transform: `scale(${cameraScale.toFixed(4)}) rotateY(${cameraRotateY.toFixed(2)}deg) translateX(${cameraTranslateX.toFixed(1)}px)`,
+            transform: `scale(${scale.toFixed(4)}) rotateX(42deg) rotateZ(${obliqueRotateZ.toFixed(2)}deg) translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0)`,
           }}
         >
           {/* TIER 1 (Z = 0px): THE_WIREFRAME_BASE_SCREEN */}
