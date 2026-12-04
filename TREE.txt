@@ -1335,7 +1335,8 @@
 │       │   ├── scenes/
 │       │   │   ├── Act01MasterComposition.tsx
 │       │   │   ├── Act01MasterDraft.tsx
-│       │   │   └── Act01WoolMeadowStage.tsx
+│       │   │   ├── Act01WoolMeadowStage.tsx
+│       │   │   └── Act02BedroomSanctuaryComposition.tsx
 │       │   ├── assets.d.ts
 │       │   ├── index.ts
 │       │   ├── PuffyHeroComposition.tsx

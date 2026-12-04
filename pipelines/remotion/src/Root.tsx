@@ -9,6 +9,7 @@ import {
 import { Act01WoolMeadowStage } from "./scenes/Act01WoolMeadowStage";
 import { Act01MasterDraft } from "./scenes/Act01MasterDraft";
 import { Act01MasterComposition } from "./scenes/Act01MasterComposition";
+import { Act02BedroomSanctuaryComposition } from "./scenes/Act02BedroomSanctuaryComposition";
 import { Act00StudioStage } from "./components/studio/Act00StudioStage";
 
 const FPS = 30;
@@ -70,6 +71,14 @@ export const RemotionRoot: React.FC = () => {
         id="Act01MasterComposition"
         component={Act01MasterComposition}
         durationInFrames={825}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Act02BedroomSanctuary"
+        component={Act02BedroomSanctuaryComposition}
+        durationInFrames={300}
         fps={30}
         width={1920}
         height={1080}
