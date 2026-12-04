@@ -459,6 +459,47 @@ export function PuffyFloatingHero3D({
       const result = await executeMultiPassCapture(renderer, scene, camera, options);
       return result.pass03_mattress_pad;
     };
+    const act2CaptureBridge = {
+      prepare: async (opts: {
+        room: 'classic' | 'modern';
+        style: 'japandi' | 'nordic-coastal' | 'mid-century' | 'urban-loft';
+        mattress: 'cloud' | 'lux' | 'royal';
+        width?: number;
+        height?: number;
+      }) => {
+        const w = opts.width ?? 1920;
+        const h = opts.height ?? 1080;
+        renderer.setPixelRatio(1);
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        sceneModule.prepareForAct2BedroomCapture({
+          roomId: opts.room,
+          style: opts.style,
+          mattress: opts.mattress,
+        });
+        const deadline = performance.now() + 20_000;
+        while (!sceneModule.isBedroomReady(opts.room)) {
+          if (performance.now() > deadline) {
+            throw new Error(`Timed out waiting for bedroom room "${opts.room}" to load`);
+          }
+          await new Promise((r) => window.setTimeout(r, 100));
+        }
+        // Re-apply style & mattress after room mount to guarantee immediate 0ms settle
+        sceneModule.prepareForAct2BedroomCapture({
+          roomId: opts.room,
+          style: opts.style,
+          mattress: opts.mattress,
+        });
+        sceneModule.setLabPaused(true);
+        await new Promise<void>((r) => window.requestAnimationFrame(() => r()));
+        await new Promise<void>((r) => window.requestAnimationFrame(() => r()));
+      },
+      renderFrame: (progress: number) => {
+        sceneModule.renderBedroomCinematicFrame(progress);
+        return renderer.domElement.toDataURL('image/jpeg', 0.96);
+      },
+    };
     (
       window as unknown as {
         __PUFFY_ACT1_CAPTURE__?: (
@@ -468,6 +509,7 @@ export function PuffyFloatingHero3D({
           modelKey: string,
           options?: MultiPassCaptureOptions,
         ) => Promise<string>;
+        __PUFFY_ACT2_CAPTURE__?: typeof act2CaptureBridge;
       }
     ).__PUFFY_ACT1_CAPTURE__ = act1CaptureBridge;
     (
@@ -478,6 +520,11 @@ export function PuffyFloatingHero3D({
         ) => Promise<string>;
       }
     ).__PUFFY_ACT0_MODEL_CAPTURE__ = act0ModelCaptureBridge;
+    (
+      window as unknown as {
+        __PUFFY_ACT2_CAPTURE__?: typeof act2CaptureBridge;
+      }
+    ).__PUFFY_ACT2_CAPTURE__ = act2CaptureBridge;
 
     const handleContextLost = (event: Event) => {
       event.preventDefault();
@@ -608,6 +655,11 @@ export function PuffyFloatingHero3D({
           __PUFFY_ACT0_MODEL_CAPTURE__?: unknown;
         }
       ).__PUFFY_ACT0_MODEL_CAPTURE__;
+      delete (
+        window as unknown as {
+          __PUFFY_ACT2_CAPTURE__?: unknown;
+        }
+      ).__PUFFY_ACT2_CAPTURE__;
       window.cancelAnimationFrame(frameId);
       window.clearTimeout(timeoutId);
       resizeObserver.disconnect();

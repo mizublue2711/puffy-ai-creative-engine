@@ -1283,14 +1283,24 @@
 │       │       │       ├── btn_delete.svg
 │       │       │       ├── btn_enter_to_dream.svg
 │       │       │       └── cursor_macos.svg
-│       │       └── act1/
-│       │           ├── act01_pipeline.mp4
-│       │           ├── cinematic_tour_360.webm
-│       │           ├── pass00_dawn_sky.png
-│       │           ├── pass01_meadow_clean.png
-│       │           ├── pass02_sheep_flock.png
-│       │           ├── pass03_mattress_pad.png
-│       │           └── puffy_cloud_logo.svg
+│       │       ├── act1/
+│       │       │   ├── act01_pipeline.mp4
+│       │       │   ├── cinematic_tour_360.webm
+│       │       │   ├── pass00_dawn_sky.png
+│       │       │   ├── pass01_meadow_clean.png
+│       │       │   ├── pass02_sheep_flock.png
+│       │       │   ├── pass03_mattress_pad.png
+│       │       │   └── puffy_cloud_logo.svg
+│       │       └── act2/
+│       │           ├── act2_manifest.json
+│       │           ├── shot01_classic_japandi_cloud.webm
+│       │           ├── shot02_modern_nordic_lux.webm
+│       │           ├── shot03_classic_midcentury_royal.webm
+│       │           ├── shot04_modern_urban_cloud.webm
+│       │           ├── shot05_classic_nordic_lux.webm
+│       │           ├── shot06_modern_japandi_royal.webm
+│       │           ├── shot07_classic_urban_lux.webm
+│       │           └── shot08_hero_classic_japandi_royal.webm
 │       ├── src/
 │       │   ├── components/
 │       │   │   ├── motion/
@@ -1602,6 +1612,7 @@
 │   ├── scripts/
 │   │   ├── capture_act0_products.mjs
 │   │   ├── capture_act1_passes.mjs
+│   │   ├── capture_act2_permutations.mjs
 │   │   ├── verify-auto-docking.ts
 │   │   ├── verify-bed-assembly.ts
 │   │   ├── verify-bedroom-gltf.mjs

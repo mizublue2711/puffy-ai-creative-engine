@@ -609,9 +609,9 @@ export class WoolMeadowSceneModule implements ISceneModule {
     return this.currentEnvironment;
   }
 
-  public setBedroomStyle(style: BedroomStyle): void {
+  public setBedroomStyle(style: BedroomStyle, duration = 0.5): void {
     this.bedroomStyle = style;
-    this.bedroomSanctuary?.setStyle(style, 0.5);
+    this.bedroomSanctuary?.setStyle(style, duration);
     useBedroomConfigStore.getState().setEnvironment(style as any);
   }
 
@@ -1154,6 +1154,67 @@ export class WoolMeadowSceneModule implements ISceneModule {
     camera.updateMatrixWorld(true);
   }
 
+
+  /**
+   * Deterministic Act 2 Bedroom Capture helpers (uses locked BEDROOM_SPLINE -> BEDROOM_TARGET).
+   */
+  public prepareForAct2BedroomCapture(options: {
+    roomId: BedroomRoomId;
+    style: BedroomStyle;
+    mattress: PuffyModelKey;
+  }): void {
+    if (!this.context) return;
+    this.skipIntroFlight();
+    if (this.isExploded) {
+      this.setExploded(false);
+    }
+    this.isTransitioningCamera = false;
+    if (this.currentEnvironment !== 'bedroom') {
+      this.setEnvironmentMode('bedroom');
+    }
+    this.setBedroomRoom(options.roomId);
+    this.setBedroomStyle(options.style, 0);
+    this.setActiveModel(options.mattress);
+    const storeMattress = options.mattress === 'lux' ? 'flux' : options.mattress;
+    useBedroomConfigStore.getState().setMattress(storeMattress as any);
+    this.isTransitioningCamera = false;
+  }
+
+  public isBedroomReady(roomId?: BedroomRoomId): boolean {
+    if (!this.context || this.currentEnvironment !== 'bedroom' || !this.bedroomSanctuary || !this.bedroomGroup) {
+      return false;
+    }
+    const targetRoom = roomId ?? this.bedroomRoomId;
+    if (targetRoom === 'modern') {
+      return Boolean(this.bedroomGroup.getObjectByName('ModernBedroom_SceneRoot'));
+    }
+    return true;
+  }
+
+  public renderBedroomCinematicFrame(progress: number): void {
+    if (!this.context) return;
+    const { camera, renderer, scene } = this.context;
+    const clamped = THREE.MathUtils.clamp(progress, 0, 1);
+    const eased = gsap.parseEase('power2.inOut')(clamped);
+    const curve = new THREE.CatmullRomCurve3(
+      BEDROOM_SPLINE.map((v) => v.clone()),
+      false,
+      'catmullrom',
+      0.5,
+    );
+    const lookAt = BEDROOM_TARGET.clone();
+    this.isTransitioningCamera = false;
+    camera.fov = 60;
+    camera.position.copy(curve.getPointAt(eased));
+    if (this.controls) {
+      this.controls.enabled = false;
+      this.controls.target.copy(lookAt);
+    }
+    camera.lookAt(lookAt);
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld(true);
+    renderer.render(scene, camera);
+  }
 
   /**
    * Eased 360° orbit with a gentle rise/dip around the current OrbitControls target.

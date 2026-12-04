@@ -320,6 +320,8 @@ export function createBedroomSanctuaryScene(
     }
   };
 
+  let currentStyle: BedroomStyle = initialStyle;
+
   const mountRoom = (roomId: BedroomRoomId) => {
     if (modernRoomInstance) {
       roomHostGroup.remove(modernRoomInstance.group);
@@ -429,8 +431,7 @@ export function createBedroomSanctuaryScene(
 
   const headboardAnchorZ = -(mattressL / 2 + 0.015);
 
-  // Track active style, mattress crown height, and bed decor visibility for dynamic remounts
-  let currentStyle: BedroomStyle = initialStyle;
+  // Track active mattress crown height, and bed decor visibility for dynamic remounts
   let currentHeightDelta = 0;
   let currentPillowHeightDelta = 0;
   let bedDecorVisible = true;
