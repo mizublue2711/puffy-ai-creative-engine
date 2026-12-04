@@ -1291,16 +1291,21 @@
 │       │       │   ├── pass02_sheep_flock.png
 │       │       │   ├── pass03_mattress_pad.png
 │       │       │   └── puffy_cloud_logo.svg
-│       │       └── act2/
-│       │           ├── act2_manifest.json
-│       │           ├── shot01_classic_japandi_cloud.mp4
-│       │           ├── shot02_modern_nordic_lux.mp4
-│       │           ├── shot03_classic_midcentury_royal.mp4
-│       │           ├── shot04_modern_urban_cloud.mp4
-│       │           ├── shot05_classic_nordic_lux.mp4
-│       │           ├── shot06_modern_japandi_royal.mp4
-│       │           ├── shot07_classic_urban_lux.mp4
-│       │           └── shot08_hero_classic_japandi_royal.mp4
+│       │       ├── act2/
+│       │       │   ├── act2_manifest.json
+│       │       │   ├── shot01_classic_japandi_cloud.mp4
+│       │       │   ├── shot02_modern_nordic_lux.mp4
+│       │       │   ├── shot03_classic_midcentury_royal.mp4
+│       │       │   ├── shot04_modern_urban_cloud.mp4
+│       │       │   ├── shot05_classic_nordic_lux.mp4
+│       │       │   ├── shot06_modern_japandi_royal.mp4
+│       │       │   ├── shot07_classic_urban_lux.mp4
+│       │       │   └── shot08_hero_classic_japandi_royal.mp4
+│       │       └── act3/
+│       │           ├── act3_manifest.json
+│       │           ├── clip01_core_explosion_bloom.mp4
+│       │           ├── clip02_hero_coils_inspection.mp4
+│       │           └── clip03_magnetic_snap_back.mp4
 │       ├── src/
 │       │   ├── components/
 │       │   │   ├── motion/
@@ -1614,6 +1619,7 @@
 │   │   ├── capture_act0_products.mjs
 │   │   ├── capture_act1_passes.mjs
 │   │   ├── capture_act2_permutations.mjs
+│   │   ├── capture_act3_anatomy.mjs
 │   │   ├── verify-auto-docking.ts
 │   │   ├── verify-bed-assembly.ts
 │   │   ├── verify-bedroom-gltf.mjs

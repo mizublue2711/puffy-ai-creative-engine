@@ -53,6 +53,19 @@ function easeInOutQuad(t: number): number {
 const OCEAN_TEAL_EMISSIVE = new THREE.Color('#067A57');
 const ZERO_EMISSIVE = new THREE.Color('#000000');
 
+const ROYAL_EXPLODED_STACK_Y = [
+  1.24, // Layer 1: Quilted Cloud Cover + Corner Straps
+  1.11, // Layer 2: Premium Blended Wool (#EADCC3)
+  1.01, // Layer 3: Fire-Resistant Fiber Layer (#E8D7B8)
+  0.90, // Layer 4: Comfort Quilt Foam (#B4D5F6)
+  0.78, // Layer 5: Plush Contouring Foam (#4A5D84 + gel speckles)
+  0.66, // Layer 6: Reflexive Memory Foam (#46BCA8)
+  0.53, // Layer 7: Cloud Breeze™ 5-Zone Contour Channels
+  0.36, // Layer 8: Contour-Adapt Pocket Coils + White Foam Perimeter
+  0.20, // Layer 9: Firm Core Support Foam (#E8E6E1)
+  -0.16, // Layer 10: Open-Top Encasement Tray & Grip Base
+] as const;
+
 export class FloatingWoolPad {
   public readonly group: THREE.Group;
   public readonly hitProxyMesh: THREE.Mesh<THREE.BoxGeometry, THREE.MeshBasicMaterial>;
@@ -1680,20 +1693,8 @@ export class FloatingWoolPad {
 
     const stackY: number[] = new Array(10).fill(0);
     if (this.activeEcoModelKey === 'royal') {
-      const royalStack = [
-        1.24, // Layer 1: Quilted Cloud Cover + Corner Straps
-        1.11, // Layer 2: Premium Blended Wool (#EADCC3)
-        1.01, // Layer 3: Fire-Resistant Fiber Layer (#E8D7B8)
-        0.90, // Layer 4: Comfort Quilt Foam (#B4D5F6)
-        0.78, // Layer 5: Plush Contouring Foam (#4A5D84 + gel speckles)
-        0.66, // Layer 6: Reflexive Memory Foam (#46BCA8)
-        0.53, // Layer 7: Cloud Breeze™ 5-Zone Contour Channels
-        0.36, // Layer 8: Contour-Adapt Pocket Coils + White Foam Perimeter
-        0.20, // Layer 9: Firm Core Support Foam (#E8E6E1)
-        -0.16, // Layer 10: Open-Top Encasement Tray & Grip Base
-      ];
       for (let i = 0; i < 10; i++) {
-        stackY[i] = royalStack[i];
+        stackY[i] = ROYAL_EXPLODED_STACK_Y[i];
       }
     } else {
       const trayY = this.activeEcoModelKey === 'cloud' ? -0.14 : -0.15;
@@ -1750,6 +1751,55 @@ export class FloatingWoolPad {
         this.layerMeshes[i].rotation.set(0, 0, 0);
       }
     }
+  }
+
+  /**
+   * Deterministic Act 3 anatomy capture helper: interpolates all 10 layers
+   * between assembled resting Y (`progress = 0.0`) and full Royal exploded stack (`progress = 1.0`).
+   * Transform-only: does not mutate geometry or PBR materials.
+   */
+  public setAnatomyExplodedProgress(progress: number): void {
+    const t = Number.isFinite(progress) ? THREE.MathUtils.clamp(progress, 0, 1.25) : 0;
+    this.isExplodedStackMode = t > 0.001;
+    this.activeLayerIndex = null;
+
+    for (let i = 0; i < this.layerMeshes.length; i++) {
+      const restY = this.defaultLayerY[i] ?? 0;
+      const explodedY = ROYAL_EXPLODED_STACK_Y[i] ?? restY;
+      const nextY = THREE.MathUtils.lerp(restY, explodedY, t);
+      const kin = this.layerKinematics[i];
+      kin.mode = 'reset';
+      kin.fromY = nextY;
+      kin.liftTargetY = nextY;
+      kin.currentY = nextY;
+      kin.fromZ = 0;
+      kin.slideTargetZ = 0;
+      kin.currentZ = 0;
+      kin.fromRotX = 0;
+      kin.targetRotX = 0;
+      kin.currentRotX = 0;
+      kin.fromEmissive = 0;
+      kin.toEmissive = 0;
+      kin.currentEmissive = 0;
+
+      this.layerMeshes[i].position.y = nextY;
+      this.layerMeshes[i].position.z = 0;
+      this.layerMeshes[i].rotation.set(0, 0, 0);
+    }
+  }
+
+  /**
+   * Deterministic Act 3 anatomy capture helper: slides a specific layer along the X axis
+   * (e.g. +0.75m) for macro inspection without modifying any mesh/shader.
+   */
+  public setAnatomyLayerSlideOut(layerIndex: number, offsetX: number): void {
+    const idx = Math.trunc(layerIndex);
+    if (idx < 0 || idx >= this.layerMeshes.length) return;
+    const safeOffset = Number.isFinite(offsetX) ? offsetX : 0;
+    const kin = this.layerKinematics[idx];
+    kin.fromX = safeOffset;
+    kin.currentX = safeOffset;
+    this.layerMeshes[idx].position.x = safeOffset;
   }
 
   public setFloatingEnabled(enabled: boolean, staticSurfaceY = 0.36): void {

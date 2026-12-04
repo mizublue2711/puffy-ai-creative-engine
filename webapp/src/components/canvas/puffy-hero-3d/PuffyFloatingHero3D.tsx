@@ -503,6 +503,44 @@ export function PuffyFloatingHero3D({
         return renderer.domElement.toDataURL('image/jpeg', 0.96);
       },
     };
+    const act3CaptureBridge = {
+      prepare: async (opts?: { width?: number; height?: number }) => {
+        const w = opts?.width ?? 1920;
+        const h = opts?.height ?? 1080;
+        renderer.setPixelRatio(1);
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+
+        // Hide all DOM UI overlays inside the hero wrapper, leaving only the WebGL canvas
+        const rootEl = container.parentElement;
+        if (rootEl) {
+          Array.from(rootEl.children).forEach((child) => {
+            if (child !== container && child instanceof HTMLElement) {
+              child.style.display = 'none';
+            }
+          });
+        }
+
+        sceneModule.prepareForAct3AnatomyCapture();
+        await new Promise<void>((r) => window.requestAnimationFrame(() => r()));
+        await new Promise<void>((r) => window.requestAnimationFrame(() => r()));
+      },
+      setExplodedProgress: (progress: number) => {
+        sceneModule.setAct3ExplodedProgress(progress);
+      },
+      setLayerSlideOut: (layerIndex: number, offset: number) => {
+        sceneModule.setAct3LayerSlideOut(layerIndex, offset);
+      },
+      renderFrame: (
+        camPos: [number, number, number] = [2.85, 1.35, 3.65],
+        targetPos: [number, number, number] = [0, 0.45, 0],
+        fov = 42,
+      ) => {
+        sceneModule.renderAct3Frame(camPos, targetPos, fov);
+        return renderer.domElement.toDataURL('image/png');
+      },
+    };
     (
       window as unknown as {
         __PUFFY_ACT1_CAPTURE__?: (
@@ -513,6 +551,7 @@ export function PuffyFloatingHero3D({
           options?: MultiPassCaptureOptions,
         ) => Promise<string>;
         __PUFFY_ACT2_CAPTURE__?: typeof act2CaptureBridge;
+        __PUFFY_ACT3_CAPTURE__?: typeof act3CaptureBridge;
       }
     ).__PUFFY_ACT1_CAPTURE__ = act1CaptureBridge;
     (
@@ -528,6 +567,11 @@ export function PuffyFloatingHero3D({
         __PUFFY_ACT2_CAPTURE__?: typeof act2CaptureBridge;
       }
     ).__PUFFY_ACT2_CAPTURE__ = act2CaptureBridge;
+    (
+      window as unknown as {
+        __PUFFY_ACT3_CAPTURE__?: typeof act3CaptureBridge;
+      }
+    ).__PUFFY_ACT3_CAPTURE__ = act3CaptureBridge;
 
     const handleContextLost = (event: Event) => {
       event.preventDefault();
@@ -663,6 +707,11 @@ export function PuffyFloatingHero3D({
           __PUFFY_ACT2_CAPTURE__?: unknown;
         }
       ).__PUFFY_ACT2_CAPTURE__;
+      delete (
+        window as unknown as {
+          __PUFFY_ACT3_CAPTURE__?: unknown;
+        }
+      ).__PUFFY_ACT3_CAPTURE__;
       window.cancelAnimationFrame(frameId);
       window.clearTimeout(timeoutId);
       resizeObserver.disconnect();

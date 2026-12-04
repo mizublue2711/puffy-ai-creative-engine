@@ -1221,6 +1221,72 @@ export class WoolMeadowSceneModule implements ISceneModule {
   }
 
   /**
+   * Deterministic Act 3 Anatomy Capture helpers:
+   * Locks Dark Tech Studio (#0B0D11), Puffy Royal 14" (10 layers), and zero physics drift.
+   */
+  public prepareForAct3AnatomyCapture(): void {
+    if (!this.context) return;
+    const { scene } = this.context;
+    this.skipIntroFlight();
+    this.isTransitioningCamera = false;
+    if (this.currentEnvironment !== 'studio') {
+      this.setEnvironmentMode('studio');
+    }
+    this.setLabPaused(true);
+    this.setActiveModel('royal');
+
+    scene.background = new THREE.Color('#0B0D11');
+    scene.fog = null;
+    scene.environmentIntensity = 0.95;
+
+    if (this.floatingWoolPad) {
+      this.floatingWoolPad.setFloatingEnabled(false, 0.0);
+      this.floatingWoolPad.group.position.set(0, 0, 0);
+      this.floatingWoolPad.group.rotation.set(0, 0, 0);
+      this.floatingWoolPad.group.scale.set(1, 1, 1);
+      for (let i = 0; i < this.floatingWoolPad.layerMeshes.length; i++) {
+        this.floatingWoolPad.setAnatomyLayerSlideOut(i, 0);
+      }
+      this.floatingWoolPad.setAnatomyExplodedProgress(0);
+      this.floatingWoolPad.group.updateMatrixWorld(true);
+    }
+
+    if (this.controls) {
+      this.controls.enabled = false;
+    }
+  }
+
+  public setAct3ExplodedProgress(progress: number): void {
+    this.floatingWoolPad?.setAnatomyExplodedProgress(progress);
+    this.floatingWoolPad?.group.updateMatrixWorld(true);
+  }
+
+  public setAct3LayerSlideOut(layerIndex: number, offsetX: number): void {
+    this.floatingWoolPad?.setAnatomyLayerSlideOut(layerIndex, offsetX);
+    this.floatingWoolPad?.group.updateMatrixWorld(true);
+  }
+
+  public renderAct3Frame(
+    camPos: [number, number, number],
+    targetPos: [number, number, number],
+    fov = 42,
+  ): void {
+    if (!this.context) return;
+    const { camera, renderer, scene } = this.context;
+    this.isTransitioningCamera = false;
+    camera.fov = fov;
+    camera.position.set(camPos[0], camPos[1], camPos[2]);
+    if (this.controls) {
+      this.controls.enabled = false;
+      this.controls.target.set(targetPos[0], targetPos[1], targetPos[2]);
+    }
+    camera.lookAt(targetPos[0], targetPos[1], targetPos[2]);
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld(true);
+    renderer.render(scene, camera);
+  }
+
+  /**
    * Eased 360° orbit with a gentle rise/dip around the current OrbitControls target.
    * Progress is driven from update(), so it is frame-locked to the recorded canvas.
    */

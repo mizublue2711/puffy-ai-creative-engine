@@ -1,0 +1,138 @@
+{
+  "act": "act3",
+  "model": "puffy-royal",
+  "profileHeight": "14\"",
+  "firmnessScore": "7.0 / 10 (Targeted Support)",
+  "resolution": "1920x1080",
+  "fps": 30,
+  "generatedAt": "2026-12-04T18:57:30.635Z",
+  "craftMetrics": [
+    {
+      "label": "Cooler Sleep",
+      "value": "10x",
+      "sub": "Faster Heat Dissipation"
+    },
+    {
+      "label": "5-Zone Support",
+      "value": "Cloud Breeze™",
+      "sub": "Sculpted Pressure Relief"
+    },
+    {
+      "label": "Responsive Comfort",
+      "value": "99.4%",
+      "sub": "Reflexive Foam Rebound"
+    },
+    {
+      "label": "Craftsmanship",
+      "value": "10 Layers",
+      "sub": "14\" Profile · Made in USA"
+    }
+  ],
+  "layers": [
+    {
+      "id": 1,
+      "name": "Quilted Cloud Cover",
+      "thickness": "Cover",
+      "shortDesc": "Breathable, cooling yarns knitted into a quilted cover with a patented cloud design pulls heat away up to 10x faster.",
+      "keyBenefit": "Cooler, drier sleep · 5-zone support · Responsive comfort"
+    },
+    {
+      "id": 2,
+      "name": "Premium Blended Wool",
+      "thickness": "0.25\"",
+      "shortDesc": "Natural wool fibers regulate sleep temperature across all seasons while providing breathable, plush cushioning.",
+      "keyBenefit": "Moisture-wicking · Plush natural loft · All-season balance"
+    },
+    {
+      "id": 3,
+      "name": "Fire-Resistant Fiber Layer",
+      "thickness": "0.25\"",
+      "shortDesc": "A whisper-quiet, chemical-free fire barrier woven directly beneath the wool layer for safe, breathable peace of mind.",
+      "keyBenefit": "Chemical-free barrier · Breathable weave · Whisper-quiet feel"
+    },
+    {
+      "id": 4,
+      "name": "Comfort Quilt Foam Layer",
+      "thickness": "1\"",
+      "shortDesc": "Ultra-responsive quilting foam adapts instantly to micro-movements, relieving surface pressure from the very first moment.",
+      "keyBenefit": "Instant pressure relief · Micro-movement adapt · CertiPUR-US® certified"
+    },
+    {
+      "id": 5,
+      "name": "Plush Contouring Foam",
+      "thickness": "2\"",
+      "shortDesc": "Deep-cushioning pastel blue memory foam cradles joints and curves to eliminate pressure points along shoulders and hips.",
+      "keyBenefit": "Joint & hip cradling · Buoyant recovery · Open-cell cooling"
+    },
+    {
+      "id": 6,
+      "name": "Reflexive Memory Foam",
+      "thickness": "1\"",
+      "shortDesc": "High-elasticity recovery foam responds dynamically whether you sleep on your side, back, or stomach.",
+      "keyBenefit": "Even weight balance · 99.4% rapid rebound · All-position support"
+    },
+    {
+      "id": 7,
+      "name": "Cloud Breeze™ Cooling Technology",
+      "thickness": "2.5\"",
+      "shortDesc": "Precision-sculpted 5-zone contour channels provide targeted ergonomic alignment for head, shoulders, lumbar, hips, and knees.",
+      "keyBenefit": "5-zone alignment · Airflow channels · Lumbar reinforcement"
+    },
+    {
+      "id": 8,
+      "name": "Contour-Adapt Pocket Coils",
+      "thickness": "6\"",
+      "shortDesc": "Individually fabric-encased coils isolate partner motion and feature a high-density foam perimeter for edge-to-edge stability.",
+      "keyBenefit": "Zero motion transfer · Reinforced edge wall · 360° coil airflow"
+    },
+    {
+      "id": 9,
+      "name": "Firm Core Support Foam",
+      "thickness": "1\"",
+      "shortDesc": "High-density foundation foam absorbs deep compression and reinforces the pocket coil matrix for long-lasting structural integrity.",
+      "keyBenefit": "Anti-sag foundation · Coil shock absorption · Long-term durability"
+    },
+    {
+      "id": 10,
+      "name": "Grip Base Cover",
+      "thickness": "Base",
+      "shortDesc": "Textured non-slip lower casing keeps your Puffy Royal anchored securely onto any bed frame, foundation, or adjustable base.",
+      "keyBenefit": "Non-slip grip weave · Adjustable-base ready · Underside protection"
+    }
+  ],
+  "clips": [
+    {
+      "id": "clip01_core_explosion_bloom",
+      "file": "clip01_core_explosion_bloom.mp4",
+      "frames": 90,
+      "fps": 30,
+      "durationSec": 3,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "bytes": 1860668
+    },
+    {
+      "id": "clip02_hero_coils_inspection",
+      "file": "clip02_hero_coils_inspection.mp4",
+      "frames": 120,
+      "fps": 30,
+      "durationSec": 4,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "bytes": 3312701
+    },
+    {
+      "id": "clip03_magnetic_snap_back",
+      "file": "clip03_magnetic_snap_back.mp4",
+      "frames": 90,
+      "fps": 30,
+      "durationSec": 3,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "bytes": 2109887
+    }
+  ]
+}
