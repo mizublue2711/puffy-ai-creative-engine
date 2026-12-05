@@ -1,0 +1,37 @@
+{
+  "id": "3d.DigitalMagnifier3D",
+  "domain": "3d",
+  "category": "optical-hud",
+  "slug": "DigitalMagnifier3D",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "hasProgressProp": true,
+  "boundingBox": {
+    "x": 2.4,
+    "y": 2.8,
+    "z": 0.4
+  },
+  "pivots": {
+    "center": [0, 0, 0],
+    "lensFocalCenter": [0, 0, 0.02],
+    "gripEnd": [1.9, -1.9, -0.04]
+  },
+  "sockets": {
+    "reticleFocus": [0, 0, 0.04],
+    "opticalAxisPlane": [0, 0, 0.02]
+  },
+  "styling": {
+    "cssVariables": [
+      "--cap-accent-cyan",
+      "--cap-accent-amber"
+    ]
+  },
+  "capabilities": {
+    "zeroGsap": true,
+    "zeroCanvas": true,
+    "zeroBrandIp": true,
+    "zoomFactor5x": true,
+    "chromaticAberration": true,
+    "proceduralHudReticle": true
+  }
+}

@@ -541,6 +541,45 @@ export function PuffyFloatingHero3D({
         return renderer.domElement.toDataURL('image/png');
       },
     };
+    const act4MacroCaptureBridge = {
+      prepare: async (opts?: { width?: number; height?: number }) => {
+        const w = opts?.width ?? 1920;
+        const h = opts?.height ?? 1080;
+        renderer.setPixelRatio(1);
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+
+        const rootEl = container.parentElement;
+        if (rootEl) {
+          Array.from(rootEl.children).forEach((child) => {
+            if (child !== container && child instanceof HTMLElement) {
+              child.style.display = 'none';
+            }
+          });
+        }
+
+        sceneModule.prepareForAct4MacroDentCapture();
+        await new Promise<void>((r) => window.requestAnimationFrame(() => r()));
+        await new Promise<void>((r) => window.requestAnimationFrame(() => r()));
+      },
+      pressDent: (depth = 0.07) => {
+        sceneModule.pressAct4MacroDent(depth);
+      },
+      releaseDent: () => {
+        sceneModule.releaseAct4MacroDent();
+      },
+      renderFrame: (
+        elapsedSec: number,
+        dt: number,
+        camPos: [number, number, number] = [0.0, 0.72, 0.48],
+        targetPos: [number, number, number] = [0, 0.24, 0],
+        fov = 40,
+      ) => {
+        sceneModule.renderAct4MacroFrame(elapsedSec, dt, camPos, targetPos, fov);
+        return renderer.domElement.toDataURL('image/jpeg', 0.95);
+      },
+    };
     (
       window as unknown as {
         __PUFFY_ACT1_CAPTURE__?: (
@@ -572,6 +611,11 @@ export function PuffyFloatingHero3D({
         __PUFFY_ACT3_CAPTURE__?: typeof act3CaptureBridge;
       }
     ).__PUFFY_ACT3_CAPTURE__ = act3CaptureBridge;
+    (
+      window as unknown as {
+        __PUFFY_ACT4_MACRO_CAPTURE__?: typeof act4MacroCaptureBridge;
+      }
+    ).__PUFFY_ACT4_MACRO_CAPTURE__ = act4MacroCaptureBridge;
 
     const handleContextLost = (event: Event) => {
       event.preventDefault();
@@ -712,6 +756,11 @@ export function PuffyFloatingHero3D({
           __PUFFY_ACT3_CAPTURE__?: unknown;
         }
       ).__PUFFY_ACT3_CAPTURE__;
+      delete (
+        window as unknown as {
+          __PUFFY_ACT4_MACRO_CAPTURE__?: unknown;
+        }
+      ).__PUFFY_ACT4_MACRO_CAPTURE__;
       window.cancelAnimationFrame(frameId);
       window.clearTimeout(timeoutId);
       resizeObserver.disconnect();

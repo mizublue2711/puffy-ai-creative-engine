@@ -1287,6 +1287,55 @@ export class WoolMeadowSceneModule implements ISceneModule {
   }
 
   /**
+   * Deterministic Act 4 Macro Tactile Dent Capture helpers:
+   * Locks Dark Studio (#0B0D11), Puffy Royal 14" (rest state, base locked), and raking contrast.
+   */
+  public prepareForAct4MacroDentCapture(): void {
+    this.prepareForAct3AnatomyCapture();
+    if (this.floatingWoolPad) {
+      this.floatingWoolPad.releaseCompression();
+      this.floatingWoolPad.update(0, 0.016);
+      this.floatingWoolPad.group.updateMatrixWorld(true);
+    }
+  }
+
+  public pressAct4MacroDent(depth = 0.07): void {
+    if (!this.floatingWoolPad) return;
+    this.floatingWoolPad.triggerCompressionAtWorldPoint(
+      new THREE.Vector3(0, 0.25, 0),
+      depth,
+    );
+  }
+
+  public releaseAct4MacroDent(): void {
+    this.floatingWoolPad?.releaseCompression();
+  }
+
+  public renderAct4MacroFrame(
+    elapsedSec: number,
+    dt: number,
+    camPos: [number, number, number],
+    targetPos: [number, number, number],
+    fov = 40,
+  ): void {
+    if (!this.context) return;
+    const { camera, renderer, scene } = this.context;
+    this.floatingWoolPad?.update(elapsedSec, dt);
+    this.floatingWoolPad?.group.updateMatrixWorld(true);
+    this.isTransitioningCamera = false;
+    camera.fov = fov;
+    camera.position.set(camPos[0], camPos[1], camPos[2]);
+    if (this.controls) {
+      this.controls.enabled = false;
+      this.controls.target.set(targetPos[0], targetPos[1], targetPos[2]);
+    }
+    camera.lookAt(targetPos[0], targetPos[1], targetPos[2]);
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld(true);
+    renderer.render(scene, camera);
+  }
+
+  /**
    * Eased 360° orbit with a gentle rise/dip around the current OrbitControls target.
    * Progress is driven from update(), so it is frame-locked to the recorded canvas.
    */

@@ -11,6 +11,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { DigitalMagnifier3D } from "../components/props-3d/DigitalMagnifier3D";
 import { MacBookPro3DStage } from "../components/props-3d/MacBookPro3DStage";
 import {
   STUDIO_CANVAS_CONFIG,
@@ -95,6 +96,7 @@ function useRemotionVideoTexture(
   src: string,
   frame: number,
   fps: number,
+  label: string,
 ): THREE.VideoTexture | null {
   const [texture, setTexture] = useState<THREE.VideoTexture | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -137,7 +139,7 @@ function useRemotionVideoTexture(
     if (!video || !tex) return;
 
     let cancelled = false;
-    const handle = delayRender(`Syncing MacBook screen video frame ${frame}`);
+    const handle = delayRender(`Syncing ${label} frame ${frame}`);
 
     const finish = () => {
       if (cancelled) return;
@@ -154,7 +156,10 @@ function useRemotionVideoTexture(
           ? video.duration
           : 6.0;
       const rawTime = frame / Math.max(1, fps);
-      const targetTime = Math.min(Math.max(0, rawTime % dur), Math.max(0, dur - 0.001));
+      const targetTime = Math.min(
+        Math.max(0, rawTime % dur),
+        Math.max(0, dur - 0.001),
+      );
 
       if (
         video.readyState >= 2 &&
@@ -199,7 +204,7 @@ function useRemotionVideoTexture(
         continueRender(handle);
       }
     };
-  }, [frame, fps, texture]);
+  }, [frame, fps, label, texture]);
 
   return texture;
 }
@@ -212,7 +217,61 @@ export const Act04InteractiveWebappOutro: React.FC = () => {
   const screenVideoSrc = staticFile(
     "assets/act4/screen_tactile_rebound_demo.mp4",
   );
-  const screenTexture = useRemotionVideoTexture(screenVideoSrc, frame, fps);
+  const macroVideoSrc = staticFile("assets/act4/macro_foam_dent_closeup.mp4");
+
+  const screenTexture = useRemotionVideoTexture(
+    screenVideoSrc,
+    frame,
+    fps,
+    "MacBook screen",
+  );
+  const macroTexture = useRemotionVideoTexture(
+    macroVideoSrc,
+    frame,
+    fps,
+    "Magnifier macro dent",
+  );
+
+  // Magnifier choreography:
+  // f0..40: Glide in from outside top-right to [1.4, 0.9, 0.8]
+  // f40..160: Hover beside laptop screen with active Cyan HUD reticle inspecting 5X 70mm dent
+  // f160..180: Gentle retreat to make room for CTA
+  const enterT = interpolate(frame, [0, 40], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
+  const retreatT = interpolate(frame, [160, 179], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.inOut(Easing.quad),
+  });
+
+  const magX =
+    frame < 160
+      ? interpolate(enterT, [0, 1], [2.8, 1.05])
+      : interpolate(retreatT, [0, 1], [1.05, 1.85]);
+  const magY =
+    frame < 160
+      ? interpolate(enterT, [0, 1], [1.35, 1.02])
+      : interpolate(retreatT, [0, 1], [1.02, 1.18]);
+  const magZ =
+    frame < 160
+      ? interpolate(enterT, [0, 1], [1.1, 0.75])
+      : interpolate(retreatT, [0, 1], [0.75, 0.45]);
+
+  const reticleOpacity =
+    frame < 40
+      ? interpolate(frame, [12, 40], [0.25, 0.9], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : frame > 160
+        ? interpolate(frame, [160, 179], [0.9, 0.45], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          })
+        : 0.9;
 
   return (
     <AbsoluteFill
@@ -277,6 +336,21 @@ export const Act04InteractiveWebappOutro: React.FC = () => {
             position={[0, 0, 0]}
             rotation={[0, 0, 0]}
             scale={1}
+          />
+
+          <DigitalMagnifier3D
+            progress={timelineProgress}
+            zoomFactor={5.0}
+            lensRadius={0.85}
+            lensCenter={[0.5, 0.5]}
+            targetTexture={macroTexture}
+            accentColor="#00F0FF"
+            reticleOpacity={reticleOpacity}
+            floating={true}
+            fovDeg={18.4}
+            position={[magX, magY, magZ]}
+            rotation={[0, -0.25, 0.05]}
+            scale={0.78}
           />
         </Canvas>
       </div>
