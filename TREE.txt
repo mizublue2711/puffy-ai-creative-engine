@@ -1350,6 +1350,13 @@
 │   │   │   │       ├── macro_foam_dent_closeup.mp4
 │   │   │   │       └── screen_tactile_rebound_demo.mp4
 │   │   │   └── audio/
+│   │   │       ├── ambience/
+│   │   │       │   ├── magnetic_snap.wav
+│   │   │       │   ├── rifling_spiral_wind.wav
+│   │   │       │   ├── riser_trigger.wav
+│   │   │       │   └── transition_whoosh.wav
+│   │   │       ├── bgm/
+│   │   │       │   └── master_bgm_track.mp3
 │   │   │       ├── sfx/
 │   │   │       │   └── sub_bass_slam.wav
 │   │   │       └── vocals/

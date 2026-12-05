@@ -25,6 +25,34 @@ const ACT_4_DUR = 390;
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
+const BGM_BASE_VOLUME = 0.75;
+const BGM_DUCK_VOLUME = 0.25;
+const DUCK_RAMP_FRAMES = 6;
+
+const VOCAL_DUCK_WINDOWS: ReadonlyArray<readonly [number, number]> = [
+  [45, 165], // Vocal_01_Hook (120f)
+  [390, 495], // Vocal_02_Anomaly (105f)
+  [1445, 1605], // Vocal_03_Snap (160f)
+  [1800, 1855], // Vocal_04_Outro (55f)
+];
+
+// Smooth 6-frame ramp auto-ducking: 0.75 -> 0.25 during voiceovers, back to 0.75 after
+const getBgmVolume = (currentFrame: number): number => {
+  let volume = BGM_BASE_VOLUME;
+  for (const [start, end] of VOCAL_DUCK_WINDOWS) {
+    const windowVolume = interpolate(
+      currentFrame,
+      [start - DUCK_RAMP_FRAMES, start, end, end + DUCK_RAMP_FRAMES],
+      [BGM_BASE_VOLUME, BGM_DUCK_VOLUME, BGM_DUCK_VOLUME, BGM_BASE_VOLUME],
+      clamp
+    );
+    if (windowVolume < volume) {
+      volume = windowVolume;
+    }
+  }
+  return volume;
+};
+
 // Seam 1 @900: soft ambient fog crossfade (885 -> 915, peak at 900).
 const FogSeam: React.FC<{ frame: number }> = ({ frame }) => {
   const opacity = interpolate(frame, [885, 900, 915], [0, 0.6, 0], clamp);
@@ -99,21 +127,29 @@ export const PuffyMasterCommercial: React.FC = () => {
       <FogSeam frame={frame} />
       <WipeSeam frame={frame} />
 
-      {/* Master Hip-Hop Vocal Stems */}
-      <Sequence from={45} durationInFrames={120} name="Vocal_01_Hook">
-        <Audio src={staticFile("audio/vocals/vocal_01_hook.wav")} volume={1.0} />
-      </Sequence>
-      <Sequence from={390} name="Vocal_02_Anomaly">
-        <Audio src={staticFile("audio/vocals/vocal_02_anomaly.wav")} volume={1.0} />
-      </Sequence>
-      <Sequence from={1445} name="Vocal_03_Snap">
-        <Audio src={staticFile("audio/vocals/vocal_03_snap.wav")} volume={1.0} />
-      </Sequence>
-      <Sequence from={1800} name="Vocal_04_Outro">
-        <Audio src={staticFile("audio/vocals/vocal_04_outro.wav")} volume={1.0} />
+      {/* ===== LAYER 1: BGM TRACK XUYÊN SUỐT VỚI AUTO-DUCKING (6-FRAME SMOOTH RAMP) ===== */}
+      <Sequence from={0} durationInFrames={MASTER_TOTAL_FRAMES} name="Audio_Stem_BGM">
+        <Audio
+          src={staticFile("audio/bgm/master_bgm_track.mp3")}
+          volume={(f) => getBgmVolume(f)}
+        />
       </Sequence>
 
-      {/* Act 01 Kinetic Typography 808 Sub-Bass Slams (synced to 170f One-Shot: f45 / f75 / f105 / f145) */}
+      {/* ===== LAYER 2: AMBIENCE & CINEMATIC TRANSITIONS ===== */}
+      <Sequence from={0} durationInFrames={75} name="Ambience_SpiralWind">
+        <Audio src={staticFile("audio/ambience/rifling_spiral_wind.wav")} volume={0.4} />
+      </Sequence>
+      <Sequence from={115} durationInFrames={30} name="Ambience_RiserTrigger">
+        <Audio src={staticFile("audio/ambience/riser_trigger.wav")} volume={0.6} />
+      </Sequence>
+      <Sequence from={145} durationInFrames={25} name="Transition_WhipPanScene2">
+        <Audio src={staticFile("audio/ambience/transition_whoosh.wav")} volume={0.5} />
+      </Sequence>
+      <Sequence from={1445} durationInFrames={15} name="Ambience_MagneticSnap">
+        <Audio src={staticFile("audio/ambience/magnetic_snap.wav")} volume={0.85} />
+      </Sequence>
+
+      {/* ===== LAYER 3: KINETIC SFX SUB-BASS SLAMS (ACT 01) ===== */}
       <Sequence from={45} durationInFrames={25} name="SFX_Bass_Chunk1_WhatHappens">
         <Audio src={staticFile("audio/sfx/sub_bass_slam.wav")} volume={0.8} />
       </Sequence>
@@ -125,6 +161,20 @@ export const PuffyMasterCommercial: React.FC = () => {
       </Sequence>
       <Sequence from={145} durationInFrames={40} name="SFX_Bass_Chunk4_TriggerClimax">
         <Audio src={staticFile("audio/sfx/sub_bass_slam.wav")} volume={1.0} />
+      </Sequence>
+
+      {/* ===== LAYER 4: 4-TRACK VOCAL STEMS (FULL UNCLIPPED PLAYBACK) ===== */}
+      <Sequence from={45} durationInFrames={120} name="Vocal_01_Hook">
+        <Audio src={staticFile("audio/vocals/vocal_01_hook.wav")} volume={1.0} />
+      </Sequence>
+      <Sequence from={390} durationInFrames={105} name="Vocal_02_Anomaly">
+        <Audio src={staticFile("audio/vocals/vocal_02_anomaly.wav")} volume={1.0} />
+      </Sequence>
+      <Sequence from={1445} durationInFrames={160} name="Vocal_03_Snap">
+        <Audio src={staticFile("audio/vocals/vocal_03_snap.wav")} volume={1.0} />
+      </Sequence>
+      <Sequence from={1800} durationInFrames={55} name="Vocal_04_Outro">
+        <Audio src={staticFile("audio/vocals/vocal_04_outro.wav")} volume={1.0} />
       </Sequence>
     </AbsoluteFill>
   );
