@@ -1070,7 +1070,8 @@
 │   │   │   │   │   │   └── fe92c73b63b599ee1a75dc0c40f06c250b274f944377e6ac6de7bb5c465bc150.png
 │   │   │   │   │   └── b22f2f9c-5e59-4d31-b4a4-6cf0138f5875_a1.jsonl
 │   │   │   │   ├── transcripts/
-│   │   │   │   │   └── af46e2dabc596a5dd8ea5b244a56465e494828df28894772a5b35aab5892edbc.no-speech
+│   │   │   │   │   ├── af46e2dabc596a5dd8ea5b244a56465e494828df28894772a5b35aab5892edbc.no-speech
+│   │   │   │   │   └── d084b344fe797b69990340a885950fd1bb0f861366929389d22f75fa66978f1b.no-speech
 │   │   │   │   ├── video-state-lock/
 │   │   │   │   ├── .gitignore
 │   │   │   │   ├── agent-runs.jsonl
@@ -1094,9 +1095,11 @@
 │   │   │   │   ├── v5_473528c9edbdb91e_2430b4d4d3631890_jpeg_source_index.html_1920x1080_1920x1080_1796385667535_0.00.jpg
 │   │   │   │   ├── v5_49b16f6848f884c5_2430b4d4d3631890_jpeg_source_index.html_1920x1080_1920x1080_1796385667535_0.00.jpg
 │   │   │   │   ├── v5_4a958810d8fe144a_2430b4d4d3631890_jpeg_source_index.html_1920x1080_1920x1080_1796385667535_0.00.jpg
+│   │   │   │   ├── v5_4bab7f3b797849c0_a0063b2a3bb08d5c_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796480421643_2.83.jpg
 │   │   │   │   ├── v5_8f29b8c0782e5569_2430b4d4d3631890_jpeg_source_index.html_1920x1080_1920x1080_1796385667535_0.00.jpg
 │   │   │   │   ├── v5_9e7712b60e6c81a8_db9593828141ccd0_jpeg_source_index.html_1920x1080_1920x1080_1796378810913_0.00.jpg
 │   │   │   │   ├── v5_aadab4d803a09b73_1a31a1fa16930b19_jpeg_source_index.html_1920x1080_1920x1080_1796367257604_0.00.jpg
+│   │   │   │   ├── v5_ad41c0f2252924d4_dfbc45859fd4b3de_jpeg_source_index.html_1920x1080_1920x1080_1796480386233_0.00.jpg
 │   │   │   │   ├── v5_bb7984e99b5c10ab_41a97e193b95deab_jpeg_source_index.html_1920x1080_1920x1080_1796362710132_0.00.jpg
 │   │   │   │   ├── v5_becd9fd3b425cf63_1a31a1fa16930b19_jpeg_source_index.html_1920x1080_1920x1080_1796367257604_0.00.jpg
 │   │   │   │   ├── v5_e37f86fbe8adf234_1a31a1fa16930b19_jpeg_source_index.html_1920x1080_1920x1080_1796360346124_0.00.jpg
@@ -1219,12 +1222,14 @@
 │   │   │   │   ├── v5_v3_c1eba427cec127f3_e2a4939738ad8ca3_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796378568496_3.00.jpg
 │   │   │   │   ├── v5_v3_c1f38efde968f999_e9543f2ef0de5626_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796388061777_3.00.jpg
 │   │   │   │   ├── v5_v3_c2782cbee6258397_d66dab878dab0116_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796388552060_3.00.jpg
+│   │   │   │   ├── v5_v3_c342af43c900a488_dce6a227d4cfd78e_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796483239156_3.00.jpg
 │   │   │   │   ├── v5_v3_c5331581dbf2ddd3_e242e56167563c36_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367140789_1.49_3151e4a2018b7d30_0.jpg
 │   │   │   │   ├── v5_v3_c5331581dbf2ddd3_e242e56167563c36_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367140789_2.52.jpg
 │   │   │   │   ├── v5_v3_c6a30f503dfb9aab_69f1831d9c812c2e_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796386292325_3.00.jpg
 │   │   │   │   ├── v5_v3_c82573c511845591_d0b88a21970e6425_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796384566606_3.00.jpg
 │   │   │   │   ├── v5_v3_c9ea8d4ac31f76c4_d739f76c87da0099_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796390106637_3.00.jpg
 │   │   │   │   ├── v5_v3_cac15cebc0327bec_0caa2e60de877c57_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796390107621_3.00.jpg
+│   │   │   │   ├── v5_v3_cd278f50142d42b5_79b3473da9b18e1b_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796483049249_3.00.jpg
 │   │   │   │   ├── v5_v3_cd345fd7c856a8f4_2f178794fc44b0f7_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796388399172_3.00.jpg
 │   │   │   │   ├── v5_v3_cd345fd7c856a8f4_2f178794fc44b0f7_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796391473130_3.00.jpg
 │   │   │   │   ├── v5_v3_d038852188526e7f_2978356496614f14_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796387976624_3.00.jpg
@@ -1260,6 +1265,7 @@
 │   │   │   │   ├── .content-69346ce021a7ead81e8e5cf8ed015ea938d2d9992f8ad9bbe1d38190fa29fb06
 │   │   │   │   ├── .fast-3bf6c9fd52121996c57fe984672e5144470ae68b20de64c21e31120251212b34
 │   │   │   │   ├── .fast-e5280068368a37ce31ed9e5688bca883fdb56cd90164d5b71e2781744f716089
+│   │   │   │   ├── 211df578dc56be4d35bbb82308095609e19c0e4918bc224ce4bae67ffec1c2ab.jpg
 │   │   │   │   ├── 5d43c1060565301e8793c8a2802d1c8288438c16d313373d2965871fd76bf1ed.mp4
 │   │   │   │   ├── 69346ce021a7ead81e8e5cf8ed015ea938d2d9992f8ad9bbe1d38190fa29fb06.mp4
 │   │   │   │   ├── e98101c8c7f5ff9417705b36c103951378fbc87d19e8f9baea295deac9cb3c4d.jpg
