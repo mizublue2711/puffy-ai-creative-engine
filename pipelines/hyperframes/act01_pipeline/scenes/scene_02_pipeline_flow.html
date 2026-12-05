@@ -264,6 +264,8 @@
       align-items: center;
       justify-content: center;
       width: 100%;
+      perspective: 900px;
+      transform-style: preserve-3d;
     }
 
     .s2-telemetry-floor {
@@ -303,6 +305,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      transform-style: preserve-3d;
     }
 
     .s2-mattress {
@@ -313,32 +316,42 @@
       object-fit: contain;
     }
 
+    .s2-raw-backdrop {
+      position: absolute;
+      z-index: 1;
+    }
+
     .s2-mattress-pass {
+      position: relative;
+      z-index: 2;
       filter: drop-shadow(0 16px 12px rgba(0, 240, 255, 0.45));
     }
 
     .s2-mattress-fault {
+      position: relative;
+      z-index: 2;
       filter: drop-shadow(0 16px 12px rgba(0, 240, 255, 0.45));
     }
 
     .s2-laser-anchor {
       position: absolute;
-      left: 0;
-      right: 0;
       top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 3;
       pointer-events: none;
     }
 
     .s2-laser {
-      width: 100%;
-      height: 4px;
-      background: linear-gradient(90deg, transparent, #00E5FF, transparent);
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, transparent, #00E5FF, transparent);
       box-shadow: 0 0 22px 6px rgba(0, 229, 255, 0.7);
       opacity: 0;
     }
 
     .s2-laser-fault {
-      background: linear-gradient(90deg, transparent, #FF3366, transparent);
+      background: linear-gradient(180deg, transparent, #FF3366, transparent);
       box-shadow: 0 0 26px 8px rgba(255, 51, 102, 0.85);
     }
 
@@ -464,6 +477,7 @@
                 <div data-hf-id="hf-0g5q" class="s2-viewport">
                   <div data-hf-id="hf-g1fl" class="s2-telemetry-floor" aria-hidden="true"><div data-hf-id="hf-g1gr" class="s2-telemetry-grid"></div></div>
                   <div data-hf-id="hf-90kn" class="layout-anchor s2-mattress-anchor">
+                    <img id="s2-raw-1" class="s2-mattress s2-raw-backdrop motion-rig" src="assets/products/puffy_cloud_45deg_dirty.png" data-var-src="scene2-cloud-raw-src" alt="Cloud Raw Peel">
                     <img data-hf-id="hf-r09i" id="s2-clean-1" class="s2-mattress s2-mattress-pass motion-rig" style="opacity: 0;" src="assets/products/puffy_cloud_45deg_clean.png" data-var-src="scene2-cloud-clean-src" alt="Cloud Clean">
                   </div>
                   <div data-hf-id="hf-synm" class="layout-anchor-abs s2-laser-anchor">
@@ -494,6 +508,7 @@
                 <div data-hf-id="hf-18rs" class="s2-viewport">
                   <div data-hf-id="hf-g2fl" class="s2-telemetry-floor" aria-hidden="true"><div data-hf-id="hf-g2gr" class="s2-telemetry-grid"></div></div>
                   <div data-hf-id="hf-b9on" class="layout-anchor s2-mattress-anchor">
+                    <img id="s2-raw-2" class="s2-mattress s2-raw-backdrop motion-rig" src="assets/products/puffy_royal_45deg_dirty.png" data-var-src="scene2-royal-raw-src" alt="Royal Raw Peel">
                     <img data-hf-id="hf-81jv" id="s2-clean-2" class="s2-mattress s2-mattress-pass motion-rig" style="opacity: 0;" src="assets/products/puffy_royal_45deg_clean.png" data-var-src="scene2-royal-clean-src" alt="Royal Clean">
                   </div>
                   <div data-hf-id="hf-0bw6" class="layout-anchor-abs s2-laser-anchor">
@@ -530,6 +545,7 @@
                 <div data-hf-id="hf-yuxm" class="s2-viewport">
                   <div data-hf-id="hf-g3fl" class="s2-telemetry-floor" aria-hidden="true"><div data-hf-id="hf-g3gr" class="s2-telemetry-grid s2-telemetry-grid-fault"></div></div>
                   <div data-hf-id="hf-avdm" class="layout-anchor s2-mattress-anchor">
+                    <img id="s2-raw-3" class="s2-mattress s2-raw-backdrop motion-rig" src="assets/products/puffy_lux_45deg_dirty.png" data-var-src="scene2-lux-raw-src" alt="Lux Raw Peel">
                     <img data-hf-id="hf-zngw" id="s2-clean-3" class="s2-mattress s2-mattress-fault motion-rig" style="opacity: 0;" src="assets/products/puffy_lux_45deg_clean.png" data-var-src="scene2-lux-clean-src" alt="Lux Clean">
                   </div>
                   <div data-hf-id="hf-0q77" class="layout-anchor-abs s2-laser-anchor">
@@ -546,63 +562,141 @@
 
   <script>
     (function () {
-gsap.set("[data-hf-id=\"hf-27cq\"]", { z: 82, transformPerspective: 1080, rotationX: 6, rotationY: 0 });
       const tl = gsap.timeline({ paused: true });
 
-      // 0.00s - 1.15s: Wide 3-track overview -> push into Master Repo (relative to #s2-camera-anchor)
+      // Deterministic cubic-bezier(0.05, 0.9, 0.1, 1.0) for beat-synced conveyor & hard-brake camera impulses
+      function cubicBezier(x1, y1, x2, y2) {
+        const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+        const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+        const sampleX = (u) => ((ax * u + bx) * u + cx) * u;
+        const sampleY = (u) => ((ay * u + by) * u + cy) * u;
+        const sampleDX = (u) => (3 * ax * u + 2 * bx) * u + cx;
+        return (t) => {
+          if (t <= 0) return 0;
+          if (t >= 1) return 1;
+          let u = t;
+          for (let i = 0; i < 8; i++) {
+            const dx = sampleDX(u);
+            if (Math.abs(dx) < 1e-6) break;
+            u -= (sampleX(u) - t) / dx;
+          }
+          u = Math.max(0, Math.min(1, u));
+          return sampleY(u);
+        };
+      }
+      const snapEase = cubicBezier(0.05, 0.9, 0.1, 1.0);
+
+      // 0.00s - 1.15s: Hard-brake arrival from Scene 1 Whip-Pan -> push into Master Repo (Node 01)
       tl.fromTo(
         '#s2-camera-rig',
-        { autoAlpha: 0, scale: 0.60, x: -250, y: -120 },
-        { autoAlpha: 1, scale: 0.64, x: -230, y: -115, duration: 0.30, ease: 'power2.out' },
+        { autoAlpha: 1, scale: 0.56, x: 480, y: -120 },
+        { autoAlpha: 1, scale: 0.64, x: -230, y: -115, duration: 0.35, ease: snapEase },
         0.0
-      ).to('#s2-camera-rig', { scale: 1.12, x: 420, y: -140, duration: 0.30, ease: 'power2.inOut' }, 0.85);
+      ).to('#s2-camera-rig', { scale: 1.12, x: 420, y: -140, duration: 0.32, ease: snapEase }, 0.83);
+
+      // Shared conveyor + vertical left-to-right laser peel-off + Z-axis pop (translateZ: 10px, scale: 1.05)
+      function addTrackFlow({
+        start,
+        pulseId,
+        type1Id,
+        type2Id,
+        rawId,
+        cleanId,
+        laserId,
+        statusId,
+        skipStatusReveal = false,
+        camY,
+        camCutoutScale = 1.08,
+        cleanEndFilter = 'drop-shadow(0 22px 18px rgba(0, 240, 255, 0.62))',
+      }) {
+        const camStageAt = start + 0.87;
+        const scanAt = start + 1.24;
+        const peelAt = start + 1.32;
+        const popAt = start + 1.46;
+
+        tl.fromTo(pulseId, { strokeDashoffset: 2200 }, { strokeDashoffset: 0, duration: 0.60, ease: snapEase }, start)
+          .to('#s2-camera-rig', { scale: 1.05, x: -20, y: camY, duration: 0.40, ease: snapEase }, start)
+          .fromTo(type1Id, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.38, ease: 'steps(28)' }, start + 0.18)
+          .fromTo(type2Id, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.38, ease: 'steps(28)' }, start + 0.58)
+          // Conveyor camera snap to Cutout Node + raw card slides into gate
+          .to('#s2-camera-rig', { scale: camCutoutScale, x: -920, y: camY, duration: 0.44, ease: snapEase }, camStageAt)
+          .fromTo(rawId,
+            { x: -120, opacity: 0.9, filter: 'blur(0px)', clipPath: 'inset(0 0% 0 0%)' },
+            { x: 0, opacity: 1, duration: 0.36, ease: snapEase, immediateRender: false }, camStageAt)
+          // Vertical laser sweeps Left -> Right (452px viewport)
+          .fromTo(laserId, { opacity: 0, x: 0 }, { opacity: 1, duration: 0.06, immediateRender: false }, scanAt)
+          .to(laserId, { x: 452, duration: 0.34, ease: 'power1.inOut' }, scanAt)
+          .to(laserId, { opacity: 0, duration: 0.10 }, scanAt + 0.34)
+          // Peel-off: blurred raw backdrop wipes away as laser passes; clean cutout reveals & pops forward (Z: 10px, scale: 1.05)
+          .to(rawId, { filter: 'blur(8px)', clipPath: 'inset(0 0% 0 100%)', opacity: 0, z: -12, duration: 0.28, ease: 'power2.in' }, peelAt)
+          .fromTo(cleanId,
+            { opacity: 1, z: 0, scale: 0.98, x: 0, clipPath: 'inset(0 100% 0 0%)', filter: 'drop-shadow(0 16px 12px rgba(0, 240, 255, 0.45))' },
+            { clipPath: 'inset(0 0% 0 0%)', duration: 0.26, ease: 'power2.out', immediateRender: false }, peelAt)
+          .to(cleanId, { z: 10, scale: 1.05, filter: cleanEndFilter, duration: 0.20, ease: 'back.out(1.7)' }, popAt)
+          .to(cleanId, { x: 18, duration: 0.20, ease: snapEase }, popAt + 0.12);
+
+        if (!skipStatusReveal) {
+          tl.fromTo(statusId, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.16, ease: 'back.out(1.5)' }, popAt + 0.08);
+        }
+      }
 
       // 1.15s - 2.95s: Track 1 (Cloud) - 200 OK
-      tl.fromTo('#s2-pulse-1', { strokeDashoffset: 2200 }, { strokeDashoffset: 0, duration: 0.65, ease: 'power2.inOut' }, 1.15)
-        .to('#s2-camera-rig', { scale: 1.05, x: -20, y: 250, duration: 0.38, ease: 'power2.inOut' }, 1.15)
-        .fromTo('#s2-type-c1', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.42, ease: 'steps(28)' }, 1.35)
-        .fromTo('#s2-type-c2', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.42, ease: 'steps(28)' }, 1.78)
-        .to('#s2-camera-rig', { scale: 1.08, x: -920, y: 250, duration: 0.48, ease: 'power2.inOut' }, 2.02)
-        .fromTo('#s2-laser-1', { opacity: 0, y: 0 }, { opacity: 1, y: 230, duration: 0.36, ease: 'power1.inOut' }, 2.42)
-        .to('#s2-laser-1', { opacity: 0, duration: 0.12 }, 2.78)
-        .fromTo('#s2-clean-1', { opacity: 0 }, { opacity: 1, duration: 0.20 }, 2.65)
-        .fromTo('#s2-status-1', { opacity: 0 }, { opacity: 1, duration: 0.18 }, 2.75);
+      addTrackFlow({
+        start: 1.15,
+        pulseId: '#s2-pulse-1',
+        type1Id: '#s2-type-c1',
+        type2Id: '#s2-type-c2',
+        rawId: '#s2-raw-1',
+        cleanId: '#s2-clean-1',
+        laserId: '#s2-laser-1',
+        statusId: '#s2-status-1',
+        camY: 250,
+      });
 
       // 2.95s - 4.75s: Track 2 (Royal) - 200 OK
-      tl.fromTo('#s2-pulse-2', { strokeDashoffset: 2200 }, { strokeDashoffset: 0, duration: 0.65, ease: 'power2.inOut' }, 2.95)
-        .to('#s2-camera-rig', { scale: 1.05, x: -20, y: -180, duration: 0.38, ease: 'power2.inOut' }, 2.95)
-        .fromTo('#s2-type-r1', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.42, ease: 'steps(28)' }, 3.15)
-        .fromTo('#s2-type-r2', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.42, ease: 'steps(28)' }, 3.58)
-        .to('#s2-camera-rig', { scale: 1.08, x: -920, y: -180, duration: 0.48, ease: 'power2.inOut' }, 3.82)
-        .fromTo('#s2-laser-2', { opacity: 0, y: 0 }, { opacity: 1, y: 230, duration: 0.36, ease: 'power1.inOut' }, 4.22)
-        .to('#s2-laser-2', { opacity: 0, duration: 0.12 }, 4.58)
-        .fromTo('#s2-clean-2', { opacity: 0 }, { opacity: 1, duration: 0.20 }, 4.45)
-        .fromTo('#s2-status-2', { opacity: 0 }, { opacity: 1, duration: 0.18 }, 4.55);
+      addTrackFlow({
+        start: 2.95,
+        pulseId: '#s2-pulse-2',
+        type1Id: '#s2-type-r1',
+        type2Id: '#s2-type-r2',
+        rawId: '#s2-raw-2',
+        cleanId: '#s2-clean-2',
+        laserId: '#s2-laser-2',
+        statusId: '#s2-status-2',
+        camY: -180,
+      });
 
-      // 4.75s - 6.67s: Track 3 (Lux) - Red FAULT Blinking (6.00s - 6.67s)
-      tl.fromTo('#s2-pulse-3', { strokeDashoffset: 2200 }, { strokeDashoffset: 0, duration: 0.65, ease: 'power2.inOut' }, 4.75)
-        .to('#s2-camera-rig', { scale: 1.05, x: -20, y: -610, duration: 0.38, ease: 'power2.inOut' }, 4.75)
-        .fromTo('#s2-type-l1', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.40, ease: 'steps(28)' }, 4.95)
-        .fromTo('#s2-type-l2', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.40, ease: 'steps(28)' }, 5.35)
-        .to('#s2-camera-rig', { scale: 1.10, x: -920, y: -610, duration: 0.46, ease: 'power2.inOut' }, 5.56)
-        .fromTo('#s2-laser-3', { opacity: 0, y: 0 }, { opacity: 1, y: 230, duration: 0.35, ease: 'power1.inOut' }, 5.85)
-        .to('#s2-laser-3', { opacity: 0, duration: 0.10 }, 6.20)
-        .fromTo('#s2-clean-3', { opacity: 0, filter: 'drop-shadow(0 16px 12px rgba(0, 240, 255, 0.45))' }, { opacity: 1, filter: 'drop-shadow(0 35px 15px rgba(255, 51, 102, 0.8))', duration: 0.24, ease: 'power2.out' }, 6.00)
-        .fromTo('#s2-status-3', { opacity: 0 }, { opacity: 1, duration: 0.10 }, 6.00)
+      // 4.75s - 6.50s: Track 3 (Lux) - Peel + Red FAULT Blinking (6.00s - 6.48s)
+      addTrackFlow({
+        start: 4.75,
+        pulseId: '#s2-pulse-3',
+        type1Id: '#s2-type-l1',
+        type2Id: '#s2-type-l2',
+        rawId: '#s2-raw-3',
+        cleanId: '#s2-clean-3',
+        laserId: '#s2-laser-3',
+        statusId: '#s2-status-3',
+        skipStatusReveal: true,
+        camY: -610,
+        camCutoutScale: 1.10,
+        cleanEndFilter: 'drop-shadow(0 35px 15px rgba(255, 51, 102, 0.8))',
+      });
+
+      tl.fromTo('#s2-status-3', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.10, ease: 'back.out(1.5)' }, 6.00)
         .fromTo('#s2-fault-led', { opacity: 0 }, { opacity: 1, duration: 0.08 }, 6.00)
         .fromTo('#s2-fault-flash', { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'power2.out' }, 6.00)
-        .to('#s2-fault-flash', { opacity: 0.18, duration: 0.12, ease: 'power1.inOut' }, 6.14)
-        .to('#s2-status-3', { opacity: 0.28, duration: 0.12 }, 6.14)
-        .to('#s2-fault-led', { opacity: 0.15, duration: 0.12 }, 6.14)
-        .to('#s2-fault-flash', { opacity: 1, duration: 0.12, ease: 'power2.out' }, 6.28)
-        .to('#s2-status-3', { opacity: 1, duration: 0.12 }, 6.28)
-        .to('#s2-fault-led', { opacity: 1, duration: 0.12 }, 6.28)
-        .to('#s2-fault-flash', { opacity: 0.20, duration: 0.12, ease: 'power1.inOut' }, 6.42)
-        .to('#s2-status-3', { opacity: 0.28, duration: 0.12 }, 6.42)
-        .to('#s2-fault-led', { opacity: 0.15, duration: 0.12 }, 6.42)
-        .to('#s2-fault-flash', { opacity: 1, duration: 0.11, ease: 'power2.out' }, 6.56)
-        .to('#s2-status-3', { opacity: 1, duration: 0.11 }, 6.56)
-        .to('#s2-fault-led', { opacity: 1, duration: 0.11 }, 6.56);
+        .to('#s2-fault-flash', { opacity: 0.18, duration: 0.10, ease: 'power1.inOut' }, 6.13)
+        .to('#s2-status-3', { opacity: 0.28, duration: 0.10 }, 6.13)
+        .to('#s2-fault-led', { opacity: 0.15, duration: 0.10 }, 6.13)
+        .to('#s2-fault-flash', { opacity: 1, duration: 0.10, ease: 'power2.out' }, 6.24)
+        .to('#s2-status-3', { opacity: 1, duration: 0.10 }, 6.24)
+        .to('#s2-fault-led', { opacity: 1, duration: 0.10 }, 6.24)
+        .to('#s2-fault-flash', { opacity: 0.20, duration: 0.10, ease: 'power1.inOut' }, 6.35)
+        .to('#s2-status-3', { opacity: 0.28, duration: 0.10 }, 6.35)
+        .to('#s2-fault-led', { opacity: 0.15, duration: 0.10 }, 6.35)
+        .to('#s2-fault-flash', { opacity: 1, duration: 0.08, ease: 'power2.out' }, 6.42)
+        .to('#s2-status-3', { opacity: 1, duration: 0.08 }, 6.42)
+        .to('#s2-fault-led', { opacity: 1, duration: 0.08 }, 6.42);
 
       window.__timelines['scene_02_pipeline_flow'] = tl;
     })();

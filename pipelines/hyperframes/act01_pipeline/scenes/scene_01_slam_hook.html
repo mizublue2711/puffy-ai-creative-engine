@@ -254,6 +254,28 @@
       const CLICK = Number(vars['scene1-click-at'] ?? f(145)); // frame 145 (4.8333s, Master f145) synced to vocal "TRIGGER!" & 3D recoil
       const tl = gsap.timeline({ paused: true });
 
+      // Deterministic cubic-bezier ease solver for paused-timeline seeking
+      function cubicBezier(x1, y1, x2, y2) {
+        const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+        const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+        const sampleX = (u) => ((ax * u + bx) * u + cx) * u;
+        const sampleY = (u) => ((ay * u + by) * u + cy) * u;
+        const sampleDX = (u) => (3 * ax * u + 2 * bx) * u + cx;
+        return (t) => {
+          if (t <= 0) return 0;
+          if (t >= 1) return 1;
+          let u = t;
+          for (let i = 0; i < 8; i++) {
+            const dx = sampleDX(u);
+            if (Math.abs(dx) < 1e-6) break;
+            u -= (sampleX(u) - t) / dx;
+          }
+          u = Math.max(0, Math.min(1, u));
+          return sampleY(u);
+        };
+      }
+      const whipEase = cubicBezier(0.05, 0.9, 0.1, 1.0);
+
       // Reveal n8n dot grid & ambient bloom as camera exits the dark titanium barrel bore (f75..f90)
       tl.fromTo('#s1-grid', { opacity: 0 }, { opacity: 1, duration: f(15), ease: 'power2.out' }, f(75))
         .fromTo('#s1-bloom', { opacity: 0 }, { opacity: 1, duration: f(15), ease: 'power2.out' }, f(75));
@@ -300,15 +322,16 @@
         .to('#s1-trigger-btn', { boxShadow: baseGlow, duration: 0.25 }, CLICK + 0.06)
         .to('#s1-cursor', { autoAlpha: 0, duration: 0.18 }, CLICK + 0.2);
 
-      // One-shot whip pan f158..170: canvas glides left with bullet chase, no cut / no explosion
+      // Whip-Pan f145..f170 (25f): explosive launch synced to CLICK + diamond projectile, 4px optical blur, Hard Brake into Node 01
       // (no wrapper group: a transformed parent would isolate mix-blend-mode: screen from the dot grid)
-      const W0 = f(158), WD = f(12);
+      const W0 = f(145), WD = f(25);
       const PAN = '#s1-gun-video, #s1-shake-wrap, #s1-laser, #s1-laser-tip, #s1-ripple, #s1-trigger-btn, #s1-cursor';
-      tl.to(PAN, { x: '-=1920', duration: WD, ease: 'power3.in' }, W0)
-        .fromTo(PAN, { filter: 'blur(0px)' }, { filter: 'blur(18px)', duration: WD, ease: 'power2.in', immediateRender: false }, W0)
+      tl.to(PAN, { x: '-=1920', duration: WD, ease: whipEase }, W0)
+        .fromTo(PAN, { filter: 'blur(0px)' }, { filter: 'blur(4px)', duration: f(8), ease: 'power2.out', immediateRender: false }, W0)
+        .to(PAN, { filter: 'blur(0px)', duration: f(17), ease: 'power2.inOut' }, W0 + f(8))
         .fromTo('#s1-grid', { backgroundPosition: '0px 0px' },
-          { backgroundPosition: '-1920px 0px', duration: WD, ease: 'power3.in', immediateRender: false }, W0)
-        .to('#s1-bloom', { opacity: 0.4, duration: WD, ease: 'none' }, W0);
+          { backgroundPosition: '-1920px 0px', duration: WD, ease: whipEase, immediateRender: false }, W0)
+        .to('#s1-bloom', { opacity: 0.4, duration: WD, ease: whipEase }, W0);
 
       window.__timelines['scene_01_slam_hook'] = tl;
     })();
