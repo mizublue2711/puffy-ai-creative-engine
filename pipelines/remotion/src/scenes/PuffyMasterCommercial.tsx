@@ -5,22 +5,22 @@ import { Act02BedroomSanctuaryComposition } from "./Act02BedroomSanctuaryComposi
 import { Act03MattressAnatomyComposition } from "./Act03MattressAnatomyComposition";
 import { Act04InteractiveWebappOutro } from "./Act04InteractiveWebappOutro";
 
-export const MASTER_TOTAL_FRAMES = 1815;
+export const MASTER_TOTAL_FRAMES = 1845;
 
 const ACT_1_FROM = 0;
-const ACT_1_DUR = 825;
-const ACT_2_FROM = 825;
+const ACT_1_DUR = 855;
+const ACT_2_FROM = 855;
 const ACT_2_DUR = 300;
-const ACT_3_FROM = 1125;
+const ACT_3_FROM = 1155;
 const ACT_3_DUR = 300;
-const ACT_4_FROM = 1425;
+const ACT_4_FROM = 1455;
 const ACT_4_DUR = 390;
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-// Seam 1 @825: soft ambient fog crossfade (810 -> 840, peak at 825).
+// Seam 1 @855: soft ambient fog crossfade (840 -> 870, peak at 855).
 const FogSeam: React.FC<{ frame: number }> = ({ frame }) => {
-  const opacity = interpolate(frame, [810, 825, 840], [0, 0.6, 0], clamp);
+  const opacity = interpolate(frame, [840, 855, 870], [0, 0.6, 0], clamp);
   if (opacity <= 0) return null;
   return (
     <AbsoluteFill
@@ -35,10 +35,10 @@ const FogSeam: React.FC<{ frame: number }> = ({ frame }) => {
   );
 };
 
-// Seam 2 @1125: quick wipe bar (1119 -> 1131).
+// Seam 2 @1155: quick wipe bar (1149 -> 1161).
 const WipeSeam: React.FC<{ frame: number }> = ({ frame }) => {
-  if (frame < 1119 || frame > 1131) return null;
-  const x = interpolate(frame, [1119, 1131], [-30, 130], clamp);
+  if (frame < 1149 || frame > 1161) return null;
+  const x = interpolate(frame, [1149, 1161], [-30, 130], clamp);
   return (
     <AbsoluteFill
       style={{
@@ -63,29 +63,13 @@ const WipeSeam: React.FC<{ frame: number }> = ({ frame }) => {
   );
 };
 
-// Seam 3 @1425: hard cut (zero gap) + 3-frame micro-bloom flash (1423 -> 1426).
-const BloomSeam: React.FC<{ frame: number }> = ({ frame }) => {
-  const opacity = interpolate(frame, [1423, 1424, 1426], [0, 0.45, 0], clamp);
-  if (opacity <= 0) return null;
-  return (
-    <AbsoluteFill
-      style={{
-        zIndex: 100,
-        pointerEvents: "none",
-        opacity,
-        background:
-          "radial-gradient(circle at 50% 50%, rgba(255,255,255,1) 0%, rgba(160,200,255,0.6) 50%, rgba(160,200,255,0) 100%)",
-        mixBlendMode: "screen",
-      }}
-    />
-  );
-};
+// Seam 3 @1455: pure zero-gap hard cut (no overlay).
 
 export const PuffyMasterCommercial: React.FC = () => {
   const frame = useCurrentFrame();
 
-  // Subtle push into Act 03 (1119 -> 1140 settles back to 1.0).
-  const push = interpolate(frame, [1119, 1125, 1140], [1, 1.04, 1], clamp);
+  // Subtle push into Act 03 (1149 -> 1170 settles back to 1.0).
+  const push = interpolate(frame, [1149, 1155, 1170], [1, 1.04, 1], clamp);
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#0B0D11" }}>
@@ -107,7 +91,6 @@ export const PuffyMasterCommercial: React.FC = () => {
       </Sequence>
       <FogSeam frame={frame} />
       <WipeSeam frame={frame} />
-      <BloomSeam frame={frame} />
     </AbsoluteFill>
   );
 };

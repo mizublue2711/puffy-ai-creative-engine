@@ -10,21 +10,21 @@ import {
 } from "remotion";
 import { Act01WoolMeadowStage } from "./Act01WoolMeadowStage";
 
-const PIPELINE_DURATION_FRAMES = 465; // 15.50s @ 30fps
+const PIPELINE_DURATION_FRAMES = 495; // 16.50s @ 30fps
 const MEADOW_DURATION_FRAMES = 360; // 8.00s biphasic stage + 4.00s 360° tour @ 30fps
 const SEAM_TRANSITION_FRAMES = 12;
 
 /**
  * Act01MasterComposition
- * 825-frame (27.50s @ 30fps) Master Seam Integration for Act 1:
- * - Sequence 01 (0..465): HyperFrames pipeline render (act01_pipeline.mp4), ending on #0B0D11.
- * - Sequence 02 (465..825): Act01WoolMeadowStage emerging from #0B0D11 via a 12-frame
+ * 855-frame (28.50s @ 30fps) Master Seam Integration for Act 1:
+ * - Sequence 01 (0..495): HyperFrames pipeline render (act01_pipeline.mp4), ending on #0B0D11.
+ * - Sequence 02 (495..855): Act01WoolMeadowStage emerging from #0B0D11 via a 12-frame
  *   luma/fade dissolve into morning mist #E3DFD5, followed by 4.0s 360° tour.
  */
 export const Act01MasterComposition: React.FC = () => {
   const frame = useCurrentFrame();
 
-  // 12-frame seam transition at frame 465: #0B0D11 -> #E3DFD5 morning mist reveal
+  // 12-frame seam transition at frame 495: #0B0D11 -> #E3DFD5 morning mist reveal
   const darkVeilOpacity = interpolate(
     frame - PIPELINE_DURATION_FRAMES,
     [0, SEAM_TRANSITION_FRAMES],
@@ -72,7 +72,7 @@ export const Act01MasterComposition: React.FC = () => {
           }}
         />
 
-        {/* #0B0D11 seam veil dissolving over 12 frames (f465..477) */}
+        {/* #0B0D11 seam veil dissolving over 12 frames (f495..507) */}
         {darkVeilOpacity > 0 && (
           <AbsoluteFill
             style={{
