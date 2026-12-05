@@ -3,15 +3,14 @@ import {
   AbsoluteFill,
   Easing,
   Img,
+  OffthreadVideo,
   Sequence,
-  Video,
   interpolate,
   spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import act1Manifest from "../config/act1_manifest.json";
 import { DustField, HudCalloutLine, SpotlightSweep } from "../components";
 import {
   AUDIO_BEAT_MAP,
@@ -824,12 +823,12 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = ({
         </div>
       </div>
 
-      {/* Beat 5 (f300..420, 120f = 4.0s): Smooth Crossfade to 360° Cinematic Tour */}
+      {/* Beat 5 (f240..360, 120f = 4.0s): Smooth Crossfade to 360° Cinematic Tour */}
       {frame >= handoffStart && (
         <Sequence from={handoffStart} durationInFrames={SCENE_DURATION_FRAMES - handoffStart}>
           <AbsoluteFill style={{ opacity: videoOpacity }}>
-            <Video
-              src={staticFile(act1Manifest.cinematicTourSource)}
+            <OffthreadVideo
+              src={staticFile("assets/act1/cinematic_tour_360.mp4")}
               muted
               style={{ width: "100%", height: "100%", objectFit: "cover" }}
             />

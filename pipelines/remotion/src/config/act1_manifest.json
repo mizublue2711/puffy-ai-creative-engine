@@ -4,7 +4,7 @@
   "fps": 30,
   "cameraTilt": { "rotateX": 55, "rotateZ": -35 },
   "handoffFrame": 250,
-  "cinematicTourSource": "assets/act1/cinematic_tour_360.webm",
+  "cinematicTourSource": "assets/act1/cinematic_tour_360.mp4",
   "layers": [
     {
       "id": "PASS_00_DAWN_SKY",
