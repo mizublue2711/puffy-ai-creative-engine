@@ -1315,6 +1315,7 @@
 │   │   │       │   ├── act01_pipeline.mp4
 │   │   │       │   ├── cinematic_tour_360.webm
 │   │   │       │   ├── digital_trigger_gun_shot.mp4
+│   │   │       │   ├── gun_barrel_intro.mp4
 │   │   │       │   ├── pass00_dawn_sky.png
 │   │   │       │   ├── pass01_meadow_clean.png
 │   │   │       │   ├── pass02_sheep_flock.png
@@ -1382,6 +1383,7 @@
 │   │   │   ├── config/
 │   │   │   │   └── act1_manifest.json
 │   │   │   ├── scenes/
+│   │   │   │   ├── Act01GunBarrelIntro.tsx
 │   │   │   │   ├── Act01MasterComposition.tsx
 │   │   │   │   ├── Act01MasterDraft.tsx
 │   │   │   │   ├── Act01TriggerGunShot.tsx
