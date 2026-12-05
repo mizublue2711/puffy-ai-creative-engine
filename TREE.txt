@@ -1339,6 +1339,8 @@
 │   │   │   │       ├── macro_foam_dent_closeup.mp4
 │   │   │   │       └── screen_tactile_rebound_demo.mp4
 │   │   │   └── audio/
+│   │   │       ├── sfx/
+│   │   │       │   └── sub_bass_slam.wav
 │   │   │       └── vocals/
 │   │   │           ├── vocal_01_hook.wav
 │   │   │           ├── vocal_02_anomaly.wav

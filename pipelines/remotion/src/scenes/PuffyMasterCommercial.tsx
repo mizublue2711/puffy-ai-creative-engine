@@ -112,6 +112,20 @@ export const PuffyMasterCommercial: React.FC = () => {
       <Sequence from={1800} name="Vocal_04_Outro">
         <Audio src={staticFile("audio/vocals/vocal_04_outro.wav")} volume={1.0} />
       </Sequence>
+
+      {/* Act 01 Kinetic Typography 808 Sub-Bass Slams (frame-exact to 9d2e903) */}
+      <Sequence from={45} name="SFX_Bass_Chunk1_WhatHappens">
+        <Audio src={staticFile("audio/sfx/sub_bass_slam.wav")} volume={0.8} />
+      </Sequence>
+      <Sequence from={73} name="SFX_Bass_Chunk2_InTheMillisecond">
+        <Audio src={staticFile("audio/sfx/sub_bass_slam.wav")} volume={0.85} />
+      </Sequence>
+      <Sequence from={101} name="SFX_Bass_Chunk3_AfterYouHit">
+        <Audio src={staticFile("audio/sfx/sub_bass_slam.wav")} volume={0.9} />
+      </Sequence>
+      <Sequence from={145} name="SFX_Bass_Chunk4_TriggerClimax">
+        <Audio src={staticFile("audio/sfx/sub_bass_slam.wav")} volume={1.0} />
+      </Sequence>
     </AbsoluteFill>
   );
 };
