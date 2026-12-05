@@ -945,8 +945,7 @@
 │   ├── VIDEO_PIPELINE_PROTOCOL.md
 │   └── 🛡️ THE BULLETPROOF UI DOCK PROTOCOL
 ├── notebooklm_export/
-│   ├── .agent_skills.txt
-│   ├── .agent_tasks.txt
+│   ├── .agents_skills.txt
 │   ├── .secrets.txt
 │   ├── assets.txt
 │   ├── assets_cutouts.txt
@@ -954,12 +953,15 @@
 │   ├── config.txt
 │   ├── config_schemas.txt
 │   ├── docs.txt
+│   ├── pipelines.txt
 │   ├── pipelines_banner_engine.txt
+│   ├── pipelines_hyperframes.txt
 │   ├── pipelines_remotion.txt
 │   ├── root.txt
 │   ├── scripts.txt
 │   ├── scripts_lib.txt
 │   ├── shared_assets_lego.txt
+│   ├── src_components.txt
 │   ├── webapp.txt
 │   ├── webapp_scripts.txt
 │   └── webapp_src.txt

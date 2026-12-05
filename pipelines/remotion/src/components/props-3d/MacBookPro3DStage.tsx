@@ -338,6 +338,7 @@ export const MacBookPro3DStage: React.FC<MacBookPro3DStageProps> = ({
     const texture = new THREE.VideoTexture(video);
     texture.minFilter = THREE.LinearFilter;
     texture.magFilter = THREE.LinearFilter;
+    texture.colorSpace = THREE.SRGBColorSpace;
     texture.format = THREE.RGBAFormat;
 
     setInternalVideoTexture(texture);
@@ -822,7 +823,7 @@ export const MacBookPro3DStage: React.FC<MacBookPro3DStageProps> = ({
             </mesh>
 
             {/* Internal Bezel Border Frame */}
-            <mesh position={[0, -0.001, 0]}>
+            <mesh position={[0, -0.001, 0]} rotation={[Math.PI / 2, 0, 0]}>
               <planeGeometry args={[baseWidth - 0.04, baseDepth - 0.04]} />
               <meshStandardMaterial
                 color={bezelColor}
@@ -832,30 +833,31 @@ export const MacBookPro3DStage: React.FC<MacBookPro3DStageProps> = ({
             </mesh>
 
             {/* High-Luminance Active Screen Surface (16:10 Display) */}
-            <mesh position={[0, -0.003, 0.016]}>
+            <mesh position={[0, -0.003, 0.016]} rotation={[Math.PI / 2, 0, 0]}>
               <planeGeometry args={[screenWidth, screenHeight]} />
               <meshStandardMaterial
                 map={activeTexture || undefined}
                 color={activeTexture ? '#ffffff' : '#07080b'}
-                roughness={0.25}
-                metalness={0.05}
-                emissive={activeTexture ? '#22222a' : '#030406'}
+                roughness={0.22}
+                metalness={0.04}
+                emissive={activeTexture ? '#ffffff' : '#030406'}
+                emissiveMap={activeTexture || undefined}
                 emissiveIntensity={screenEmissive}
               />
             </mesh>
 
             {/* Front Anti-Reflective PBR Physical Glass Shield */}
-            <mesh position={[0, -0.006, 0.018]}>
+            <mesh position={[0, -0.006, 0.018]} rotation={[Math.PI / 2, 0, 0]}>
               <planeGeometry args={[screenWidth + 0.04, screenHeight + 0.04]} />
               <meshPhysicalMaterial
-                roughness={0.05}
+                color="#ffffff"
+                roughness={0.06}
                 metalness={0.05}
-                transmission={0.96}
-                ior={1.5}
                 clearcoat={1.0}
-                clearcoatRoughness={0.02}
+                clearcoatRoughness={0.04}
                 transparent={true}
-                opacity={1.0}
+                opacity={0.08}
+                depthWrite={false}
               />
             </mesh>
 
@@ -866,7 +868,7 @@ export const MacBookPro3DStage: React.FC<MacBookPro3DStageProps> = ({
             </mesh>
 
             {/* Camera Lens Indicator Dot */}
-            <mesh position={[0, -0.005, -baseDepth / 2 + 0.14]}>
+            <mesh position={[0, -0.005, -baseDepth / 2 + 0.14]} rotation={[Math.PI / 2, 0, 0]}>
               <circleGeometry args={[0.012, 16]} />
               <meshBasicMaterial color="#112233" />
             </mesh>
