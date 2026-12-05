@@ -1289,6 +1289,7 @@
 │   │   │       ├── act1/
 │   │   │       │   ├── act01_pipeline.mp4
 │   │   │       │   ├── cinematic_tour_360.webm
+│   │   │       │   ├── digital_trigger_gun_shot.mp4
 │   │   │       │   ├── pass00_dawn_sky.png
 │   │   │       │   ├── pass01_meadow_clean.png
 │   │   │       │   ├── pass02_sheep_flock.png
@@ -1312,6 +1313,8 @@
 │   │   │       └── act4/
 │   │   │           ├── macro_foam_dent_closeup.mp4
 │   │   │           └── screen_tactile_rebound_demo.mp4
+│   │   ├── scripts/
+│   │   │   └── render-trigger-gun-shot.mjs
 │   │   ├── src/
 │   │   │   ├── components/
 │   │   │   │   ├── motion/
@@ -1354,6 +1357,7 @@
 │   │   │   ├── scenes/
 │   │   │   │   ├── Act01MasterComposition.tsx
 │   │   │   │   ├── Act01MasterDraft.tsx
+│   │   │   │   ├── Act01TriggerGunShot.tsx
 │   │   │   │   ├── Act01WoolMeadowStage.tsx
 │   │   │   │   ├── Act02BedroomSanctuaryComposition.tsx
 │   │   │   │   ├── Act03MattressAnatomyComposition.tsx
