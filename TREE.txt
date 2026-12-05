@@ -1295,50 +1295,56 @@
 │   │   └── .gitkeep
 │   ├── remotion/
 │   │   ├── public/
-│   │   │   └── assets/
-│   │   │       ├── act0/
-│   │   │       │   ├── products/
-│   │   │       │   │   ├── puffy_cloud_45deg_clean.png
-│   │   │       │   │   ├── puffy_cloud_45deg_dirty.png
-│   │   │       │   │   ├── puffy_lux_45deg_clean.png
-│   │   │       │   │   ├── puffy_lux_45deg_dirty.png
-│   │   │       │   │   ├── puffy_royal_45deg_clean.png
-│   │   │       │   │   └── puffy_royal_45deg_dirty.png
-│   │   │       │   └── ui/
-│   │   │       │       ├── action_buttons.svg
-│   │   │       │       ├── badge_error_red.svg
-│   │   │       │       ├── badge_pass_green.svg
-│   │   │       │       ├── btn_delete.svg
-│   │   │       │       ├── btn_enter_to_dream.svg
-│   │   │       │       └── cursor_macos.svg
-│   │   │       ├── act1/
-│   │   │       │   ├── act01_pipeline.mp4
-│   │   │       │   ├── cinematic_tour_360.webm
-│   │   │       │   ├── digital_trigger_gun_shot.mp4
-│   │   │       │   ├── gun_barrel_intro.mp4
-│   │   │       │   ├── pass00_dawn_sky.png
-│   │   │       │   ├── pass01_meadow_clean.png
-│   │   │       │   ├── pass02_sheep_flock.png
-│   │   │       │   ├── pass03_mattress_pad.png
-│   │   │       │   └── puffy_cloud_logo.svg
-│   │   │       ├── act2/
-│   │   │       │   ├── act2_manifest.json
-│   │   │       │   ├── shot01_classic_japandi_cloud.mp4
-│   │   │       │   ├── shot02_modern_nordic_lux.mp4
-│   │   │       │   ├── shot03_classic_midcentury_royal.mp4
-│   │   │       │   ├── shot04_modern_urban_cloud.mp4
-│   │   │       │   ├── shot05_classic_nordic_lux.mp4
-│   │   │       │   ├── shot06_modern_japandi_royal.mp4
-│   │   │       │   ├── shot07_classic_urban_lux.mp4
-│   │   │       │   └── shot08_hero_classic_japandi_royal.mp4
-│   │   │       ├── act3/
-│   │   │       │   ├── act3_manifest.json
-│   │   │       │   ├── clip01_core_explosion_bloom.mp4
-│   │   │       │   ├── clip02_hero_coils_inspection.mp4
-│   │   │       │   └── clip03_magnetic_snap_back.mp4
-│   │   │       └── act4/
-│   │   │           ├── macro_foam_dent_closeup.mp4
-│   │   │           └── screen_tactile_rebound_demo.mp4
+│   │   │   ├── assets/
+│   │   │   │   ├── act0/
+│   │   │   │   │   ├── products/
+│   │   │   │   │   │   ├── puffy_cloud_45deg_clean.png
+│   │   │   │   │   │   ├── puffy_cloud_45deg_dirty.png
+│   │   │   │   │   │   ├── puffy_lux_45deg_clean.png
+│   │   │   │   │   │   ├── puffy_lux_45deg_dirty.png
+│   │   │   │   │   │   ├── puffy_royal_45deg_clean.png
+│   │   │   │   │   │   └── puffy_royal_45deg_dirty.png
+│   │   │   │   │   └── ui/
+│   │   │   │   │       ├── action_buttons.svg
+│   │   │   │   │       ├── badge_error_red.svg
+│   │   │   │   │       ├── badge_pass_green.svg
+│   │   │   │   │       ├── btn_delete.svg
+│   │   │   │   │       ├── btn_enter_to_dream.svg
+│   │   │   │   │       └── cursor_macos.svg
+│   │   │   │   ├── act1/
+│   │   │   │   │   ├── act01_pipeline.mp4
+│   │   │   │   │   ├── cinematic_tour_360.webm
+│   │   │   │   │   ├── digital_trigger_gun_shot.mp4
+│   │   │   │   │   ├── gun_barrel_intro.mp4
+│   │   │   │   │   ├── pass00_dawn_sky.png
+│   │   │   │   │   ├── pass01_meadow_clean.png
+│   │   │   │   │   ├── pass02_sheep_flock.png
+│   │   │   │   │   ├── pass03_mattress_pad.png
+│   │   │   │   │   └── puffy_cloud_logo.svg
+│   │   │   │   ├── act2/
+│   │   │   │   │   ├── act2_manifest.json
+│   │   │   │   │   ├── shot01_classic_japandi_cloud.mp4
+│   │   │   │   │   ├── shot02_modern_nordic_lux.mp4
+│   │   │   │   │   ├── shot03_classic_midcentury_royal.mp4
+│   │   │   │   │   ├── shot04_modern_urban_cloud.mp4
+│   │   │   │   │   ├── shot05_classic_nordic_lux.mp4
+│   │   │   │   │   ├── shot06_modern_japandi_royal.mp4
+│   │   │   │   │   ├── shot07_classic_urban_lux.mp4
+│   │   │   │   │   └── shot08_hero_classic_japandi_royal.mp4
+│   │   │   │   ├── act3/
+│   │   │   │   │   ├── act3_manifest.json
+│   │   │   │   │   ├── clip01_core_explosion_bloom.mp4
+│   │   │   │   │   ├── clip02_hero_coils_inspection.mp4
+│   │   │   │   │   └── clip03_magnetic_snap_back.mp4
+│   │   │   │   └── act4/
+│   │   │   │       ├── macro_foam_dent_closeup.mp4
+│   │   │   │       └── screen_tactile_rebound_demo.mp4
+│   │   │   └── audio/
+│   │   │       └── vocals/
+│   │   │           ├── vocal_01_hook.wav
+│   │   │           ├── vocal_02_anomaly.wav
+│   │   │           ├── vocal_03_snap.wav
+│   │   │           └── vocal_04_outro.wav
 │   │   ├── scripts/
 │   │   │   ├── render-trigger-gun-shot.mjs
 │   │   │   ├── seam_stills.sh

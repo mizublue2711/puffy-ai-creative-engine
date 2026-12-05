@@ -1,5 +1,12 @@
 import React from "react";
-import { AbsoluteFill, Sequence, interpolate, useCurrentFrame } from "remotion";
+import {
+  AbsoluteFill,
+  Audio,
+  Sequence,
+  interpolate,
+  staticFile,
+  useCurrentFrame,
+} from "remotion";
 import { Act01MasterComposition } from "./Act01MasterComposition";
 import { Act02BedroomSanctuaryComposition } from "./Act02BedroomSanctuaryComposition";
 import { Act03MattressAnatomyComposition } from "./Act03MattressAnatomyComposition";
@@ -91,6 +98,20 @@ export const PuffyMasterCommercial: React.FC = () => {
       </Sequence>
       <FogSeam frame={frame} />
       <WipeSeam frame={frame} />
+
+      {/* Master Hip-Hop Vocal Stems */}
+      <Sequence from={45} name="Vocal_01_Hook">
+        <Audio src={staticFile("audio/vocals/vocal_01_hook.wav")} volume={1.0} />
+      </Sequence>
+      <Sequence from={390} name="Vocal_02_Anomaly">
+        <Audio src={staticFile("audio/vocals/vocal_02_anomaly.wav")} volume={1.0} />
+      </Sequence>
+      <Sequence from={1445} name="Vocal_03_Snap">
+        <Audio src={staticFile("audio/vocals/vocal_03_snap.wav")} volume={1.0} />
+      </Sequence>
+      <Sequence from={1800} name="Vocal_04_Outro">
+        <Audio src={staticFile("audio/vocals/vocal_04_outro.wav")} volume={1.0} />
+      </Sequence>
     </AbsoluteFill>
   );
 };
