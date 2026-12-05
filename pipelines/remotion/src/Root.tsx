@@ -20,9 +20,16 @@ import { Act03MattressAnatomyComposition } from "./scenes/Act03MattressAnatomyCo
 import { Act04InteractiveWebappOutro } from "./scenes/Act04InteractiveWebappOutro";
 import { PuffyMasterCommercial } from "./scenes/PuffyMasterCommercial";
 import { Act00StudioStage } from "./components/studio/Act00StudioStage";
+import saasDemoConfig from "../site-configs/templates/saas-demo.json";
+import { universalWebAppSchema } from "./schemas/templates/universalWebAppSchema";
+import {
+  MASTER_TOTAL_FRAMES,
+  SaaSMasterCommercialTemplate,
+} from "./scenes/templates/SaaSMasterCommercialTemplate";
 
 const FPS = 30;
 const DEFAULT_FRAMES = remotionPropsSchema.properties.durationInFrames.default ?? 300;
+const saasTemplateProps = universalWebAppSchema.parse(saasDemoConfig);
 
 export const RemotionRoot: React.FC = () => {
   const baseProps: PuffyRemotionProps = {
@@ -139,6 +146,15 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1920}
         height={1080}
+      />
+      <Composition
+        id="SaaSMasterCommercialTemplate"
+        component={SaaSMasterCommercialTemplate}
+        durationInFrames={MASTER_TOTAL_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={saasTemplateProps}
       />
       <Composition
         id="TestStudioStage"

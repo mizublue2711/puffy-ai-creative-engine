@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="48" viewBox="0 0 216 48" fill="none">
+  <path d="M24 3 44 14.5v19L24 45 4 33.5v-19L24 3Z" fill="#B6FF4A"/>
+  <path d="m16 24 5.2 5.2L32.5 18" stroke="#0B0D11" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="56" y="33" fill="#F6F7F9" font-family="Arial, sans-serif" font-size="27" font-weight="700">AcmeFlow</text>
+</svg>

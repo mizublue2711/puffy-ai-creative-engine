@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+  <rect width="1600" height="1000" rx="32" fill="#F7F8FA"/>
+  <rect width="1600" height="92" rx="32" fill="#10141B"/>
+  <path d="M0 60h1600v32H0z" fill="#10141B"/>
+  <path d="M52 34 68 43v18L52 70 36 61V43l16-9Z" fill="#B6FF4A"/>
+  <path d="m46 52 4 4 8-9" stroke="#10141B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="61" fill="#F6F7F9" font-family="Arial, sans-serif" font-size="28" font-weight="700">AcmeFlow</text>
+  <rect x="36" y="126" width="300" height="830" rx="20" fill="#FFFFFF"/>
+  <rect x="380" y="126" width="1184" height="230" rx="20" fill="#FFFFFF"/>
+  <rect x="412" y="160" width="260" height="18" rx="9" fill="#D9DEE6"/>
+  <rect x="412" y="198" width="490" height="34" rx="8" fill="#1B222D"/>
+  <rect x="412" y="254" width="330" height="18" rx="9" fill="#A8B1BE"/>
+  <rect x="1310" y="180" width="210" height="60" rx="14" fill="#B6FF4A"/>
+  <text x="1360" y="218" fill="#10141B" font-family="Arial, sans-serif" font-size="22" font-weight="700">New workflow</text>
+  <rect x="380" y="390" width="360" height="240" rx="20" fill="#FFFFFF"/>
+  <rect x="762" y="390" width="360" height="240" rx="20" fill="#FFFFFF"/>
+  <rect x="1144" y="390" width="420" height="240" rx="20" fill="#FFFFFF"/>
+  <text x="414" y="442" fill="#677181" font-family="Arial, sans-serif" font-size="22">Tasks automated</text>
+  <text x="414" y="520" fill="#10141B" font-family="Arial, sans-serif" font-size="54" font-weight="700">1,284</text>
+  <text x="796" y="442" fill="#677181" font-family="Arial, sans-serif" font-size="22">Hours saved</text>
+  <text x="796" y="520" fill="#10141B" font-family="Arial, sans-serif" font-size="54" font-weight="700">426.5</text>
+  <text x="1178" y="442" fill="#677181" font-family="Arial, sans-serif" font-size="22">Successful runs</text>
+  <text x="1178" y="520" fill="#10141B" font-family="Arial, sans-serif" font-size="54" font-weight="700">99.9%</text>
+  <rect x="380" y="664" width="1184" height="292" rx="20" fill="#FFFFFF"/>
+  <text x="416" y="718" fill="#10141B" font-family="Arial, sans-serif" font-size="24" font-weight="700">Recent workflows</text>
+  <path d="M416 754h1112M416 816h1112M416 878h1112" stroke="#E8EBF0" stroke-width="2"/>
+  <circle cx="442" cy="786" r="10" fill="#B6FF4A"/>
+  <circle cx="442" cy="848" r="10" fill="#B6FF4A"/>
+  <circle cx="442" cy="910" r="10" fill="#B6FF4A"/>
+  <text x="470" y="794" fill="#26303D" font-family="Arial, sans-serif" font-size="20">Lead enrichment</text>
+  <text x="470" y="856" fill="#26303D" font-family="Arial, sans-serif" font-size="20">Customer onboarding</text>
+  <text x="470" y="918" fill="#26303D" font-family="Arial, sans-serif" font-size="20">Weekly analytics digest</text>
+</svg>

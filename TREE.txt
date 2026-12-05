@@ -4,6 +4,14 @@
 # Mọi file/folder được phép tồn tại đều phải có tên trong sổ hộ khẩu này.
 # ==============================================================================
 
+├── .agent/
+│   └── tasks/
+│       ├── step-01-dynamic-hook-stage.md
+│       ├── step-01-dynamic-scene-props.md
+│       ├── step-01-isolated-scene-copies.md
+│       ├── step-01-master-registration.md
+│       ├── step-01-universal-schema-and-sample.md
+│       └── step-01-verification-and-commit.md
 ├── .agents/
 │   └── skills/
 │       ├── figma/
@@ -1363,6 +1371,7 @@
 │   │   │   │   ├── act1/
 │   │   │   │   │   ├── act01_gun_oneshot.mp4
 │   │   │   │   │   ├── act01_pipeline.mp4
+│   │   │   │   │   ├── cinematic_tour_360.mp4
 │   │   │   │   │   ├── cinematic_tour_360.webm
 │   │   │   │   │   ├── digital_trigger_gun_shot.mp4
 │   │   │   │   │   ├── gun_barrel_intro.mp4
@@ -1386,9 +1395,12 @@
 │   │   │   │   │   ├── clip01_core_explosion_bloom.mp4
 │   │   │   │   │   ├── clip02_hero_coils_inspection.mp4
 │   │   │   │   │   └── clip03_magnetic_snap_back.mp4
-│   │   │   │   └── act4/
-│   │   │   │       ├── macro_foam_dent_closeup.mp4
-│   │   │   │       └── screen_tactile_rebound_demo.mp4
+│   │   │   │   ├── act4/
+│   │   │   │   │   ├── macro_foam_dent_closeup.mp4
+│   │   │   │   │   └── screen_tactile_rebound_demo.mp4
+│   │   │   │   └── templates/
+│   │   │   │       ├── saas-demo-dashboard.svg
+│   │   │   │       └── saas-demo-logo.svg
 │   │   │   └── audio/
 │   │   │       ├── ambience/
 │   │   │       │   ├── magnetic_snap.wav
@@ -1410,6 +1422,9 @@
 │   │   │   ├── render-trigger-gun-shot.mjs
 │   │   │   ├── seam_stills.sh
 │   │   │   └── seam_stills2.sh
+│   │   ├── site-configs/
+│   │   │   └── templates/
+│   │   │       └── saas-demo.json
 │   │   ├── src/
 │   │   │   ├── components/
 │   │   │   │   ├── motion/
@@ -1454,6 +1469,12 @@
 │   │   │   ├── data/
 │   │   │   │   └── audio_beat_map.json
 │   │   │   ├── scenes/
+│   │   │   │   ├── templates/
+│   │   │   │   │   ├── SaaSMasterCommercialTemplate.tsx
+│   │   │   │   │   ├── TemplateAct01SlamHookStage.tsx
+│   │   │   │   │   ├── TemplateAct02GlassSlatesStage.tsx
+│   │   │   │   │   ├── TemplateAct03BentoFeaturesStage.tsx
+│   │   │   │   │   └── TemplateAct04MacBookOutroStage.tsx
 │   │   │   │   ├── Act01GunBarrelIntro.tsx
 │   │   │   │   ├── Act01GunOneShot.tsx
 │   │   │   │   ├── Act01MasterComposition.tsx
@@ -1464,6 +1485,9 @@
 │   │   │   │   ├── Act03MattressAnatomyComposition.tsx
 │   │   │   │   ├── Act04InteractiveWebappOutro.tsx
 │   │   │   │   └── PuffyMasterCommercial.tsx
+│   │   │   ├── schemas/
+│   │   │   │   └── templates/
+│   │   │   │       └── universalWebAppSchema.ts
 │   │   │   ├── utils/
 │   │   │   │   └── useAudioReactive.ts
 │   │   │   ├── assets.d.ts

@@ -1,0 +1,51 @@
+{
+  "brand": {
+    "name": "AcmeFlow",
+    "domain": "acmeflow.ai",
+    "logoUrl": "assets/templates/saas-demo-logo.svg",
+    "primaryColor": "#B6FF4A",
+    "accentNeonColor": "#00E5FF",
+    "bgDarkColor": "#0B0D11"
+  },
+  "hook": {
+    "slamLines": "AUTOMATE\nTHE BUSYWORK\nWITH AI",
+    "triggerButtonText": "START AUTOMATING"
+  },
+  "act2Architecture": {
+    "title": "One Platform. Every Workflow.",
+    "subtitle": "Connect, orchestrate, and optimize your team's work.",
+    "glassLayerLabels": "INPUTS // YOUR TOOLS\nORCHESTRATION // AI AGENTS\nEXECUTION // AUTOMATIONS\nINSIGHTS // LIVE RESULTS"
+  },
+  "act3Features": [
+    {
+      "title": "Workflow Automation",
+      "metricValue": "10x",
+      "metricLabel": "FASTER OPERATIONS",
+      "description": "Automate repetitive tasks across your entire stack."
+    },
+    {
+      "title": "AI Orchestration",
+      "metricValue": "24/7",
+      "metricLabel": "ALWAYS ON",
+      "description": "Coordinate agents and services without manual handoffs."
+    },
+    {
+      "title": "Unified Integrations",
+      "metricValue": "200+",
+      "metricLabel": "CONNECTED APPS",
+      "description": "Bring your team's favorite tools into one workflow."
+    },
+    {
+      "title": "Live Analytics",
+      "metricValue": "99.9%",
+      "metricLabel": "RUN RELIABILITY",
+      "description": "See every run, result, and opportunity to improve."
+    }
+  ],
+  "act4Outro": {
+    "appUrl": "https://app.acmeflow.ai",
+    "ctaHeadline": "Let your best work run itself.",
+    "ctaButtonText": "Launch AcmeFlow",
+    "screenshotPath": "assets/templates/saas-demo-dashboard.svg"
+  }
+}
