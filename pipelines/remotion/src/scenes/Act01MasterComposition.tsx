@@ -10,18 +10,17 @@ import {
 } from "remotion";
 import { Act01WoolMeadowStage } from "./Act01WoolMeadowStage";
 
-const INTRO_DURATION_FRAMES = 45; // 1.50s @ 30fps (gun_barrel_intro.mp4)
-const PIPELINE_DURATION_FRAMES = 495; // 16.50s @ 30fps
-const MEADOW_START_FRAME = INTRO_DURATION_FRAMES + PIPELINE_DURATION_FRAMES; // 540
+const PIPELINE_DURATION_FRAMES = 540; // 18.00s @ 30fps (Unified 170f One-Shot + Scene 2 + Scene 3)
+const MEADOW_START_FRAME = PIPELINE_DURATION_FRAMES; // 540
 const MEADOW_DURATION_FRAMES = 360; // 8.00s biphasic stage + 4.00s 360° tour @ 30fps
 const SEAM_TRANSITION_FRAMES = 12;
 
 /**
  * Act01MasterComposition
  * 900-frame (30.00s @ 30fps) Master Seam Integration for Act 1:
- * - Sequence 00 (0..45): Gun barrel intro (gun_barrel_intro.mp4), zero-gap hard cut into Sequence 01.
- * - Sequence 01 (45..540): HyperFrames pipeline render (act01_pipeline.mp4), ending on #0B0D11.
- * - Sequence 02 (540..900): Act01WoolMeadowStage emerging from #0B0D11 via a 12-frame
+ * - Sequence 00 (0..540): Unified HyperFrames pipeline render (act01_pipeline.mp4) with embedded
+ *   170f 3D Gun One-Shot (Seam 0 at f44->f45 eliminated completely), ending on #0B0D11.
+ * - Sequence 01 (540..900): Act01WoolMeadowStage emerging from #0B0D11 via a 12-frame
  *   luma/fade dissolve into morning mist #E3DFD5, followed by 4.0s 360° tour.
  */
 export const Act01MasterComposition: React.FC = () => {
@@ -51,16 +50,10 @@ export const Act01MasterComposition: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#0B0D11" }}>
-      <Sequence from={0} durationInFrames={INTRO_DURATION_FRAMES}>
-        <OffthreadVideo
-          src={staticFile("assets/act1/gun_barrel_intro.mp4")}
-          style={{ width: "100%", height: "100%", objectFit: "cover" }}
-        />
-      </Sequence>
-
       <Sequence
-        from={INTRO_DURATION_FRAMES}
+        from={0}
         durationInFrames={PIPELINE_DURATION_FRAMES}
+        name="Act01_Unified_Pipeline"
       >
         <OffthreadVideo
           src={staticFile("assets/act1/act01_pipeline.mp4")}

@@ -987,7 +987,6 @@
 │   │   │   │   │   ├── checks/
 │   │   │   │   │   │   ├── 02a2f07a-0305-4dcf-8fdc-899f9d090479.json
 │   │   │   │   │   │   ├── 18b5495f-4cd7-4dd0-9125-0c3f836db10a.json
-│   │   │   │   │   │   ├── ac43b8a1-2f77-4aae-9db3-7c285a0debf3.json
 │   │   │   │   │   │   ├── b21a02d4-1746-4e8a-82f3-765a196e162b.json
 │   │   │   │   │   │   └── f0c8cb60-973f-4505-acd3-0ff7b0793273.json
 │   │   │   │   │   └── snapshots/
@@ -1102,6 +1101,7 @@
 │   │   │   │   ├── v5_e37f86fbe8adf234_1a31a1fa16930b19_jpeg_source_index.html_1920x1080_1920x1080_1796360346124_0.00.jpg
 │   │   │   │   ├── v5_e7447dc02fd8fe03_d17d404ea3b3e3f4_jpeg_source_index.html_1920x1080_1920x1080_1796366983202_0.00.jpg
 │   │   │   │   ├── v5_e7984a81d8479a12_e68100571bd977ba_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796479844579_2.00.jpg
+│   │   │   │   ├── v5_f1c01216257d36ae_e68100571bd977ba_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796479844579_2.83.jpg
 │   │   │   │   ├── v5_f1fefe69b12ac43a_9f94ff3869e5256e_jpeg_source_index.html_1920x1080_1920x1080_1796479761249_0.00.jpg
 │   │   │   │   ├── v5_night_e7984a81d8479a12_e68100571bd977ba_jpeg_preview_scenes_scene_01_slam_hook.html_1440x900_216x135_1796479844579_0.00.jpg
 │   │   │   │   ├── v5_v3_0076a3239668a161_cb1443d0f4c29027_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796388060211_3.00.jpg
@@ -1140,6 +1140,7 @@
 │   │   │   │   ├── v5_v3_410b08575d8546ca_d74546a3f75ca025_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796388551157_3.00.jpg
 │   │   │   │   ├── v5_v3_423594599f8beda2_0fdb578b536d9445_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796388584013_3.00.jpg
 │   │   │   │   ├── v5_v3_468eab75a8ee7aee_7412e6fecf0a647e_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796384556807_3.00.jpg
+│   │   │   │   ├── v5_v3_4bab7f3b797849c0_a0063b2a3bb08d5c_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796480421643_3.00.jpg
 │   │   │   │   ├── v5_v3_4cf3eb13bd56452c_6413c20ccd4bda02_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796394934115_3.00.jpg
 │   │   │   │   ├── v5_v3_4d5088cdf7dcc66f_0f41423d5704bcb9_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796375886458_3.00.jpg
 │   │   │   │   ├── v5_v3_4e0f7474315c4b74_5ee8c72d659e80ac_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796388394080_3.00.jpg
@@ -1199,6 +1200,7 @@
 │   │   │   │   ├── v5_v3_a8d3e627215b6ba8_0f4bc44b4ed67f20_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796391909648_3.00.jpg
 │   │   │   │   ├── v5_v3_ac45cfca78d8cf6a_68d803477eaadf34_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796375886457_3.00.jpg
 │   │   │   │   ├── v5_v3_addf33fda57ecde3_619c26cfb1a2c6e8_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796378568492_3.00.jpg
+│   │   │   │   ├── v5_v3_b515a86fef2e9f9b_0f8a9fb12f4ed32e_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796480062546_3.00.jpg
 │   │   │   │   ├── v5_v3_b55656ff62ea8af5_66b8ac04f99239e7_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796386331464_3.00.jpg
 │   │   │   │   ├── v5_v3_b60e9199feb31b82_4c86fa3f6e438ccf_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796387371253_3.00.jpg
 │   │   │   │   ├── v5_v3_b68ff6b5976f13d6_277fb888a720cbff_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796367215580_3.00.jpg
@@ -1240,8 +1242,10 @@
 │   │   │   │   ├── v5_v3_e6f37a8b3877770c_94ea2d24b1434ca5_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796384548473_3.00.jpg
 │   │   │   │   ├── v5_v3_e748982c55473969_340f43986f89fda4_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796383680793_3.00.jpg
 │   │   │   │   ├── v5_v3_e7984a81d8479a12_e68100571bd977ba_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796479844579_3.00.jpg
+│   │   │   │   ├── v5_v3_e807ebefedf2ffaa_25b40f5bc2411070_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796480062553_3.00.jpg
 │   │   │   │   ├── v5_v3_eba01073749c4658_c2a598ee57a44442_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796391469332_3.00.jpg
 │   │   │   │   ├── v5_v3_ecb66239a21f5854_619c26cfb1a2c6e8_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796378568492_3.00.jpg
+│   │   │   │   ├── v5_v3_f1c01216257d36ae_e68100571bd977ba_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796479844579_3.00.jpg
 │   │   │   │   ├── v5_v3_f4f6e904b4647f07_d965a5c1f7bf7bb0_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796388206051_3.00.jpg
 │   │   │   │   ├── v5_v3_f504589bb3e53a56_fa52e01dd80aff78_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367160784_2.52.jpg
 │   │   │   │   ├── v5_v3_f9985934f2e4e8e6_a4809bafadff77c6_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796386304308_3.00.jpg
@@ -1251,13 +1255,17 @@
 │   │   │   │   ├── v5_v3_fc181f09e694e3c2_22a82fb6b5ca4e84_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796378124235_3.00.jpg
 │   │   │   │   └── v5_v3_fde5e0cae68f6c5e_107070ca9ac7c274_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796468732410_3.00.jpg
 │   │   │   ├── .transcode-cache/
+│   │   │   │   ├── .content-5d43c1060565301e8793c8a2802d1c8288438c16d313373d2965871fd76bf1ed
 │   │   │   │   ├── .content-69346ce021a7ead81e8e5cf8ed015ea938d2d9992f8ad9bbe1d38190fa29fb06
+│   │   │   │   ├── .fast-3bf6c9fd52121996c57fe984672e5144470ae68b20de64c21e31120251212b34
 │   │   │   │   ├── .fast-e5280068368a37ce31ed9e5688bca883fdb56cd90164d5b71e2781744f716089
+│   │   │   │   ├── 5d43c1060565301e8793c8a2802d1c8288438c16d313373d2965871fd76bf1ed.mp4
 │   │   │   │   ├── 69346ce021a7ead81e8e5cf8ed015ea938d2d9992f8ad9bbe1d38190fa29fb06.mp4
 │   │   │   │   ├── e98101c8c7f5ff9417705b36c103951378fbc87d19e8f9baea295deac9cb3c4d.jpg
 │   │   │   │   └── ef6a18b2c62e7d84f75ebca8d718e8c223c6ed14464320ab73a58651b9ba3b3b.jpg
 │   │   │   ├── assets/
 │   │   │   │   ├── act1/
+│   │   │   │   │   ├── act01_gun_oneshot.mp4
 │   │   │   │   │   └── digital_trigger_gun_shot.mp4
 │   │   │   │   ├── brand-kit/
 │   │   │   │   │   └── bkit_dbec64a14e/
@@ -1313,6 +1321,7 @@
 │   │   │   │   │       ├── btn_enter_to_dream.svg
 │   │   │   │   │       └── cursor_macos.svg
 │   │   │   │   ├── act1/
+│   │   │   │   │   ├── act01_gun_oneshot.mp4
 │   │   │   │   │   ├── act01_pipeline.mp4
 │   │   │   │   │   ├── cinematic_tour_360.webm
 │   │   │   │   │   ├── digital_trigger_gun_shot.mp4
@@ -1349,6 +1358,7 @@
 │   │   │           ├── vocal_03_snap.wav
 │   │   │           └── vocal_04_outro.wav
 │   │   ├── scripts/
+│   │   │   ├── render-act01-gun-oneshot.mjs
 │   │   │   ├── render-trigger-gun-shot.mjs
 │   │   │   ├── seam_stills.sh
 │   │   │   └── seam_stills2.sh
@@ -1393,6 +1403,7 @@
 │   │   │   │   └── act1_manifest.json
 │   │   │   ├── scenes/
 │   │   │   │   ├── Act01GunBarrelIntro.tsx
+│   │   │   │   ├── Act01GunOneShot.tsx
 │   │   │   │   ├── Act01MasterComposition.tsx
 │   │   │   │   ├── Act01MasterDraft.tsx
 │   │   │   │   ├── Act01TriggerGunShot.tsx

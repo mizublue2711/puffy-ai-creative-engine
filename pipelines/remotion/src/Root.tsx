@@ -9,6 +9,10 @@ import {
 import { Act01WoolMeadowStage } from "./scenes/Act01WoolMeadowStage";
 import { Act01TriggerGunShot } from "./scenes/Act01TriggerGunShot";
 import { Act01GunBarrelIntro } from "./scenes/Act01GunBarrelIntro";
+import {
+  Act01GunOneShot,
+  ACT01_GUN_ONESHOT_FRAMES,
+} from "./scenes/Act01GunOneShot";
 import { Act01MasterDraft } from "./scenes/Act01MasterDraft";
 import { Act01MasterComposition } from "./scenes/Act01MasterComposition";
 import { Act02BedroomSanctuaryComposition } from "./scenes/Act02BedroomSanctuaryComposition";
@@ -55,6 +59,14 @@ export const RemotionRoot: React.FC = () => {
           ...baseProps,
           aspectRatio: "9:16",
         }}
+      />
+      <Composition
+        id="Act01GunOneShot"
+        component={Act01GunOneShot}
+        durationInFrames={ACT01_GUN_ONESHOT_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
       />
       <Composition
         id="Act01GunBarrelIntro"

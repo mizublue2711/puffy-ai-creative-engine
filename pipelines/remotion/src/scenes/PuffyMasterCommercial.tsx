@@ -100,7 +100,7 @@ export const PuffyMasterCommercial: React.FC = () => {
       <WipeSeam frame={frame} />
 
       {/* Master Hip-Hop Vocal Stems */}
-      <Sequence from={45} name="Vocal_01_Hook">
+      <Sequence from={45} durationInFrames={120} name="Vocal_01_Hook">
         <Audio src={staticFile("audio/vocals/vocal_01_hook.wav")} volume={1.0} />
       </Sequence>
       <Sequence from={390} name="Vocal_02_Anomaly">
@@ -113,17 +113,17 @@ export const PuffyMasterCommercial: React.FC = () => {
         <Audio src={staticFile("audio/vocals/vocal_04_outro.wav")} volume={1.0} />
       </Sequence>
 
-      {/* Act 01 Kinetic Typography 808 Sub-Bass Slams (frame-exact to 9d2e903) */}
-      <Sequence from={45} name="SFX_Bass_Chunk1_WhatHappens">
+      {/* Act 01 Kinetic Typography 808 Sub-Bass Slams (synced to 170f One-Shot: f45 / f75 / f105 / f145) */}
+      <Sequence from={45} durationInFrames={25} name="SFX_Bass_Chunk1_WhatHappens">
         <Audio src={staticFile("audio/sfx/sub_bass_slam.wav")} volume={0.8} />
       </Sequence>
-      <Sequence from={73} name="SFX_Bass_Chunk2_InTheMillisecond">
+      <Sequence from={75} durationInFrames={25} name="SFX_Bass_Chunk2_InTheMillisecond">
         <Audio src={staticFile("audio/sfx/sub_bass_slam.wav")} volume={0.85} />
       </Sequence>
-      <Sequence from={101} name="SFX_Bass_Chunk3_AfterYouHit">
+      <Sequence from={105} durationInFrames={25} name="SFX_Bass_Chunk3_AfterYouHit">
         <Audio src={staticFile("audio/sfx/sub_bass_slam.wav")} volume={0.9} />
       </Sequence>
-      <Sequence from={145} name="SFX_Bass_Chunk4_TriggerClimax">
+      <Sequence from={145} durationInFrames={40} name="SFX_Bass_Chunk4_TriggerClimax">
         <Audio src={staticFile("audio/sfx/sub_bass_slam.wav")} volume={1.0} />
       </Sequence>
     </AbsoluteFill>

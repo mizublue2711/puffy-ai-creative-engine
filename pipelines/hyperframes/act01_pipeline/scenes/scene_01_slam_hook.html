@@ -17,6 +17,7 @@
       background-image: radial-gradient(rgba(0, 229, 255, 0.15) 1.5px, transparent 1.5px);
       background-size: 32px 32px;
       background-position: 0 0;
+      opacity: 0;
       z-index: 0;
     }
 
@@ -24,6 +25,7 @@
       position: absolute;
       inset: 0;
       background: radial-gradient(circle at 45% 55%, rgba(0, 229, 255, 0.10) 0%, transparent 65%);
+      opacity: 0;
       pointer-events: none;
       z-index: 1;
     }
@@ -178,13 +180,13 @@
       {&quot;id&quot;:&quot;scene1-chunk2-text&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Opening Copy 2&quot;,&quot;default&quot;:&quot;IN THE\nMILLISECOND&quot;,&quot;maxLength&quot;:80},
       {&quot;id&quot;:&quot;scene1-chunk3-text&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Opening Copy 3&quot;,&quot;default&quot;:&quot;AFTER\nYOU HIT&quot;,&quot;maxLength&quot;:80},
       {&quot;id&quot;:&quot;scene1-trigger-label&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Trigger Label&quot;,&quot;default&quot;:&quot;TRIGGER ENGINE&quot;,&quot;maxLength&quot;:32},
-      {&quot;id&quot;:&quot;scene1-click-at&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Click Time&quot;,&quot;default&quot;:3.33,&quot;min&quot;:0.5,&quot;max&quot;:3.8,&quot;step&quot;:0.01,&quot;unit&quot;:&quot;s&quot;}
+      {&quot;id&quot;:&quot;scene1-click-at&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Click Time&quot;,&quot;default&quot;:4.8333,&quot;min&quot;:0.5,&quot;max&quot;:5.5,&quot;step&quot;:0.01,&quot;unit&quot;:&quot;s&quot;}
     ]">
     <div data-hf-id="hf-9btm" id="s1-grid"></div>
     <div data-hf-id="hf-mhmb" id="s1-bloom"></div>
 
-    <video data-hf-id="hf-atsw" id="s1-gun-video" class="clip" src="assets/act1/digital_trigger_gun_shot.mp4"
-      data-start="0" data-duration="4" data-track-index="2" muted playsinline preload="auto"></video>
+    <video data-hf-id="hf-atsw" id="s1-gun-video" class="clip" src="assets/act1/act01_gun_oneshot.mp4"
+      data-start="0" data-duration="5.6667" data-track-index="2" muted playsinline preload="auto"></video>
 
     <div data-hf-id="hf-9o5x" id="s1-shake-wrap">
       <div data-hf-id="hf-d23y" class="s1-chunk-anchor">
@@ -249,8 +251,12 @@
       if (Number(vars['scene1-font-size-chunk2']) > 0) c2.style.fontSize = Number(vars['scene1-font-size-chunk2']) + 'px';
       if (Number(vars['scene1-font-size-chunk3']) > 0) c3.style.fontSize = Number(vars['scene1-font-size-chunk3']) + 'px';
 
-      const CLICK = Number(vars['scene1-click-at'] ?? f(100)); // frame 100 (3.33s, Master f145) synced to vocal "TRIGGER!"
+      const CLICK = Number(vars['scene1-click-at'] ?? f(145)); // frame 145 (4.8333s, Master f145) synced to vocal "TRIGGER!" & 3D recoil
       const tl = gsap.timeline({ paused: true });
+
+      // Reveal n8n dot grid & ambient bloom as camera exits the dark titanium barrel bore (f75..f90)
+      tl.fromTo('#s1-grid', { opacity: 0 }, { opacity: 1, duration: f(15), ease: 'power2.out' }, f(75))
+        .fromTo('#s1-bloom', { opacity: 0 }, { opacity: 1, duration: f(15), ease: 'power2.out' }, f(75));
 
       // Kinetic Slam helper: 4-frame snap (scale 2.1 -> 1.0, blur 16px -> 0px) + 2px impact shake
       function addSlam(selector, startFrame, endFrame) {
@@ -266,24 +272,24 @@
           .set(selector, { autoAlpha: 0 }, tEnd);
       }
 
-      // Full 3-Chunk Opening Question calibrated to 4s vocal_01_hook.wav: f0..28, f28..56, f56..84
-      addSlam('#s1-chunk1', 0, 28);
-      addSlam('#s1-chunk2', 28, 56);
-      addSlam('#s1-chunk3', 56, 84);
+      // Full 3-Chunk Opening Question calibrated to 170f One-Shot & vocal_01_hook.wav: f45..75, f75..105, f105..135
+      addSlam('#s1-chunk1', 45, 75);
+      addSlam('#s1-chunk2', 75, 105);
+      addSlam('#s1-chunk3', 105, 135);
 
-      // Golden Trigger Button blooms in f84..90 at (680, 680), with laser callout
+      // Golden Trigger Button blooms in f115..121 at (680, 680), with laser callout
       tl.fromTo('#s1-trigger-btn',
         { autoAlpha: 0, scale: 0.82 },
-        { autoAlpha: 1, scale: 1.0, duration: f(6), ease: 'back.out(1.8)' }, f(84))
-        .fromTo('#s1-laser', { autoAlpha: 0 }, { autoAlpha: 1, duration: f(5) }, f(85))
-        .fromTo('#s1-laser-tip', { autoAlpha: 0, scale: 2 }, { autoAlpha: 1, scale: 1, duration: f(5) }, f(85));
+        { autoAlpha: 1, scale: 1.0, duration: f(6), ease: 'back.out(1.8)' }, f(115))
+        .fromTo('#s1-laser', { autoAlpha: 0 }, { autoAlpha: 1, duration: f(5) }, f(116))
+        .fromTo('#s1-laser-tip', { autoAlpha: 0, scale: 2 }, { autoAlpha: 1, scale: 1, duration: f(5) }, f(116));
 
-      // Cursor glides in f86..96 to button centre (680, 680), clicks at f100 (3.33s, Master f145)
+      // Cursor glides in f130..143 to button centre (680, 680), clicks at exact f145 (4.8333s, Master f145)
       const baseGlow = '0 0 35px rgba(0, 240, 255, 0.45), inset 0 0 15px rgba(0, 240, 255, 0.2)';
       const peakGlow = '0 0 70px rgba(0, 240, 255, 0.95), inset 0 0 25px rgba(0, 240, 255, 0.45)';
       tl.fromTo('#s1-cursor',
         { autoAlpha: 0, x: 580, y: 340 },
-        { autoAlpha: 1, x: 0, y: 0, duration: f(10), ease: 'power3.out' }, f(86))
+        { autoAlpha: 1, x: 0, y: 0, duration: f(13), ease: 'power3.out' }, f(130))
         .to('#s1-trigger-btn', { scale: 0.93, duration: 0.06, ease: 'power2.out' }, CLICK)
         .to('#s1-trigger-btn', { scale: 1.0, duration: 0.14, ease: 'power2.out' }, CLICK + 0.06)
         .fromTo('#s1-ripple',
@@ -294,9 +300,9 @@
         .to('#s1-trigger-btn', { boxShadow: baseGlow, duration: 0.25 }, CLICK + 0.06)
         .to('#s1-cursor', { autoAlpha: 0, duration: 0.18 }, CLICK + 0.2);
 
-      // One-shot whip pan f108..120: canvas glides left, no cut / no explosion
+      // One-shot whip pan f158..170: canvas glides left with bullet chase, no cut / no explosion
       // (no wrapper group: a transformed parent would isolate mix-blend-mode: screen from the dot grid)
-      const W0 = f(108), WD = f(12);
+      const W0 = f(158), WD = f(12);
       const PAN = '#s1-gun-video, #s1-shake-wrap, #s1-laser, #s1-laser-tip, #s1-ripple, #s1-trigger-btn, #s1-cursor';
       tl.to(PAN, { x: '-=1920', duration: WD, ease: 'power3.in' }, W0)
         .fromTo(PAN, { filter: 'blur(0px)' }, { filter: 'blur(18px)', duration: WD, ease: 'power2.in', immediateRender: false }, W0)
