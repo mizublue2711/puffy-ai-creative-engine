@@ -22,15 +22,27 @@ const CANVAS_WIDTH = 1920;
 const CANVAS_HEIGHT = 1080;
 const DEG2RAD = Math.PI / 180;
 
-// Gun mounted at left-center, pointing +X (local -Z rotated -90deg around Y)
-const GUN_POSITION: [number, number, number] = [-0.35, 0.37, 0];
-const GUN_ROTATION: [number, number, number] = [0, -Math.PI / 2, 0];
-const MUZZLE_WORLD_X = 1.5; // -0.35 + 1.85
-const MUZZLE_WORLD_Y = 0.4; // 0.37 + 0.03
+// Gun scaled to 0.45 (~35-38% canvas width), placed in bottom-left safe zone,
+// tilted +6° upward toward the top-right.
+const GUN_SCALE = 0.45;
+const GUN_POSITION: [number, number, number] = [-1.18, -0.22, 0];
+const GUN_TILT_Z = 6 * DEG2RAD;
+const MUZZLE_LOCAL_X = 1.85;
+const MUZZLE_LOCAL_Y = 0.03;
 
-const START_CAM_POS: [number, number, number] = [2.1, 0.65, 2.85];
-const START_LOOK_AT: [number, number, number] = [0.35, 0.4, 0.0];
-const START_FOV = 32;
+const MUZZLE_WORLD_X =
+  GUN_POSITION[0] +
+  (MUZZLE_LOCAL_X * Math.cos(GUN_TILT_Z) - MUZZLE_LOCAL_Y * Math.sin(GUN_TILT_Z)) *
+    GUN_SCALE;
+const MUZZLE_WORLD_Y =
+  GUN_POSITION[1] +
+  (MUZZLE_LOCAL_X * Math.sin(GUN_TILT_Z) + MUZZLE_LOCAL_Y * Math.cos(GUN_TILT_Z)) *
+    GUN_SCALE;
+
+// Balanced 3/4 camera framing the full gun with open right 55%+ & top safe zones
+const START_CAM_POS: [number, number, number] = [0.85, 0.35, 3.65];
+const START_LOOK_AT: [number, number, number] = [0.0, 0.05, 0.0];
+const START_FOV = 34;
 
 const TRAIL_VERTEX_SHADER = `
   varying vec2 vUv;
@@ -54,18 +66,14 @@ const TRAIL_FRAGMENT_SHADER = `
   varying vec3 vViewPos;
 
   void main() {
-    // vUv.y = 1.0 at bullet tip (front), 0.0 at trailing tail
     float axial = clamp(vUv.y, 0.0, 1.0);
     float tailFade = smoothstep(0.0, 0.85, axial);
     float frontFeather = smoothstep(1.0, 0.90, axial);
     float coreGrad = tailFade * frontFeather;
     float tipHot = smoothstep(0.68, 0.94, axial);
 
-    // Soft aerodynamic edge falloff
     vec3 viewDir = normalize(vViewPos);
     float fresnel = pow(abs(dot(normalize(vNormalView), viewDir)), 1.5);
-
-    // Subtle high-speed plasma ripple along trail
     float ripple = 0.88 + 0.12 * sin(axial * 32.0 - uTime * 28.0);
 
     vec3 cyan = vec3(0.0, 0.941, 1.0);   // #00F0FF
@@ -74,31 +82,6 @@ const TRAIL_FRAGMENT_SHADER = `
 
     float alpha = pow(coreGrad, 1.45) * fresnel * ripple * uOpacity;
     gl_FragColor = vec4(col, clamp(alpha, 0.0, 1.0));
-  }
-`;
-
-const BG_GRID_VERTEX = `
-  varying vec2 vUv;
-  void main() {
-    vUv = uv;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  }
-`;
-
-const BG_GRID_FRAGMENT = `
-  uniform float uCameraX;
-  varying vec2 vUv;
-
-  void main() {
-    vec2 uv = vUv;
-    float radial = 1.0 - smoothstep(0.1, 0.85, length(uv - vec2(0.5, 0.5)));
-    float gx = abs(fract((uv.x * 24.0) + uCameraX * 0.35) - 0.5);
-    float gy = abs(fract(uv.y * 14.0) - 0.5);
-    float line = (1.0 - smoothstep(0.0, 0.035, gx)) + (1.0 - smoothstep(0.0, 0.035, gy));
-    vec3 base = vec3(0.02, 0.028, 0.042);
-    vec3 cyan = vec3(0.0, 0.941, 1.0);
-    vec3 col = base + cyan * line * 0.055 * radial;
-    gl_FragColor = vec4(col, 1.0);
   }
 `;
 
@@ -111,12 +94,14 @@ interface CameraState {
 const BulletCamRig: React.FC<{ cameraState: CameraState }> = ({
   cameraState,
 }) => {
-  const { camera, gl } = useThree();
+  const { camera, gl, scene } = useThree();
 
   useEffect(() => {
+    scene.background = null;
+    gl.setClearColor(0x000000, 0);
     gl.setPixelRatio(1);
     gl.setSize(CANVAS_WIDTH, CANVAS_HEIGHT, false);
-  }, [gl]);
+  }, [gl, scene]);
 
   useEffect(() => {
     camera.position.set(...cameraState.position);
@@ -137,7 +122,7 @@ interface BarrelPlasmaChargeProps {
 }
 
 /**
- * 60Hz Cyan (#00F0FF / #00E5FF) plasma charge filaments & particles inside the glass barrel (f0..f46).
+ * 60Hz Cyan (#00F0FF / #00E5FF) plasma charge filaments & particles inside the glass barrel (local gun space).
  */
 const BarrelPlasmaCharge: React.FC<BarrelPlasmaChargeProps> = ({
   frame,
@@ -161,8 +146,8 @@ const BarrelPlasmaCharge: React.FC<BarrelPlasmaChargeProps> = ({
 
   return (
     <group name="BarrelPlasmaCharge">
-      {/* Core plasma conduit along the glass barrel (+X) */}
-      <mesh position={[0.55, MUZZLE_WORLD_Y, 0]} rotation={[0, 0, Math.PI / 2]}>
+      {/* Core plasma conduit along the glass barrel (+X in local gun rig) */}
+      <mesh position={[0.92, MUZZLE_LOCAL_Y, 0]} rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.024, 0.036, 1.55, 12]} />
         <meshBasicMaterial
           color="#00F0FF"
@@ -174,7 +159,7 @@ const BarrelPlasmaCharge: React.FC<BarrelPlasmaChargeProps> = ({
       </mesh>
 
       {/* Secondary high-frequency plasma arc */}
-      <mesh position={[0.62, MUZZLE_WORLD_Y, 0]} rotation={[0, 0, Math.PI / 2]}>
+      <mesh position={[0.98, MUZZLE_LOCAL_Y, 0]} rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.01, 0.016, 1.48, 8]} />
         <meshBasicMaterial
           color="#FFFFFF"
@@ -188,9 +173,9 @@ const BarrelPlasmaCharge: React.FC<BarrelPlasmaChargeProps> = ({
       {/* Orbiting Cyan plasma charge motes inside barrel */}
       {particles.map((p, idx) => {
         const t = frame / 30;
-        const xTravel = ((p.offsetX + t * p.speed) % 1.5) - 0.15;
+        const xTravel = ((p.offsetX + t * p.speed) % 1.5) + 0.2;
         const angle = p.phase + t * 8.0;
-        const y = MUZZLE_WORLD_Y + Math.sin(angle) * p.radius;
+        const y = MUZZLE_LOCAL_Y + Math.sin(angle) * p.radius;
         const z = Math.cos(angle) * p.radius;
         return (
           <mesh key={idx} position={[xTravel, y, z]}>
@@ -219,7 +204,10 @@ const CyanMuzzleFlash: React.FC<MuzzleFlashProps> = ({ intensity }) => {
   const ringScale = 0.55 + (1 - intensity) * 2.2;
 
   return (
-    <group position={[MUZZLE_WORLD_X, MUZZLE_WORLD_Y, 0]} name="CyanMuzzleFlash">
+    <group
+      position={[MUZZLE_LOCAL_X, MUZZLE_LOCAL_Y, 0]}
+      name="CyanMuzzleFlash"
+    >
       <pointLight
         color="#00F0FF"
         intensity={18 * intensity}
@@ -242,7 +230,15 @@ const CyanMuzzleFlash: React.FC<MuzzleFlashProps> = ({ intensity }) => {
 
       {/* Inner white-hot plasma cone */}
       <mesh position={[0.24, 0, 0]} rotation={[0, 0, -Math.PI / 2]}>
-        <coneGeometry args={[0.16 * intensity, 0.65 * (0.5 + intensity * 0.5), 12, 1, true]} />
+        <coneGeometry
+          args={[
+            0.16 * intensity,
+            0.65 * (0.5 + intensity * 0.5),
+            12,
+            1,
+            true,
+          ]}
+        />
         <meshBasicMaterial
           color="#FFFFFF"
           side={THREE.DoubleSide}
@@ -270,7 +266,8 @@ const CyanMuzzleFlash: React.FC<MuzzleFlashProps> = ({ intensity }) => {
 };
 
 interface SlowMoDiamondBulletProps {
-  bulletX: number;
+  position: [number, number, number];
+  tiltZ: number;
   spinRad: number;
   trailLength: number;
   trailOpacity: number;
@@ -279,7 +276,8 @@ interface SlowMoDiamondBulletProps {
 }
 
 const SlowMoDiamondBullet: React.FC<SlowMoDiamondBulletProps> = ({
-  bulletX,
+  position,
+  tiltZ,
   spinRad,
   trailLength,
   trailOpacity,
@@ -315,8 +313,13 @@ const SlowMoDiamondBullet: React.FC<SlowMoDiamondBulletProps> = ({
   if (!visible) return null;
 
   return (
-    <group position={[bulletX, MUZZLE_WORLD_Y, 0]} name="SlowMoDiamondBullet">
-      {/* Rotating faceted diamond projectile (720° axial spin around +X) */}
+    <group
+      position={position}
+      rotation={[0, 0, tiltZ]}
+      scale={0.52}
+      name="SlowMoDiamondBullet"
+    >
+      {/* Rotating faceted diamond projectile (720° axial spin around flight axis) */}
       <group rotation={[spinRad, 0, 0]}>
         <mesh rotation={[0, -Math.PI / 2, 0]} scale={[0.72, 0.72, 1.9]}>
           <octahedronGeometry args={[0.15, 0]} />
@@ -350,12 +353,11 @@ const SlowMoDiamondBullet: React.FC<SlowMoDiamondBulletProps> = ({
 
       {/* Aerodynamic Cyan Motion-Blur Tail (#FFFFFF -> #00F0FF -> transparent) */}
       {trailLength > 0.05 && (
-        <group position={[-trailLength * 0.5 - 0.10, 0, 0]}>
+        <group position={[-trailLength * 0.5 - 0.1, 0, 0]}>
           <mesh rotation={[0, 0, -Math.PI / 2]} material={trailMat}>
             <cylinderGeometry args={[0.078, 0.01, trailLength, 20, 1, true]} />
           </mesh>
 
-          {/* Outer soft feathered aerodynamic wake */}
           <mesh rotation={[0, 0, -Math.PI / 2]} material={trailMat}>
             <cylinderGeometry
               args={[0.14, 0.018, trailLength * 0.94, 16, 1, true]}
@@ -378,7 +380,7 @@ export const Act01TriggerGunShot: React.FC = () => {
     extrapolateRight: "clamp",
   });
 
-  // 2. Recoil spring (f40+): stiffness 380, damping 14 -> ~40px kickback & 4.5° pitch-up
+  // 2. Recoil spring (f40+): stiffness 380, damping 14
   const recoilRaw =
     frame >= 40
       ? spring({
@@ -393,78 +395,104 @@ export const Act01TriggerGunShot: React.FC = () => {
     easing: Easing.out(Easing.quad),
   });
   const recoilImpulse = recoilRaw * recoilDecay;
-  const recoilBackZ = 0.22 * recoilImpulse; // local +Z = world -X (~40px screen kick)
+  const recoilBackZ = 0.22 * recoilImpulse;
   const recoilPitchRad = 4.5 * DEG2RAD * recoilImpulse;
 
   // 3. Barrel 60Hz Cyan plasma charge (f0..f46)
-  const chargeBase = interpolate(frame, [0, 38, 42, 55], [0.45, 1.0, 1.35, 0.25], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const chargeBase = interpolate(
+    frame,
+    [0, 38, 42, 55],
+    [0.45, 1.0, 1.35, 0.25],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
   const flicker60Hz = 0.8 + 0.2 * Math.sin(timeSec * Math.PI * 2 * 60);
   const chargeLevel = chargeBase * flicker60Hz;
-  const barrelPlasmaIntensity = interpolate(frame, [0, 38, 46, 52], [0.55, 1.0, 0.7, 0.0], {
+  const barrelPlasmaIntensity = interpolate(
+    frame,
+    [0, 38, 46, 52],
+    [0.55, 1.0, 0.7, 0.0],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
+
+  // 4. Muzzle flash (f40..f47)
+  const muzzleFlashIntensity = interpolate(frame, [39, 41, 46], [0, 1.0, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  // 4. Muzzle flash (f40..f47)
-  const muzzleFlashIntensity = interpolate(
-    frame,
-    [39, 41, 46],
-    [0, 1.0, 0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-  );
-
-  // 5. Slow-motion Diamond Bullet flight (f42..f90 @ 0.35x, then Whip Pan f90..f120)
+  // 5. Slow-motion Diamond Bullet flight along tilted barrel axis (f42..f90 @ 0.35x, Whip Pan f90..f120)
   const bulletVisible = frame >= 42;
-  const bulletX = useMemo(() => {
-    if (frame < 42) return MUZZLE_WORLD_X - 0.8;
+  const bulletDist = useMemo(() => {
+    if (frame < 42) return -0.35;
     if (frame <= 46) {
-      return interpolate(frame, [42, 46], [MUZZLE_WORLD_X, MUZZLE_WORLD_X + 0.55], {
+      return interpolate(frame, [42, 46], [0, 0.45], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
         easing: Easing.out(Easing.cubic),
       });
     }
     if (frame <= 90) {
-      // Slow-motion (0.35x) glide along +X
-      return interpolate(frame, [46, 90], [MUZZLE_WORLD_X + 0.55, 4.9], {
+      return interpolate(frame, [46, 90], [0.45, 3.8], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
       });
     }
-    // f90..f120: Rapid acceleration off right edge (X: 1920px+)
-    return interpolate(frame, [90, 120], [4.9, 16.5], {
+    return interpolate(frame, [90, 120], [3.8, 15.2], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: Easing.in(Easing.cubic),
     });
   }, [frame]);
 
-  // 720° axial spin during slow-motion f46..f90, continuing smoothly through f120
+  const bulletPos: [number, number, number] = [
+    MUZZLE_WORLD_X + bulletDist * Math.cos(GUN_TILT_Z),
+    MUZZLE_WORLD_Y + bulletDist * Math.sin(GUN_TILT_Z),
+    0,
+  ];
+
+  // 720° axial spin during slow-motion f46..f90
   const bulletSpinRad =
     frame <= 46
       ? interpolate(frame, [42, 46], [0, Math.PI * 0.4], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
         })
-      : interpolate(frame, [46, 90, 120], [Math.PI * 0.4, Math.PI * 4.4, Math.PI * 8.0], {
-          extrapolateLeft: "clamp",
-          extrapolateRight: "clamp",
-        });
+      : interpolate(
+          frame,
+          [46, 90, 120],
+          [Math.PI * 0.4, Math.PI * 4.4, Math.PI * 8.0],
+          {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          },
+        );
 
-  const trailLength = interpolate(frame, [42, 50, 90, 120], [0.2, 2.2, 2.5, 4.8], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const trailOpacity = interpolate(frame, [42, 46, 90, 118], [0, 0.95, 0.92, 1.0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const trailLength = interpolate(
+    frame,
+    [42, 50, 90, 120],
+    [0.2, 2.1, 2.4, 4.6],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
+  const trailOpacity = interpolate(
+    frame,
+    [42, 46, 90, 118],
+    [0, 0.95, 0.92, 1.0],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
 
-  // 6. Camera Trajectory: Start [2.10, 0.65, 2.85], lookAt [0.35, 0.40, 0.0], fov 32
-  // Dolly/Pan locked to bullet X from f46..f90, then fast Whip Pan f90..f120
+  // 6. Camera Trajectory: Start balanced 3/4 view [0.85, 0.35, 3.65], lookAt [0.0, 0.05, 0.0], fov 34
   const cameraState: CameraState = useMemo(() => {
     if (frame < 46) {
       return {
@@ -480,42 +508,66 @@ export const Act01TriggerGunShot: React.FC = () => {
         extrapolateRight: "clamp",
         easing: Easing.out(Easing.quad),
       });
-      // Keep diamond bullet framed in right-center third with full Cyan trail behind it
-      const targetCamX = Math.max(START_CAM_POS[0], bulletX - 0.25);
-      const camX = interpolate(followT, [0, 1], [START_CAM_POS[0], targetCamX]);
-      const lookX = interpolate(followT, [0, 1], [START_LOOK_AT[0], bulletX - 0.55]);
-      const camZ = interpolate(followT, [0, 1], [START_CAM_POS[2], 2.55]);
-      const camY = interpolate(followT, [0, 1], [START_CAM_POS[1], 0.52]);
+      const targetCamX = Math.max(START_CAM_POS[0], bulletPos[0] - 0.15);
+      const camX = interpolate(
+        followT,
+        [0, 1],
+        [START_CAM_POS[0], targetCamX],
+      );
+      const lookX = interpolate(
+        followT,
+        [0, 1],
+        [START_LOOK_AT[0], bulletPos[0] - 0.35],
+      );
+      const lookY = interpolate(
+        followT,
+        [0, 1],
+        [START_LOOK_AT[1], bulletPos[1]],
+      );
+      const camZ = interpolate(followT, [0, 1], [START_CAM_POS[2], 2.75]);
+      const camY = interpolate(
+        followT,
+        [0, 1],
+        [START_CAM_POS[1], bulletPos[1] + 0.12],
+      );
 
       return {
         position: [camX, camY, camZ],
-        lookAt: [lookX, 0.4, 0.0],
+        lookAt: [lookX, lookY, 0.0],
         fov: START_FOV,
       };
     }
 
-    // f90..f120: Whip Pan along +X chasing the accelerating bullet toward X:1920px
+    // f90..f120: Whip Pan along +X chasing the accelerating bullet
     const whipT = interpolate(frame, [90, 120], [0, 1], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: Easing.in(Easing.cubic),
     });
-    const camX = interpolate(whipT, [0, 1], [4.65, 13.5]);
-    const lookX = interpolate(whipT, [0, 1], [4.35, 14.8]);
+    const startX = Math.max(START_CAM_POS[0], bulletPos[0] - 0.15);
+    const camX = interpolate(whipT, [0, 1], [startX, 13.5]);
+    const lookX = interpolate(whipT, [0, 1], [startX - 0.2, 14.8]);
     const fov = interpolate(whipT, [0, 1], [START_FOV, 38]);
 
     return {
-      position: [camX, 0.52, 2.55],
-      lookAt: [lookX, 0.4, 0.0],
+      position: [camX, bulletPos[1] + 0.12, 2.75],
+      lookAt: [lookX, bulletPos[1], 0.0],
       fov,
     };
-  }, [frame, bulletX]);
+  }, [frame, bulletPos]);
 
   // Directional horizontal Whip Pan motion blur (f90..f120)
   const whipBlurPx = interpolate(frame, [90, 102, 120], [0, 14, 34], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
+
+  // [ ⚡ TRIGGER ] HUD button state (visible beneath grip/trigger during f0..f54)
+  const triggerHudOpacity = interpolate(frame, [0, 8, 46, 56], [0, 1, 1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const triggerPressed = frame >= 38 && frame <= 46;
 
   const shotOverride: GunShotOverride = useMemo(
     () => ({
@@ -528,33 +580,12 @@ export const Act01TriggerGunShot: React.FC = () => {
     [triggerPull, chargeLevel, recoilBackZ, recoilPitchRad],
   );
 
-  const bgGridMat = useMemo(
-    () =>
-      new THREE.ShaderMaterial({
-        uniforms: {
-          uCameraX: { value: 0 },
-        },
-        vertexShader: BG_GRID_VERTEX,
-        fragmentShader: BG_GRID_FRAGMENT,
-        depthWrite: false,
-      }),
-    [],
-  );
-
-  useEffect(() => {
-    bgGridMat.uniforms.uCameraX.value = cameraState.position[0];
-  }, [bgGridMat, cameraState.position]);
-
-  useEffect(() => {
-    return () => bgGridMat.dispose();
-  }, [bgGridMat]);
-
   return (
     <AbsoluteFill
       style={{
         width: CANVAS_WIDTH,
         height: CANVAS_HEIGHT,
-        backgroundColor: "#05070B",
+        backgroundColor: "transparent",
         overflow: "hidden",
       }}
     >
@@ -574,6 +605,7 @@ export const Act01TriggerGunShot: React.FC = () => {
         style={{
           width: CANVAS_WIDTH,
           height: CANVAS_HEIGHT,
+          background: "transparent",
           filter: whipBlurPx > 0.2 ? "url(#whipPanBlur)" : "none",
           transform: whipBlurPx > 0.2 ? "scaleX(1.03)" : "none",
         }}
@@ -583,6 +615,7 @@ export const Act01TriggerGunShot: React.FC = () => {
           dpr={1}
           resize={{ offsetSize: true }}
           gl={{
+            alpha: true,
             antialias: true,
             preserveDrawingBuffer: true,
             toneMapping: STUDIO_CANVAS_CONFIG.gl.toneMapping,
@@ -594,9 +627,12 @@ export const Act01TriggerGunShot: React.FC = () => {
             near: 0.05,
             far: 100,
           }}
-          style={{ width: CANVAS_WIDTH, height: CANVAS_HEIGHT }}
+          style={{
+            width: CANVAS_WIDTH,
+            height: CANVAS_HEIGHT,
+            background: "transparent",
+          }}
         >
-          <color attach="background" args={["#05070B"]} />
           <BulletCamRig cameraState={cameraState} />
 
           <StudioLightingRig
@@ -607,49 +643,49 @@ export const Act01TriggerGunShot: React.FC = () => {
             environmentIntensity={0.9}
           />
 
-          {/* Additional crisp silver-chrome specular rim light */}
+          {/* Silver-chrome specular rim light */}
           <directionalLight
             position={[-2.5, 3.5, 4.0]}
             intensity={1.6}
             color="#E0E5EC"
           />
           <pointLight
-            position={[0.2, 0.5, 1.4]}
+            position={[-0.6, 0.2, 1.4]}
             intensity={1.4}
             color="#00E5FF"
             distance={6}
           />
 
-          {/* Subtle dark cybernetic studio backdrop plane */}
-          <mesh
-            position={[cameraState.position[0], 0.4, -3.8]}
-            material={bgGridMat}
-          >
-            <planeGeometry args={[28, 16]} />
-          </mesh>
-
-          <DigitalTriggerGun3D
+          {/* Bottom-left scaled & tilted Gun Rig */}
+          <group
             position={GUN_POSITION}
-            rotation={GUN_ROTATION}
-            accentColor="#00F0FF"
-            triggerColor="#E0E5EC"
-            shellOpacity={0.95}
-            floating
-            interactive={false}
-            deterministicTimeSec={timeSec}
-            hideInternalProjectile
-            shotOverride={shotOverride}
-          />
+            rotation={[0, 0, GUN_TILT_Z]}
+            scale={GUN_SCALE}
+          >
+            <DigitalTriggerGun3D
+              position={[0, 0, 0]}
+              rotation={[0, -Math.PI / 2, 0]}
+              accentColor="#00F0FF"
+              triggerColor="#E0E5EC"
+              shellOpacity={0.95}
+              floating
+              interactive={false}
+              deterministicTimeSec={timeSec}
+              hideInternalProjectile
+              shotOverride={shotOverride}
+            />
 
-          <BarrelPlasmaCharge
-            frame={frame}
-            chargeIntensity={barrelPlasmaIntensity}
-          />
+            <BarrelPlasmaCharge
+              frame={frame}
+              chargeIntensity={barrelPlasmaIntensity}
+            />
 
-          <CyanMuzzleFlash intensity={muzzleFlashIntensity} />
+            <CyanMuzzleFlash intensity={muzzleFlashIntensity} />
+          </group>
 
           <SlowMoDiamondBullet
-            bulletX={bulletX}
+            position={bulletPos}
+            tiltZ={GUN_TILT_Z}
             spinRad={bulletSpinRad}
             trailLength={trailLength}
             trailOpacity={trailOpacity}
@@ -658,6 +694,37 @@ export const Act01TriggerGunShot: React.FC = () => {
           />
         </Canvas>
       </div>
+
+      {/* Bottom-left [ ⚡ TRIGGER ] HUD anchor beneath grip/trigger */}
+      {triggerHudOpacity > 0.01 && (
+        <div
+          style={{
+            position: "absolute",
+            left: 225,
+            bottom: 92,
+            opacity: triggerHudOpacity,
+            fontFamily: "'JetBrains Mono', 'SF Mono', Menlo, monospace",
+            fontSize: 14,
+            fontWeight: 600,
+            letterSpacing: "0.08em",
+            padding: "10px 20px",
+            color: triggerPressed ? "#FFFFFF" : "#00F0FF",
+            backgroundColor: triggerPressed
+              ? "rgba(0, 240, 255, 0.22)"
+              : "rgba(0, 240, 255, 0.06)",
+            border: "1px solid rgba(0, 240, 255, 0.55)",
+            borderRadius: 6,
+            boxShadow: triggerPressed
+              ? "0 0 22px rgba(0, 240, 255, 0.55), inset 0 0 12px rgba(0, 240, 255, 0.3)"
+              : "0 0 12px rgba(0, 240, 255, 0.18)",
+            transform: triggerPressed ? "scale(0.96)" : "scale(1)",
+            pointerEvents: "none",
+            userSelect: "none",
+          }}
+        >
+          [ ⚡ TRIGGER ]
+        </div>
+      )}
     </AbsoluteFill>
   );
 };
