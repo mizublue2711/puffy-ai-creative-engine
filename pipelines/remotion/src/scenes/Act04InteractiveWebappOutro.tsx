@@ -672,143 +672,402 @@ function useRemotionVideoTexture(
   return texture;
 }
 
-interface StaggeredRevealStyle {
-  opacity: number;
-  translateY: number;
-  blurPx: number;
-}
-
-/**
- * Deterministic staggered slide-up + blur-fade entrance helper for Phase 3 typography.
- */
-function computeStaggeredReveal(
-  frame: number,
-  fps: number,
-  startFrame: number,
-  durationFrames: number,
-): StaggeredRevealStyle {
-  if (frame < startFrame) {
-    return { opacity: 0, translateY: 22, blurPx: 8 };
-  }
-  const spr = spring({
-    frame: frame - startFrame,
-    fps,
-    config: { damping: 22, stiffness: 95, mass: 0.9 },
-    durationInFrames: durationFrames,
-  });
-  const lin = interpolate(
-    frame,
-    [startFrame, startFrame + durationFrames],
-    [0, 1],
-    {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-      easing: Easing.out(Easing.cubic),
-    },
-  );
-  const t = clamp(lerp(lin, spr, 0.45), 0, 1);
-
-  return {
-    opacity: interpolate(t, [0, 0.75], [0, 1], { extrapolateRight: "clamp" }),
-    translateY: interpolate(t, [0, 1], [22, 0]),
-    blurPx: interpolate(t, [0, 0.85], [8, 0], { extrapolateRight: "clamp" }),
-  };
-}
-
-interface CommercialLockdownOverlayProps {
+interface Phase3BeatsProps {
   frame: number;
   fps: number;
 }
 
 /**
- * Phase 3 (Frames 190..300) Commercial Lockdown Overlay:
- * - Anchored in the right-half Safe Zone (left: 54%, top: 22%, width: 42%).
- * - Staggered Kinetic Typography Manifesto (f205..260).
- * - VisionOS Frosted-Glass CTA Button with breathing glow (f250..300) & click + bloom flash (f280..290).
- * - Technical Footnote & Puffy Cloudlet Outro brand lockup (f248..275).
+ * Phase 3 Beats 1..3 (Frames 190..275):
+ * - Beat 1 (f190..220): 200px 'NOT A RENDER.' off-axis snap (-12deg / -16deg skew -> 0) + laser tag.
+ * - Beat 2A (f220..235): 200px 'IT'S LIVE.' symmetric off-axis snap (+10deg / +14deg skew -> 0).
+ * - Beat 2B (f235..250): 185px '3D SHOWROOM.' Z-slam with gradient & Cyan neon burst.
+ * - Beat 3 (f250..275): 3 staggered 72px monospace neon capsule tags snapping in at f250, f258, f266.
  */
-const CommercialLockdownOverlay: React.FC<CommercialLockdownOverlayProps> = ({
+const Phase3KineticBeatsOverlay: React.FC<Phase3BeatsProps> = ({
   frame,
   fps,
 }) => {
-  if (frame < 200) {
+  if (frame < 190 || frame >= 276) {
     return null;
   }
 
-  // Step 1: Staggered Kinetic Typography (f205..260)
-  const eyebrowReveal = computeStaggeredReveal(frame, fps, 205, 20);
-  const line1Reveal = computeStaggeredReveal(frame, fps, 214, 24);
-  const line2Reveal = computeStaggeredReveal(frame, fps, 224, 24);
-  const subheadReveal = computeStaggeredReveal(frame, fps, 234, 26);
+  // Dynamic DoF contrast scrim (f190..275) so 200px typography pops over the orbiting 3D laptop
+  const scrimOpacity =
+    frame < 196
+      ? interpolate(frame, [190, 196], [0, 0.54], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : frame > 271
+        ? interpolate(frame, [271, 276], [0.54, 0], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          })
+        : 0.54;
 
-  // Step 2: VisionOS CTA Button (f235..250 entrance, f250..300 breathing glow, f280..290 click + bloom)
-  const ctaEntranceSpring = spring({
+  // Beat 1: f190..220
+  const b1Active = frame >= 190 && frame < 220;
+  const b1Spring = spring({
+    frame: Math.max(0, frame - 190),
+    fps,
+    config: { damping: 10, stiffness: 260, mass: 0.7 },
+    durationInFrames: 12,
+  });
+  const b1Rot = lerp(-12, 0, b1Spring);
+  const b1Skew = lerp(-16, 0, b1Spring);
+  const b1Scale = lerp(1.45, 1.0, b1Spring);
+  const b1Blur = Math.max(0, lerp(14, 0, clamp(b1Spring * 1.15, 0, 1)));
+  const b1ExitOp =
+    frame >= 216
+      ? interpolate(frame, [216, 220], [1, 0], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 1;
+  const b1Opacity = clamp(b1Spring * 2.2, 0, 1) * b1ExitOp;
+  const b1Chroma = Math.max(0, 1 - clamp(b1Spring, 0, 1)) * 7;
+
+  // Beat 2A: f220..235
+  const b2aActive = frame >= 220 && frame < 235;
+  const b2aSpring = spring({
+    frame: Math.max(0, frame - 220),
+    fps,
+    config: { damping: 10, stiffness: 280, mass: 0.65 },
+    durationInFrames: 10,
+  });
+  const b2aRot = lerp(10, 0, b2aSpring);
+  const b2aSkew = lerp(14, 0, b2aSpring);
+  const b2aScale = lerp(1.4, 1.0, b2aSpring);
+  const b2aBlur = Math.max(0, lerp(12, 0, clamp(b2aSpring * 1.2, 0, 1)));
+  const b2aExitOp =
+    frame >= 232
+      ? interpolate(frame, [232, 235], [1, 0], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 1;
+  const b2aOpacity = clamp(b2aSpring * 2.4, 0, 1) * b2aExitOp;
+  const b2aChroma = Math.max(0, 1 - clamp(b2aSpring, 0, 1)) * 6;
+
+  // Beat 2B: f235..250
+  const b2bActive = frame >= 235 && frame < 250;
+  const b2bSpring = spring({
     frame: Math.max(0, frame - 235),
     fps,
-    config: { damping: 18, stiffness: 110, mass: 0.85 },
-    durationInFrames: 18,
+    config: { damping: 11, stiffness: 260, mass: 0.7 },
+    durationInFrames: 11,
   });
-  const ctaEntranceLinear = interpolate(frame, [235, 250], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.cubic),
+  const b2bScale = lerp(1.35, 1.0, b2bSpring);
+  const b2bRot = lerp(-6, 0, b2bSpring);
+  const b2bBlur = Math.max(0, lerp(10, 0, clamp(b2bSpring * 1.2, 0, 1)));
+  const b2bExitOp =
+    frame >= 247
+      ? interpolate(frame, [247, 250], [1, 0], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 1;
+  const b2bOpacity = clamp(b2bSpring * 2.4, 0, 1) * b2bExitOp;
+  const b2bBurstOp =
+    interpolate(frame, [235, 240, 250], [0, 0.72, 0], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+
+  // Beat 3: f250..275
+  const b3Active = frame >= 250 && frame < 276;
+  const b3ExitOp =
+    frame >= 272
+      ? interpolate(frame, [272, 276], [1, 0], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 1;
+
+  const beat3Tags = [
+    { startFrame: 250, text: "[ 🌐 360° SPATIAL ]" },
+    { startFrame: 258, text: "[ ☁️ 70MM FOAM DENT ]" },
+    { startFrame: 266, text: "[ 💥 10-LAYER EXPLODE ]" },
+  ];
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        zIndex: 70,
+        pointerEvents: "none",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      {/* Dynamic DoF Contrast Scrim */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background:
+            "radial-gradient(circle at center, rgba(11,13,17,0.72) 0%, rgba(11,13,17,0.42) 100%)",
+          opacity: scrimOpacity,
+        }}
+      />
+
+      {/* Beat 1: NOT A RENDER. */}
+      {b1Active && (
+        <div
+          style={{
+            position: "relative",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            opacity: b1Opacity,
+            transform: `rotate(${b1Rot}deg) skewX(${b1Skew}deg) scale(${b1Scale})`,
+            filter: b1Blur > 0.2 ? `blur(${b1Blur.toFixed(1)}px)` : "none",
+          }}
+        >
+          <div
+            style={{
+              fontFamily:
+                "'SF Mono', ui-monospace, Menlo, Consolas, monospace",
+              fontSize: 16,
+              fontWeight: 700,
+              letterSpacing: "0.2em",
+              color: "#00F0FF",
+              marginBottom: 22,
+              textShadow: "0 0 14px rgba(0, 240, 255, 0.7)",
+            }}
+          >
+            [ SYSTEM VERIFIED // ZERO VIDEO CODEC ]
+          </div>
+          <div
+            style={{
+              fontFamily:
+                "'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+              fontSize: 200,
+              fontWeight: 900,
+              color: "#FFFFFF",
+              letterSpacing: "-0.04em",
+              lineHeight: 0.9,
+              textAlign: "center",
+              whiteSpace: "nowrap",
+              textShadow:
+                b1Chroma > 0.3
+                  ? `${b1Chroma.toFixed(1)}px 0 0 rgba(0,240,255,0.85), -${b1Chroma.toFixed(1)}px 0 0 rgba(255,40,120,0.85), 0 18px 50px rgba(0,0,0,0.75)`
+                  : "0 18px 50px rgba(0,0,0,0.75)",
+            }}
+          >
+            NOT A RENDER.
+          </div>
+        </div>
+      )}
+
+      {/* Beat 2A: IT'S LIVE. */}
+      {b2aActive && (
+        <div
+          style={{
+            position: "relative",
+            opacity: b2aOpacity,
+            transform: `rotate(${b2aRot}deg) skewX(${b2aSkew}deg) scale(${b2aScale})`,
+            filter: b2aBlur > 0.2 ? `blur(${b2aBlur.toFixed(1)}px)` : "none",
+          }}
+        >
+          <div
+            style={{
+              fontFamily:
+                "'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+              fontSize: 200,
+              fontWeight: 900,
+              color: "#FFFFFF",
+              letterSpacing: "-0.04em",
+              lineHeight: 0.9,
+              textAlign: "center",
+              whiteSpace: "nowrap",
+              textShadow:
+                b2aChroma > 0.3
+                  ? `${b2aChroma.toFixed(1)}px 0 0 rgba(0,240,255,0.85), -${b2aChroma.toFixed(1)}px 0 0 rgba(255,40,120,0.85), 0 18px 50px rgba(0,0,0,0.75)`
+                  : "0 18px 50px rgba(0,0,0,0.75)",
+            }}
+          >
+            IT&apos;S LIVE.
+          </div>
+        </div>
+      )}
+
+      {/* Beat 2B: 3D SHOWROOM. */}
+      {b2bActive && (
+        <div
+          style={{
+            position: "relative",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            opacity: b2bOpacity,
+            transform: `scale(${b2bScale}) rotate(${b2bRot}deg)`,
+            filter: b2bBlur > 0.2 ? `blur(${b2bBlur.toFixed(1)}px)` : "none",
+          }}
+        >
+          {/* Radial Cyan Neon Burst */}
+          <div
+            style={{
+              position: "absolute",
+              width: 1100,
+              height: 360,
+              borderRadius: "50%",
+              background:
+                "radial-gradient(ellipse at center, rgba(0,240,255,0.52) 0%, rgba(0,128,128,0.22) 45%, transparent 72%)",
+              filter: "blur(36px)",
+              opacity: b2bBurstOp,
+              pointerEvents: "none",
+            }}
+          />
+          <div
+            style={{
+              position: "relative",
+              fontFamily:
+                "'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+              fontSize: 185,
+              fontWeight: 900,
+              letterSpacing: "-0.04em",
+              lineHeight: 0.92,
+              textAlign: "center",
+              whiteSpace: "nowrap",
+              background: "linear-gradient(135deg, #FFFFFF 20%, #00F0FF 80%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              filter: "drop-shadow(0 12px 36px rgba(0, 240, 255, 0.35))",
+            }}
+          >
+            3D SHOWROOM.
+          </div>
+        </div>
+      )}
+
+      {/* Beat 3: 3x 72px Capsule Tags Snap-In */}
+      {b3Active && (
+        <div
+          style={{
+            position: "relative",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 24,
+            opacity: b3ExitOp,
+          }}
+        >
+          {beat3Tags.map((tag) => {
+            if (frame < tag.startFrame) return null;
+            const tagSpring = spring({
+              frame: frame - tag.startFrame,
+              fps,
+              config: { damping: 11, stiffness: 260, mass: 0.7 },
+              durationInFrames: 12,
+            });
+            const tagScale = lerp(0.3, 1.0, tagSpring);
+            const tagOp = clamp(tagSpring * 2.2, 0, 1);
+            return (
+              <div
+                key={tag.text}
+                style={{
+                  fontFamily:
+                    "'SF Mono', ui-monospace, Menlo, Consolas, monospace",
+                  fontSize: 72,
+                  fontWeight: 800,
+                  color: "#00F0FF",
+                  textAlign: "center",
+                  lineHeight: 1.08,
+                  padding: "12px 42px",
+                  borderRadius: 9999,
+                  background: "rgba(10, 16, 26, 0.78)",
+                  border: "1.5px solid rgba(0, 240, 255, 0.45)",
+                  boxShadow:
+                    "0 12px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(0, 240, 255, 0.25)",
+                  backdropFilter: "blur(16px)",
+                  WebkitBackdropFilter: "blur(16px)",
+                  opacity: tagOp,
+                  transform: `scale(${tagScale})`,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {tag.text}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+};
+
+interface Beat4LockdownProps {
+  frame: number;
+  fps: number;
+}
+
+/**
+ * Beat 4 (Frames 275..300):
+ * - Right-half Safe Zone lockdown (left: 54%, top: 22%, width: 42%).
+ * - Compact 40px Headline + Subheadline.
+ * - Redesigned Pill CTA with 3-Layer SVG Electric Neon Border Beam Tracer
+ *   orbiting continuously around the perimeter + f290 click & Bloom Pulse Flash.
+ */
+const Beat4NeonBeamLockdown: React.FC<Beat4LockdownProps> = ({
+  frame,
+  fps,
+}) => {
+  if (frame < 274) {
+    return null;
+  }
+
+  const enterSpring = spring({
+    frame: Math.max(0, frame - 275),
+    fps,
+    config: { damping: 16, stiffness: 160, mass: 0.85 },
+    durationInFrames: 14,
   });
-  const ctaIn =
-    frame < 235
-      ? 0
-      : clamp(lerp(ctaEntranceLinear, ctaEntranceSpring, 0.45), 0, 1);
+  const enterOpacity = clamp(enterSpring * 1.6, 0, 1);
+  const enterY = lerp(24, 0, enterSpring);
 
-  const ctaOpacity = interpolate(ctaIn, [0, 0.7], [0, 1], {
-    extrapolateRight: "clamp",
-  });
-  const ctaSlideY = interpolate(ctaIn, [0, 1], [18, 0]);
-  const baseCtaScale = interpolate(ctaIn, [0, 1], [0.9, 1.0]);
+  // Continuous Neon Border Beam Tracer offset (perimeter normalized to pathLength=100)
+  const beamOffset = -((frame - 275) * 4.5);
 
-  // Breathing glow (f250..300)
-  const breathFactor =
-    frame >= 250 ? 0.5 + 0.5 * Math.sin((frame - 250) * 0.22) : 0;
-  const borderAlpha = lerp(0.55, 0.9, breathFactor);
-  const cyanGlowRadius = lerp(20, 34, breathFactor);
-  const cyanGlowAlpha = lerp(0.25, 0.52, breathFactor);
+  // Breathing Arrow Glow
+  const arrowBreath = 0.5 + 0.5 * Math.sin((frame - 275) * 0.35);
+  const arrowDropShadow = `drop-shadow(0 0 ${lerp(4, 12, arrowBreath).toFixed(1)}px #00F0FF)`;
 
-  // Click interaction at f280..290 (scale 1.0 -> 0.96 -> 1.0)
-  const clickDipDown = interpolate(frame, [280, 284], [0, 1], {
+  // Click interaction at f290 (scale 1.0 -> 0.96 @ f292 -> 1.0 @ f298)
+  const clickDip = interpolate(frame, [290, 292], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.quad),
   });
-  const clickRelease = interpolate(frame, [284, 290], [0, 1], {
+  const clickRelease = interpolate(frame, [292, 298], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: Easing.out(Easing.back(1.4)),
+    easing: Easing.out(Easing.back(1.5)),
   });
-  const clickScaleFactor =
-    frame < 280
-      ? 1
-      : frame <= 284
-        ? lerp(1.0, 0.96, clickDipDown)
+  const clickScale =
+    frame < 290
+      ? 1.0
+      : frame <= 292
+        ? lerp(1.0, 0.96, clickDip)
         : lerp(0.96, 1.0, clickRelease);
 
-  const finalCtaScale = baseCtaScale * clickScaleFactor;
-
-  // Bloom Flash pulse radiating outward at f280..294
-  const bloomT = interpolate(frame, [280, 294], [0, 1], {
+  // Bloom Pulse Flash at f290..299
+  const bloomT = interpolate(frame, [290, 299], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   });
-  const bloomActive = frame >= 280 && frame <= 294;
-  const bloomScale = lerp(1.0, 1.28, bloomT);
+  const bloomActive = frame >= 290;
+  const bloomScale = lerp(1.0, 1.32, bloomT);
   const bloomOpacity = bloomActive
-    ? interpolate(bloomT, [0, 0.18, 1], [0, 0.9, 0])
+    ? interpolate(bloomT, [0, 0.2, 1], [0, 0.95, 0])
     : 0;
-  const surfaceFlashOpacity = bloomActive
-    ? interpolate(bloomT, [0, 0.22, 0.7, 1], [0, 0.35, 0.08, 0])
+  const borderFlashOpacity = bloomActive
+    ? interpolate(bloomT, [0, 0.18, 0.75, 1], [0, 0.9, 0.25, 0])
     : 0;
-
-  // Step 3: Technical Footnote & Puffy Cloudlet Outro Lockdown (f248..275)
-  const footnoteReveal = computeStaggeredReveal(frame, fps, 248, 18);
-  const brandLockupReveal = computeStaggeredReveal(frame, fps, 256, 19);
 
   return (
     <div
@@ -822,76 +1081,47 @@ const CommercialLockdownOverlay: React.FC<CommercialLockdownOverlayProps> = ({
         display: "flex",
         flexDirection: "column",
         alignItems: "flex-start",
+        opacity: enterOpacity,
+        transform: `translateY(${enterY}px)`,
       }}
     >
       {/* Eyebrow Tag */}
       <div
         style={{
-          fontFamily:
-            "'SF Mono', ui-monospace, Menlo, Consolas, monospace",
+          fontFamily: "'SF Mono', ui-monospace, Menlo, Consolas, monospace",
           fontSize: 13,
           fontWeight: 600,
           letterSpacing: "0.14em",
           color: "#00F0FF",
-          marginBottom: 14,
-          opacity: eyebrowReveal.opacity,
-          transform: `translateY(${eyebrowReveal.translateY}px)`,
-          filter:
-            eyebrowReveal.blurPx > 0.1
-              ? `blur(${eyebrowReveal.blurPx}px)`
-              : "none",
+          marginBottom: 12,
         }}
       >
         [ REAL-TIME GPU ENGINE // 60 FPS ]
       </div>
 
-      {/* 2-Line Display Headline */}
+      {/* Compact 40px Headline */}
       <h2
         style={{
           margin: 0,
           fontFamily:
             "'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
-          fontSize: 44,
+          fontSize: 40,
           fontWeight: 800,
-          lineHeight: 1.05,
+          lineHeight: 1.08,
           letterSpacing: "-0.02em",
           color: "#FFFFFF",
-          textShadow: "0 4px 20px rgba(0,0,0,0.6)",
+          textShadow: "0 4px 20px rgba(0,0,0,0.65)",
         }}
       >
-        <span
-          style={{
-            display: "block",
-            opacity: line1Reveal.opacity,
-            transform: `translateY(${line1Reveal.translateY}px)`,
-            filter:
-              line1Reveal.blurPx > 0.1
-                ? `blur(${line1Reveal.blurPx}px)`
-                : "none",
-          }}
-        >
-          NOT A RENDER.
-        </span>
-        <span
-          style={{
-            display: "block",
-            opacity: line2Reveal.opacity,
-            transform: `translateY(${line2Reveal.translateY}px)`,
-            filter:
-              line2Reveal.blurPx > 0.1
-                ? `blur(${line2Reveal.blurPx}px)`
-                : "none",
-          }}
-        >
-          IT&apos;S A LIVE 3D SHOWROOM.
-        </span>
+        <span style={{ display: "block" }}>NOT A RENDER.</span>
+        <span style={{ display: "block" }}>IT&apos;S A LIVE 3D SHOWROOM.</span>
       </h2>
 
       {/* Subheadline */}
       <p
         style={{
           margin: 0,
-          marginTop: 16,
+          marginTop: 14,
           maxWidth: 440,
           fontFamily:
             "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
@@ -899,39 +1129,32 @@ const CommercialLockdownOverlay: React.FC<CommercialLockdownOverlayProps> = ({
           fontWeight: 400,
           lineHeight: 1.5,
           color: "#94A3B8",
-          opacity: subheadReveal.opacity,
-          transform: `translateY(${subheadReveal.translateY}px)`,
-          filter:
-            subheadReveal.blurPx > 0.1
-              ? `blur(${subheadReveal.blurPx}px)`
-              : "none",
         }}
       >
         Configure materials, test viscoelastic memory foam rebound, and explore
         in 360° directly in your browser.
       </p>
 
-      {/* VisionOS Frosted-Glass CTA Button + Bloom Flash Pulse */}
+      {/* Electric Neon Border Beam Tracer CTA Button */}
       <div
         style={{
           position: "relative",
           display: "inline-flex",
           marginTop: 28,
-          opacity: ctaOpacity,
-          transform: `translateY(${ctaSlideY}px) scale(${finalCtaScale})`,
+          transform: `scale(${clickScale})`,
           transformOrigin: "center center",
         }}
       >
-        {/* Expanding Bloom Flash Ring (f280..294) */}
+        {/* Bloom Pulse Shockwave Ring (f290..299) */}
         {bloomOpacity > 0.005 && (
           <div
             style={{
               position: "absolute",
-              inset: -2,
+              inset: -3,
               borderRadius: 9999,
-              border: "2px solid rgba(255, 255, 255, 0.85)",
+              border: "2.5px solid #FFFFFF",
               boxShadow:
-                "0 0 36px rgba(255, 255, 255, 0.75), 0 0 56px rgba(0, 240, 255, 0.48)",
+                "0 0 40px rgba(255, 255, 255, 0.9), 0 0 70px rgba(0, 240, 255, 0.75)",
               transform: `scale(${bloomScale})`,
               opacity: bloomOpacity,
               pointerEvents: "none",
@@ -939,63 +1162,179 @@ const CommercialLockdownOverlay: React.FC<CommercialLockdownOverlayProps> = ({
           />
         )}
 
+        {/* Button Base */}
         <div
           style={{
             position: "relative",
+            overflow: "hidden",
             display: "inline-flex",
             alignItems: "center",
-            gap: 12,
-            padding: "16px 28px",
+            gap: 14,
+            padding: "18px 36px",
             borderRadius: 9999,
-            background:
-              "linear-gradient(135deg, rgba(0, 128, 128, 0.85) 0%, rgba(6, 122, 87, 0.85) 100%)",
-            border: `1.5px solid rgba(0, 240, 255, ${borderAlpha.toFixed(3)})`,
-            boxShadow: `0 8px 32px rgba(0, 128, 128, 0.35), 0 0 ${cyanGlowRadius.toFixed(1)}px rgba(0, 240, 255, ${cyanGlowAlpha.toFixed(3)})`,
-            backdropFilter: "blur(16px)",
-            WebkitBackdropFilter: "blur(16px)",
-            overflow: "hidden",
+            background: "rgba(10, 16, 26, 0.92)",
+            backdropFilter: "blur(20px)",
+            WebkitBackdropFilter: "blur(20px)",
+            border: "1px solid rgba(255, 255, 255, 0.12)",
+            boxShadow:
+              "0 10px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15)",
           }}
         >
-          {/* Subtle click surface bloom flash */}
-          {surfaceFlashOpacity > 0.005 && (
+          {/* Click Surface Bloom Flash */}
+          {borderFlashOpacity > 0.005 && (
             <div
               style={{
                 position: "absolute",
                 inset: 0,
                 background:
-                  "radial-gradient(circle at center, rgba(255,255,255,0.85) 0%, rgba(0,240,255,0.25) 60%, transparent 100%)",
-                opacity: surfaceFlashOpacity,
+                  "radial-gradient(circle at center, rgba(255,255,255,0.65) 0%, rgba(0,240,255,0.32) 55%, transparent 100%)",
+                opacity: borderFlashOpacity,
                 pointerEvents: "none",
               }}
             />
           )}
 
+          {/* 3-Layer SVG Electric Neon Border Beam Tracer */}
+          <svg
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              overflow: "visible",
+              pointerEvents: "none",
+            }}
+          >
+            <defs>
+              <linearGradient
+                id="neonCometGrad"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="0%"
+              >
+                <stop offset="0%" stopColor="#008080" stopOpacity="0.25" />
+                <stop offset="55%" stopColor="#00F0FF" stopOpacity="0.95" />
+                <stop offset="100%" stopColor="#FFFFFF" stopOpacity="1" />
+              </linearGradient>
+            </defs>
+
+            {/* Layer 1: Fading Teal -> Cyan Comet Tail */}
+            <rect
+              x="1"
+              y="1"
+              width="calc(100% - 2px)"
+              height="calc(100% - 2px)"
+              rx="29"
+              ry="29"
+              fill="none"
+              stroke="url(#neonCometGrad)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              pathLength={100}
+              strokeDasharray="28 72"
+              strokeDashoffset={beamOffset}
+              style={{
+                filter: "drop-shadow(0 0 8px rgba(0, 240, 255, 0.55))",
+              }}
+            />
+
+            {/* Layer 2: Electric Cyan Core */}
+            <rect
+              x="1"
+              y="1"
+              width="calc(100% - 2px)"
+              height="calc(100% - 2px)"
+              rx="29"
+              ry="29"
+              fill="none"
+              stroke="#00F0FF"
+              strokeWidth="3"
+              strokeLinecap="round"
+              pathLength={100}
+              strokeDasharray="12 88"
+              strokeDashoffset={beamOffset - 16}
+              style={{
+                filter:
+                  "drop-shadow(0 0 10px #00F0FF) drop-shadow(0 0 20px #00F0FF)",
+              }}
+            />
+
+            {/* Layer 3: White-Hot Leading Comet Head */}
+            <rect
+              x="1"
+              y="1"
+              width="calc(100% - 2px)"
+              height="calc(100% - 2px)"
+              rx="29"
+              ry="29"
+              fill="none"
+              stroke="#FFFFFF"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              pathLength={100}
+              strokeDasharray="3.5 96.5"
+              strokeDashoffset={beamOffset - 24.5}
+              style={{
+                filter:
+                  "drop-shadow(0 0 10px #FFFFFF) drop-shadow(0 0 20px #00F0FF)",
+              }}
+            />
+
+            {/* Full-Border Electric Flash on Click (f290..299) */}
+            {borderFlashOpacity > 0.005 && (
+              <rect
+                x="1"
+                y="1"
+                width="calc(100% - 2px)"
+                height="calc(100% - 2px)"
+                rx="29"
+                ry="29"
+                fill="none"
+                stroke="#FFFFFF"
+                strokeWidth="3"
+                opacity={borderFlashOpacity}
+                style={{
+                  filter:
+                    "drop-shadow(0 0 14px #FFFFFF) drop-shadow(0 0 28px #00F0FF)",
+                }}
+              />
+            )}
+          </svg>
+
+          {/* CTA Label */}
           <span
             style={{
               position: "relative",
               fontFamily:
                 "'SF Mono', ui-monospace, Menlo, Consolas, monospace",
-              fontSize: 15,
+              fontSize: 16,
               fontWeight: 700,
               letterSpacing: "0.08em",
               color: "#FFFFFF",
+              textShadow: "0 0 12px rgba(0, 240, 255, 0.4)",
               whiteSpace: "nowrap",
             }}
           >
             LAUNCH INTERACTIVE 3D WEBAPP
           </span>
 
+          {/* Breathing Cyan Arrow SVG */}
           <svg
             width="18"
             height="18"
             viewBox="0 0 18 18"
             fill="none"
-            style={{ position: "relative", flexShrink: 0 }}
+            style={{
+              position: "relative",
+              flexShrink: 0,
+              filter: arrowDropShadow,
+            }}
           >
             <path
               d="M5.25 12.75L12.75 5.25M12.75 5.25H6.75M12.75 5.25V11.25"
               stroke="#00F0FF"
-              strokeWidth="2"
+              strokeWidth="2.2"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -1012,8 +1351,6 @@ const CommercialLockdownOverlay: React.FC<CommercialLockdownOverlayProps> = ({
           fontSize: 12,
           fontWeight: 400,
           color: "rgba(148, 163, 184, 0.65)",
-          opacity: footnoteReveal.opacity,
-          transform: `translateY(${footnoteReveal.translateY}px)`,
         }}
       >
         Zero plugins or downloads · Runs instantly on modern desktop &amp;
@@ -1023,16 +1360,14 @@ const CommercialLockdownOverlay: React.FC<CommercialLockdownOverlayProps> = ({
       {/* Puffy Cloudlet Outro Brand Lockdown */}
       <div
         style={{
-          marginTop: 24,
-          paddingTop: 16,
+          marginTop: 22,
+          paddingTop: 14,
           width: "100%",
           maxWidth: 360,
           borderTop: "1px solid rgba(255, 255, 255, 0.08)",
           display: "flex",
           alignItems: "center",
           gap: 10,
-          opacity: brandLockupReveal.opacity,
-          transform: `translateY(${brandLockupReveal.translateY}px)`,
         }}
       >
         <svg
@@ -1194,8 +1529,11 @@ export const Act04InteractiveWebappOutro: React.FC = () => {
           cameraState={cameraState}
         />
 
-        {/* Phase 3 (f190..300) Commercial Lockdown: Kinetic Typography + VisionOS CTA */}
-        <CommercialLockdownOverlay frame={frame} fps={fps} />
+        {/* Phase 3 Beats 1..3 (f190..275): 200px Off-Axis Kinetic Typography & Capsule Tags */}
+        <Phase3KineticBeatsOverlay frame={frame} fps={fps} />
+
+        {/* Phase 3 Beat 4 (f275..300): Right-Half Lockdown + Electric Neon Border Beam CTA */}
+        <Beat4NeonBeamLockdown frame={frame} fps={fps} />
       </div>
     </AbsoluteFill>
   );
