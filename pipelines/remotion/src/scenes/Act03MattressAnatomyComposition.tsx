@@ -17,12 +17,6 @@ import {
   Mattress10LayerSchematicIcon3D,
   QuantumTriggerNodeIcon3D,
 } from "../components/ui/CyberpunkHudElements";
-import {
-  AUDIO_BEAT_MAP,
-  getFramesSinceBeat,
-  useAudioEnvelope,
-  useBeatTrigger,
-} from "../utils/useAudioReactive";
 
 interface Act03ClipConfig {
   readonly id: string;
@@ -62,64 +56,9 @@ export interface Act03MattressAnatomyProps {
 
 export const Act03MattressAnatomyComposition: React.FC<
   Act03MattressAnatomyProps
-> = ({ globalFrameOffset = 1200 }) => {
+> = () => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
-  const globalFrame = frame + globalFrameOffset;
-
-  // Local sub-card & HUD micro-reactivity ONLY (0% fullscreen footage shake after 30s):
-  // - Kick spring (1.0 -> 1.03) isolated to active 10-layer badge & metric sub-cards
-  // - Snare impulse isolated to horizontal laser scan pulse
-  // - Bass envelope (attack=2, decay=8) drives elasticity meter & neon glow
-  const kickCardScale = useBeatTrigger(globalFrame, AUDIO_BEAT_MAP.kickFrames, {
-    amplitude: 0.03,
-    damping: 14,
-    stiffness: 220,
-    mass: 0.65,
-  });
-  const kickNormalized = Math.min(
-    1,
-    Math.max(0, (kickCardScale - 1.0) / 0.03),
-  );
-  const snareImpulse = useBeatTrigger(globalFrame, AUDIO_BEAT_MAP.snareFrames, {
-    amplitude: 0.05,
-    damping: 12,
-    stiffness: 260,
-    mass: 0.55,
-  });
-  const snareNormalized = Math.min(1, Math.max(0, (snareImpulse - 1.0) / 0.05));
-  const framesSinceSnare = getFramesSinceBeat(
-    globalFrame,
-    AUDIO_BEAT_MAP.snareFrames,
-  );
-  const trebleEnv = useAudioEnvelope(
-    globalFrame,
-    AUDIO_BEAT_MAP.trebleEnergy,
-    2,
-    8,
-  );
-  const bassEnv = useAudioEnvelope(
-    globalFrame,
-    AUDIO_BEAT_MAP.bassEnergy,
-    2,
-    8,
-  );
-  // Dynamic horizontal laser sweep re-fired on every Snare during layer anatomy (f25..245)
-  const isSnareLaserActive =
-    frame >= 25 && frame <= 245 && framesSinceSnare <= 12;
-  const snareLaserT = Math.min(1, framesSinceSnare / 12);
-  const snareLaserY = interpolate(snareLaserT, [0, 1], [190, 880], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const snareLaserOpacity =
-    interpolate(snareLaserT, [0, 0.15, 0.75, 1], [0.95, 1, 0.45, 0], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    }) *
-    (0.65 + trebleEnv * 0.35);
-  const subMetricScale = 1.0 + kickNormalized * 0.022;
-  const elasticityFillPct = Math.min(100, Math.round(62 + bassEnv * 38));
 
   const overallProgress = frame / Math.max(1, durationInFrames - 1);
 
@@ -306,43 +245,6 @@ export const Act03MattressAnatomyComposition: React.FC<
         </AbsoluteFill>
       )}
 
-      {/* Snare-Triggered Horizontal Laser Scan Pulse during 10-layer dissection */}
-      {isSnareLaserActive && (
-        <AbsoluteFill
-          style={{
-            zIndex: 22,
-            pointerEvents: "none",
-            opacity: snareLaserOpacity,
-          }}
-        >
-          <div
-            style={{
-              position: "absolute",
-              left: 0,
-              right: 0,
-              top: 0,
-              height: 84,
-              transform: `translateY(${(snareLaserY - 42).toFixed(1)}px)`,
-              background:
-                "linear-gradient(180deg, rgba(0, 240, 255, 0) 0%, rgba(0, 240, 255, 0.28) 50%, rgba(0, 240, 255, 0) 100%)",
-            }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              left: 0,
-              right: 0,
-              top: 0,
-              height: 3,
-              transform: `translateY(${snareLaserY.toFixed(1)}px)`,
-              background:
-                "linear-gradient(90deg, rgba(0, 240, 255, 0.08) 0%, #00F0FF 24%, #FFFFFF 50%, #00F0FF 76%, rgba(0, 240, 255, 0.08) 100%)",
-              filter: `drop-shadow(0 0 ${(8 + trebleEnv * 14).toFixed(1)}px #00F0FF)`,
-            }}
-          />
-        </AbsoluteFill>
-      )}
-
       {/* Layer 2 (f30..210): Vertical 10-Layer Indoor Lab Stepper (L1..L10) */}
       {isStepperVisible && (
         <div
@@ -391,12 +293,6 @@ export const Act03MattressAnatomyComposition: React.FC<
             const isHighlighted = isMacroPhase
               ? layer.id === 7 || layer.id === 8
               : idx === scanLayerIdx;
-            // Local kick micro-bounce (scale: 1.0 -> 1.03) isolated strictly to the active layer badge
-            const layerKickX = isHighlighted ? kickNormalized * 5.0 : 0;
-            const layerScale = isHighlighted ? kickCardScale : 1.0;
-            const pulse = isHighlighted
-              ? Math.min(1, 0.8 + kickNormalized * 0.2 + trebleEnv * 0.08)
-              : 1;
 
             return (
               <div
@@ -408,17 +304,15 @@ export const Act03MattressAnatomyComposition: React.FC<
                   padding: "6px 10px",
                   borderRadius: 6,
                   backgroundColor: isHighlighted
-                    ? `rgba(0, 240, 255, ${(0.14 + kickNormalized * 0.14 + snareNormalized * 0.06).toFixed(3)})`
+                    ? "rgba(0, 240, 255, 0.14)"
                     : "rgba(255, 255, 255, 0.03)",
                   border: isHighlighted
-                    ? `1px solid rgba(0, 240, 255, ${(0.62 + kickNormalized * 0.35).toFixed(3)})`
+                    ? "1px solid rgba(0, 240, 255, 0.65)"
                     : "1px solid rgba(255, 255, 255, 0.06)",
                   boxShadow: isHighlighted
-                    ? `0 0 ${(14 + kickNormalized * 16 + bassEnv * 8).toFixed(1)}px rgba(0, 240, 255, ${(0.22 + kickNormalized * 0.34).toFixed(3)})`
+                    ? "0 0 14px rgba(0, 240, 255, 0.22)"
                     : "none",
-                  transform: `translateX(${layerKickX.toFixed(2)}px) scale(${layerScale.toFixed(4)})`,
-                  transformOrigin: "left center",
-                  opacity: isHighlighted ? pulse : 0.68,
+                  opacity: isHighlighted ? 1 : 0.68,
                 }}
               >
                 <span
@@ -511,11 +405,9 @@ export const Act03MattressAnatomyComposition: React.FC<
               padding: "16px 20px",
               borderRadius: 10,
               backgroundColor: "rgba(11, 13, 17, 0.84)",
-              border: `1px solid rgba(0, 240, 255, ${(0.32 + kickNormalized * 0.36).toFixed(3)})`,
+              border: "1px solid rgba(0, 240, 255, 0.32)",
               backdropFilter: "blur(12px)",
-              boxShadow: `0 10px 28px rgba(0, 0, 0, 0.45), 0 0 ${(8 + bassEnv * 14).toFixed(1)}px rgba(0, 240, 255, ${(0.1 + kickNormalized * 0.22).toFixed(3)})`,
-              transform: `scale(${subMetricScale.toFixed(4)})`,
-              transformOrigin: "center bottom",
+              boxShadow: "0 10px 28px rgba(0, 0, 0, 0.45)",
               display: "flex",
               flexDirection: "column",
               gap: 4,
@@ -581,17 +473,15 @@ export const Act03MattressAnatomyComposition: React.FC<
             </div>
           </div>
 
-          {/* Cell 3: 99.4% Rapid Rebound (DigitRoll 0..99.4% + Bass-Reactive Elasticity Bar) */}
+          {/* Cell 3: 99.4% Rapid Rebound (DigitRoll 0..99.4%) */}
           <div
             style={{
               padding: "16px 20px",
               borderRadius: 10,
               backgroundColor: "rgba(11, 13, 17, 0.84)",
-              border: `1px solid rgba(52, 211, 153, ${(0.32 + kickNormalized * 0.42).toFixed(3)})`,
+              border: "1px solid rgba(52, 211, 153, 0.32)",
               backdropFilter: "blur(12px)",
-              boxShadow: `0 10px 28px rgba(0, 0, 0, 0.45), 0 0 ${(10 + bassEnv * 18).toFixed(1)}px rgba(52, 211, 153, ${(0.12 + bassEnv * 0.24).toFixed(3)})`,
-              transform: `scale(${subMetricScale.toFixed(4)})`,
-              transformOrigin: "center bottom",
+              boxShadow: "0 10px 28px rgba(0, 0, 0, 0.45)",
               display: "flex",
               flexDirection: "column",
               gap: 4,
@@ -621,27 +511,6 @@ export const Act03MattressAnatomyComposition: React.FC<
             </div>
             <div style={{ fontSize: 11, color: "#94A3B8" }}>
               {metricRebound.sub}
-            </div>
-            {/* Bass-Reactive Viscoelastic Rebound Meter */}
-            <div
-              style={{
-                marginTop: 6,
-                width: "100%",
-                height: 5,
-                borderRadius: 999,
-                backgroundColor: "rgba(52, 211, 153, 0.16)",
-                overflow: "hidden",
-              }}
-            >
-              <div
-                style={{
-                  width: `${elasticityFillPct}%`,
-                  height: "100%",
-                  borderRadius: 999,
-                  background: "linear-gradient(90deg, #10B981 0%, #34D399 65%, #A7F3D0 100%)",
-                  boxShadow: `0 0 ${(6 + bassEnv * 12).toFixed(1)}px rgba(52, 211, 153, 0.85)`,
-                }}
-              />
             </div>
           </div>
 

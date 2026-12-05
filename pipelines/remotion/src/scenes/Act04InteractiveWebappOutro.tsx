@@ -25,13 +25,6 @@ import {
   Mattress10LayerSchematicIcon3D,
   QuantumTriggerNodeIcon3D,
 } from "../components/ui/CyberpunkHudElements";
-import {
-  AUDIO_BEAT_MAP,
-  useAudioEnvelope,
-  useBeatTrigger,
-} from "../utils/useAudioReactive";
-
-const ACT04_GLOBAL_OFFSET = 1500;
 
 const CANVAS_WIDTH = 1920;
 const CANVAS_HEIGHT = 1080;
@@ -763,16 +756,6 @@ const Phase3KineticBeatsOverlay: React.FC<Phase3BeatsProps> = ({
   frame,
   fps,
 }) => {
-  const globalFrame = frame + ACT04_GLOBAL_OFFSET;
-  const bassEnv = useAudioEnvelope(globalFrame, AUDIO_BEAT_MAP.bassEnergy, 2, 8);
-  const kickImpulse = useBeatTrigger(globalFrame, AUDIO_BEAT_MAP.kickFrames, {
-    amplitude: 0.028,
-    damping: 14,
-    stiffness: 220,
-    mass: 0.65,
-  });
-  const kickGlow = Math.min(1, Math.max(0, (kickImpulse - 1.0) / 0.028));
-
   if (frame < 190 || frame >= 276) {
     return null;
   }
@@ -1084,12 +1067,13 @@ const Phase3KineticBeatsOverlay: React.FC<Phase3BeatsProps> = ({
                   padding: "12px 42px",
                   borderRadius: 9999,
                   background: "rgba(10, 16, 26, 0.78)",
-                  border: `1.5px solid rgba(0, 240, 255, ${(0.42 + bassEnv * 0.35 + kickGlow * 0.23).toFixed(3)})`,
-                  boxShadow: `0 12px 40px rgba(0, 0, 0, 0.55), 0 0 ${(24 + bassEnv * 22 + kickGlow * 18).toFixed(1)}px rgba(0, 240, 255, ${(0.22 + kickGlow * 0.32).toFixed(3)})`,
+                  border: "1.5px solid rgba(0, 240, 255, 0.45)",
+                  boxShadow:
+                    "0 12px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(0, 240, 255, 0.25)",
                   backdropFilter: "blur(16px)",
                   WebkitBackdropFilter: "blur(16px)",
                   opacity: tagOp,
-                  transform: `scale(${(tagScale * kickImpulse).toFixed(4)})`,
+                  transform: `scale(${tagScale})`,
                   whiteSpace: "nowrap",
                 }}
               >
@@ -1121,17 +1105,6 @@ const Beat4NeonBeamLockdown: React.FC<Beat4LockdownProps> = ({
   frame,
   fps,
 }) => {
-  // Local micro-reactivity ONLY for sub-buttons, icons & neon borders (MacBook + BlackRock stay 100% steady)
-  const globalFrame = frame + ACT04_GLOBAL_OFFSET;
-  const bassEnv = useAudioEnvelope(globalFrame, AUDIO_BEAT_MAP.bassEnergy, 2, 8);
-  const kickImpulse = useBeatTrigger(globalFrame, AUDIO_BEAT_MAP.kickFrames, {
-    amplitude: 0.03,
-    damping: 14,
-    stiffness: 220,
-    mass: 0.65,
-  });
-  const kickGlow = Math.min(1, Math.max(0, (kickImpulse - 1.0) / 0.03));
-
   if (frame < 274) {
     return null;
   }
@@ -1169,7 +1142,6 @@ const Beat4NeonBeamLockdown: React.FC<Beat4LockdownProps> = ({
           fontWeight: 600,
           letterSpacing: "0.14em",
           color: "#00F0FF",
-          textShadow: `0 0 ${(6 + bassEnv * 14 + kickGlow * 10).toFixed(1)}px rgba(0, 240, 255, ${(0.35 + kickGlow * 0.55).toFixed(3)})`,
           marginBottom: 12,
         }}
       >
@@ -1254,11 +1226,7 @@ const Beat4NeonBeamLockdown: React.FC<Beat4LockdownProps> = ({
           height="16"
           viewBox="0 0 28 18"
           fill="none"
-          style={{
-            flexShrink: 0,
-            transform: `scale(${kickImpulse.toFixed(4)})`,
-            filter: `drop-shadow(0 0 ${(4 + bassEnv * 10 + kickGlow * 8).toFixed(1)}px rgba(0, 240, 255, ${(0.4 + kickGlow * 0.5).toFixed(3)}))`,
-          }}
+          style={{ flexShrink: 0 }}
         >
           <path
             d="M7.5 16.5H21.2C24.2 16.5 26.5 14.3 26.5 11.4C26.5 8.8 24.6 6.7 22.1 6.3C21.3 3.2 18.5 1 15.1 1C11.3 1 8.2 3.8 7.8 7.5C7.6 7.5 7.4 7.5 7.2 7.5C4.1 7.5 1.5 9.6 1.5 12.1C1.5 14.6 4.2 16.5 7.5 16.5Z"

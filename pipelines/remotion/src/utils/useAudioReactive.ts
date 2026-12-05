@@ -66,6 +66,9 @@ export function getFramesSinceBeat(
   frame: number,
   beatFrames: readonly number[],
 ): number {
+  if (frame >= GLOBAL_BEAT_CUTOFF_FRAME) {
+    return Number.POSITIVE_INFINITY;
+  }
   const latest = findLatestBeatFrame(frame, beatFrames);
   return latest < 0 ? Number.POSITIVE_INFINITY : frame - latest;
 }
@@ -106,6 +109,12 @@ export function useBeatTrigger(
   springConfig?: Partial<SpringConfig> & BeatTriggerOptions,
 ): number {
   const { fps: videoFps } = useVideoConfig();
+
+  // Hard cutoff: 100% static neutral scale (1.0) from frame 900 (30.0s) onward
+  if (frame >= GLOBAL_BEAT_CUTOFF_FRAME) {
+    return 1.0;
+  }
+
   const fps = springConfig?.fpsOverride ?? videoFps ?? 30;
   const amplitude = springConfig?.amplitude ?? 0.08;
   const holdFrames = springConfig?.holdFrames ?? 2;
@@ -186,6 +195,11 @@ export function useAudioEnvelope(
   attack = 2,
   decay = 8,
 ): number {
+  // Hard cutoff: 100% static neutral energy (0) from frame 900 (30.0s) onward
+  if (frame >= GLOBAL_BEAT_CUTOFF_FRAME) {
+    return 0;
+  }
+
   const len = energyArray.length;
   if (len === 0) return 0;
 
