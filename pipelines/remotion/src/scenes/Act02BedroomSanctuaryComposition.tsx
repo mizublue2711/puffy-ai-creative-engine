@@ -111,27 +111,13 @@ export const Act02BedroomSanctuaryComposition: React.FC<
   const { durationInFrames } = useVideoConfig();
   const globalFrame = frame + globalFrameOffset;
 
-  const kickCameraScale = useBeatTrigger(
-    globalFrame,
-    AUDIO_BEAT_MAP.kickFrames,
-    {
-      amplitude: 0.028,
-      damping: 15,
-      stiffness: 200,
-      mass: 0.75,
-    },
-  );
-  const dropCameraScale = useBeatTrigger(
-    globalFrame,
-    AUDIO_BEAT_MAP.dropFrames,
-    {
-      amplitude: 0.06,
-      damping: 12,
-      stiffness: 220,
-      mass: 0.65,
-    },
-  );
-  const beatScale = Math.max(kickCameraScale, dropCameraScale);
+  // Local HUD-only micro-reactivity (0% fullscreen camera/footage shake after 30s)
+  const hudKickScale = useBeatTrigger(globalFrame, AUDIO_BEAT_MAP.kickFrames, {
+    amplitude: 0.025,
+    damping: 14,
+    stiffness: 210,
+    mass: 0.7,
+  });
   const bassEnv = useAudioEnvelope(globalFrame, AUDIO_BEAT_MAP.bassEnergy, 2, 8);
 
   const activeShot = getActiveShot(frame);
@@ -181,12 +167,7 @@ export const Act02BedroomSanctuaryComposition: React.FC<
           from={shot.from}
           durationInFrames={shot.duration}
         >
-          <AbsoluteFill
-            style={{
-              transform: `scale(${beatScale.toFixed(4)})`,
-              transformOrigin: "center center",
-            }}
-          >
+          <AbsoluteFill>
             <OffthreadVideo
               src={staticFile(shot.file)}
               startFrom={Math.round(shot.from * SOURCE_TO_COMP_RATE)}
@@ -259,6 +240,8 @@ export const Act02BedroomSanctuaryComposition: React.FC<
           letterSpacing: "0.08em",
           color: "#F3F5F8",
           boxShadow: `0 8px 24px rgba(0, 0, 0, 0.35), 0 0 ${(10 + bassEnv * 18).toFixed(1)}px rgba(0, 240, 255, ${(0.12 + bassEnv * 0.25).toFixed(3)})`,
+          transform: `scale(${hudKickScale.toFixed(4)})`,
+          transformOrigin: "left bottom",
         }}
       >
         <InspectionReticleIcon3D size={26} color="#34D399" accentColor="#00F0FF" />

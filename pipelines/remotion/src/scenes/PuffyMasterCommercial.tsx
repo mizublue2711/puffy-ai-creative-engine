@@ -20,6 +20,7 @@ import {
   AUDIO_BEAT_MAP,
   useAudioEnvelope,
   useBeatTrigger,
+  useGlobalBeatScale,
 } from "../utils/useAudioReactive";
 
 export const MASTER_TOTAL_FRAMES = 1890;
@@ -182,27 +183,42 @@ const MasterTelemetryHud: React.FC<{ frame: number }> = ({ frame }) => {
 export const PuffyMasterCommercial: React.FC = () => {
   const frame = useCurrentFrame();
 
+  // Global camera/root beat bounce active strictly before 30.0s (frame < 900).
+  // From frame 900..1890, globalBounce is locked to 1.0 (0% fullscreen camera shake).
+  const globalBounce = useGlobalBeatScale(frame, AUDIO_BEAT_MAP.kickFrames, {
+    damping: 14,
+    stiffness: 180,
+    amplitude: 0.025,
+  });
+
   // Subtle push into Act 03 (1194 -> 1215 settles back to 1.0).
   const push = interpolate(frame, [1194, 1200, 1215], [1, 1.04, 1], clamp);
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#0B0D11" }}>
-      <Sequence from={ACT_1_FROM} durationInFrames={ACT_1_DUR}>
-        <Act01MasterComposition />
-      </Sequence>
-      <Sequence from={ACT_2_FROM} durationInFrames={ACT_2_DUR}>
-        <AbsoluteFill style={{ transform: `scale(${push})` }}>
-          <Act02BedroomSanctuaryComposition globalFrameOffset={ACT_2_FROM} />
-        </AbsoluteFill>
-      </Sequence>
-      <Sequence from={ACT_3_FROM} durationInFrames={ACT_3_DUR}>
-        <AbsoluteFill style={{ transform: `scale(${push})` }}>
-          <Act03MattressAnatomyComposition globalFrameOffset={ACT_3_FROM} />
-        </AbsoluteFill>
-      </Sequence>
-      <Sequence from={ACT_4_FROM} durationInFrames={ACT_4_DUR}>
-        <Act04InteractiveWebappOutro />
-      </Sequence>
+      <AbsoluteFill
+        style={{
+          transform: globalBounce === 1.0 ? undefined : `scale(${globalBounce.toFixed(4)})`,
+          transformOrigin: "center center",
+        }}
+      >
+        <Sequence from={ACT_1_FROM} durationInFrames={ACT_1_DUR}>
+          <Act01MasterComposition />
+        </Sequence>
+        <Sequence from={ACT_2_FROM} durationInFrames={ACT_2_DUR}>
+          <AbsoluteFill style={{ transform: `scale(${push})` }}>
+            <Act02BedroomSanctuaryComposition globalFrameOffset={ACT_2_FROM} />
+          </AbsoluteFill>
+        </Sequence>
+        <Sequence from={ACT_3_FROM} durationInFrames={ACT_3_DUR}>
+          <AbsoluteFill style={{ transform: `scale(${push})` }}>
+            <Act03MattressAnatomyComposition globalFrameOffset={ACT_3_FROM} />
+          </AbsoluteFill>
+        </Sequence>
+        <Sequence from={ACT_4_FROM} durationInFrames={ACT_4_DUR}>
+          <Act04InteractiveWebappOutro />
+        </Sequence>
+      </AbsoluteFill>
       <FogSeam frame={frame} />
       <WipeSeam frame={frame} />
       <MasterTelemetryHud frame={frame} />

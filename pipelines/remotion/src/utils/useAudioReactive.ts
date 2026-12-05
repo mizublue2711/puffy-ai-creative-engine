@@ -13,6 +13,9 @@ export interface AudioBeatMap {
 
 export const AUDIO_BEAT_MAP: AudioBeatMap = rawBeatMap as AudioBeatMap;
 
+/** Global camera/container beat cutoff at 30.00s (frame 900 @ 30fps). */
+export const GLOBAL_BEAT_CUTOFF_FRAME = 900;
+
 export interface BeatTriggerOptions {
   /** Remotion spring physics config for the recovery rebound. */
   readonly damping?: number;
@@ -144,6 +147,29 @@ export function useBeatTrigger(
 
   const impulse = Math.max(0, attackSpring - releaseSpring);
   return 1.0 + amplitude * impulse;
+}
+
+/**
+ * useGlobalBeatScale
+ *
+ * Returns a kick-driven spring scale for the Master Camera/Root Container
+ * during 0s..30s (frames 0..899), then locks strictly to 1.0 from frame 900
+ * onward so Acts 02, 03, and 04 glide smoothly with zero global screen shake.
+ * Always invokes useBeatTrigger unconditionally to satisfy React Rules of Hooks.
+ */
+export function useGlobalBeatScale(
+  frame: number,
+  kickFrames: readonly number[] = AUDIO_BEAT_MAP.kickFrames,
+  springConfig?: Partial<SpringConfig> & BeatTriggerOptions,
+): number {
+  const isAfter30s = frame >= GLOBAL_BEAT_CUTOFF_FRAME;
+  const rawBounce = useBeatTrigger(frame, kickFrames, {
+    damping: 14,
+    stiffness: 180,
+    amplitude: 0.028,
+    ...springConfig,
+  });
+  return isAfter30s ? 1.0 : rawBounce;
 }
 
 /**
