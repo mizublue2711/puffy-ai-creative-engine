@@ -566,7 +566,7 @@ const SafariBrowserChromeBar: React.FC<SafariBrowserChromeBarProps> = ({
               whiteSpace: "nowrap",
             }}
           >
-            🔒 showroom.puffy.com
+            🔒 enter-to-dream.artificialcraft.space
           </span>
         </div>
       </div>
@@ -1455,6 +1455,161 @@ const Beat4NeonBeamLockdown: React.FC<Beat4LockdownProps> = ({
   );
 };
 
+const CYBER_GRID_VERTEX_SHADER = `
+  varying vec3 vWorldPos;
+
+  void main() {
+    vec4 worldPosition = modelMatrix * vec4(position, 1.0);
+    vWorldPos = worldPosition.xyz;
+    gl_Position = projectionMatrix * viewMatrix * worldPosition;
+  }
+`;
+
+const CYBER_GRID_FRAGMENT_SHADER = `
+  uniform float uZOffset;
+  uniform float uOpacity;
+  uniform vec3 uMajorColor;
+  uniform vec3 uMinorColor;
+  varying vec3 vWorldPos;
+
+  float gridLine(vec2 coord, float scale, float thickness) {
+    vec2 p = coord * scale;
+    vec2 grid = abs(fract(p - 0.5) - 0.5) / max(fwidth(p), vec2(0.0001));
+    float line = min(grid.x, grid.y);
+    return 1.0 - smoothstep(0.0, thickness, line);
+  }
+
+  void main() {
+    vec2 coord = vec2(vWorldPos.x, vWorldPos.z + uZOffset);
+    float major = gridLine(coord, 1.0, 1.25);
+    float minor = gridLine(coord, 4.0, 1.0);
+
+    float dist = length(vWorldPos.xz);
+    float radialFade = 1.0 - smoothstep(2.4, 11.5, dist);
+
+    vec3 col = mix(uMinorColor, uMajorColor, major);
+    float alpha = clamp(major * 0.85 + minor * 0.35, 0.0, 1.0) * uOpacity * radialFade;
+    if (alpha < 0.002) discard;
+
+    gl_FragColor = vec4(col, alpha);
+  }
+`;
+
+const HORIZON_GLOW_VERTEX_SHADER = `
+  varying vec2 vUv;
+
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const HORIZON_GLOW_FRAGMENT_SHADER = `
+  varying vec2 vUv;
+
+  void main() {
+    vec2 centered = (vUv - vec2(0.5, 0.36)) * vec2(1.15, 2.2);
+    float d = length(centered);
+    float halo = exp(-d * d * 2.6);
+    vec3 deepCyan = vec3(0.031, 0.11, 0.149); // #081C26
+    vec3 neonRim = vec3(0.0, 0.38, 0.45);
+    vec3 col = mix(deepCyan, neonRim, halo * 0.35);
+    gl_FragColor = vec4(col, halo * 0.85);
+  }
+`;
+
+interface DigitalStageEnvironmentProps {
+  frame: number;
+}
+
+/**
+ * 3D Digital Stage Background:
+ * - Dark Mirror reflective floor (MeshPhysicalMaterial #07090E, roughness 0.16, metalness 0.85, clearcoat 0.8).
+ * - Cybernetic Wireframe Grid (#00F0FF / #004050, opacity 0.18, radial fade, subtle Z-drift).
+ * - Volumetric Horizon Depth (#04060A -> #081C26) + low Cyan rim kicker separating the Space Gray spine.
+ */
+const DigitalStageEnvironment: React.FC<DigitalStageEnvironmentProps> = ({
+  frame,
+}) => {
+  const gridMaterial = useMemo(() => {
+    return new THREE.ShaderMaterial({
+      uniforms: {
+        uZOffset: { value: 0 },
+        uOpacity: { value: 0.18 },
+        uMajorColor: { value: new THREE.Color("#00F0FF") },
+        uMinorColor: { value: new THREE.Color("#004050") },
+      },
+      vertexShader: CYBER_GRID_VERTEX_SHADER,
+      fragmentShader: CYBER_GRID_FRAGMENT_SHADER,
+      transparent: true,
+      depthWrite: false,
+    });
+  }, []);
+
+  const horizonMaterial = useMemo(() => {
+    return new THREE.ShaderMaterial({
+      vertexShader: HORIZON_GLOW_VERTEX_SHADER,
+      fragmentShader: HORIZON_GLOW_FRAGMENT_SHADER,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+  }, []);
+
+  useEffect(() => {
+    gridMaterial.uniforms.uZOffset.value = frame * 0.018;
+  }, [frame, gridMaterial]);
+
+  useEffect(() => {
+    return () => {
+      gridMaterial.dispose();
+      horizonMaterial.dispose();
+    };
+  }, [gridMaterial, horizonMaterial]);
+
+  return (
+    <group name="DigitalStageEnvironment">
+      {/* Dark Mirror Reflective Floor directly beneath MacBook Pro (y = -0.01) */}
+      <mesh
+        position={[0, -0.01, 0]}
+        rotation={[-Math.PI / 2, 0, 0]}
+        receiveShadow
+      >
+        <planeGeometry args={[28, 28]} />
+        <meshPhysicalMaterial
+          color="#07090E"
+          roughness={0.26}
+          metalness={0.85}
+          clearcoat={0.75}
+          clearcoatRoughness={0.28}
+          envMapIntensity={0.65}
+        />
+      </mesh>
+
+      {/* Cybernetic Wireframe Coordinate Grid (y = 0.005) */}
+      <mesh
+        position={[0, 0.005, 0]}
+        rotation={[-Math.PI / 2, 0, 0]}
+        material={gridMaterial}
+      >
+        <planeGeometry args={[24, 24]} />
+      </mesh>
+
+      {/* Volumetric Horizon Glow (#04060A -> #081C26) */}
+      <mesh position={[0, 1.8, -11.5]} material={horizonMaterial}>
+        <planeGeometry args={[32, 12]} />
+      </mesh>
+
+      {/* Low Rear Cyan Rim Kicker grazing up onto Space Gray aluminum spine (zero floor hotspot) */}
+      <directionalLight
+        position={[-4.5, 1.1, -5.0]}
+        color="#00F0FF"
+        intensity={1.35}
+      />
+    </group>
+  );
+};
+
 export const Act04InteractiveWebappOutro: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
@@ -1500,7 +1655,7 @@ export const Act04InteractiveWebappOutro: React.FC = () => {
       style={{
         width: CANVAS_WIDTH,
         height: CANVAS_HEIGHT,
-        backgroundColor: "#0B0D11",
+        backgroundColor: "#04060A",
         overflow: "hidden",
       }}
     >
@@ -1535,7 +1690,8 @@ export const Act04InteractiveWebappOutro: React.FC = () => {
             inset: 0,
           }}
         >
-          <color attach="background" args={["#0B0D11"]} />
+          <color attach="background" args={["#04060A"]} />
+          <fog attach="fog" args={["#04060A", 8.5, 22]} />
 
           <Act04CameraRig cameraState={cameraState} />
 
@@ -1546,6 +1702,8 @@ export const Act04InteractiveWebappOutro: React.FC = () => {
             enableStudioEnvironment
             environmentIntensity={0.82}
           />
+
+          <DigitalStageEnvironment frame={frame} />
 
           <MacBookPro3DStage
             progress={1.0}
