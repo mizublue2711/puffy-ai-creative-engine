@@ -13,8 +13,8 @@ export interface AudioBeatMap {
 
 export const AUDIO_BEAT_MAP: AudioBeatMap = rawBeatMap as AudioBeatMap;
 
-/** Global camera/container beat cutoff at 30.00s (frame 900 @ 30fps). */
-export const GLOBAL_BEAT_CUTOFF_FRAME = 900;
+/** Global camera/container beat cutoff at 25.00s (frame 750 @ 30fps). */
+export const GLOBAL_BEAT_CUTOFF_FRAME = 750;
 
 export interface BeatTriggerOptions {
   /** Remotion spring physics config for the recovery rebound. */
@@ -110,7 +110,7 @@ export function useBeatTrigger(
 ): number {
   const { fps: videoFps } = useVideoConfig();
 
-  // Hard cutoff: 100% static neutral scale (1.0) from frame 900 (30.0s) onward
+  // Hard cutoff: 100% static neutral scale (1.0) from frame 750 (25.0s) onward
   if (frame >= GLOBAL_BEAT_CUTOFF_FRAME) {
     return 1.0;
   }
@@ -162,8 +162,9 @@ export function useBeatTrigger(
  * useGlobalBeatScale
  *
  * Returns a kick-driven spring scale for the Master Camera/Root Container
- * during 0s..30s (frames 0..899), then locks strictly to 1.0 from frame 900
- * onward so Acts 02, 03, and 04 glide smoothly with zero global screen shake.
+ * during 0s..25s (frames 0..749), then locks strictly to 1.0 from frame 750
+ * onward so the Meadow glass collapse, 360° tour, and Acts 02–04 glide
+ * smoothly with zero global screen shake.
  * Always invokes useBeatTrigger unconditionally to satisfy React Rules of Hooks.
  */
 export function useGlobalBeatScale(
@@ -171,14 +172,14 @@ export function useGlobalBeatScale(
   kickFrames: readonly number[] = AUDIO_BEAT_MAP.kickFrames,
   springConfig?: Partial<SpringConfig> & BeatTriggerOptions,
 ): number {
-  const isAfter30s = frame >= GLOBAL_BEAT_CUTOFF_FRAME;
+  const isAfterCutoff = frame >= GLOBAL_BEAT_CUTOFF_FRAME;
   const rawBounce = useBeatTrigger(frame, kickFrames, {
     damping: 14,
     stiffness: 180,
     amplitude: 0.028,
     ...springConfig,
   });
-  return isAfter30s ? 1.0 : rawBounce;
+  return isAfterCutoff ? 1.0 : rawBounce;
 }
 
 /**
@@ -195,7 +196,7 @@ export function useAudioEnvelope(
   attack = 2,
   decay = 8,
 ): number {
-  // Hard cutoff: 100% static neutral energy (0) from frame 900 (30.0s) onward
+  // Hard cutoff: 100% static neutral energy (0) from frame 750 (25.0s) onward
   if (frame >= GLOBAL_BEAT_CUTOFF_FRAME) {
     return 0;
   }

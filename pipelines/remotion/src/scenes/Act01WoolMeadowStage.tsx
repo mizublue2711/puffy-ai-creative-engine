@@ -15,7 +15,6 @@ import act1Manifest from "../config/act1_manifest.json";
 import { DustField, HudCalloutLine, SpotlightSweep } from "../components";
 import {
   AUDIO_BEAT_MAP,
-  findNearestBeatFrame,
   useAudioEnvelope,
   useBeatTrigger,
 } from "../utils/useAudioReactive";
@@ -130,33 +129,25 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = ({
   const { fps } = useVideoConfig();
   const globalFrame = frame + globalFrameOffset;
 
-  // Audio-reactive bass envelope (smooth attack=2, decay=8) for floating glass slate buoyancy
-  const bassEnv = useAudioEnvelope(globalFrame, AUDIO_BEAT_MAP.bassEnergy, 2, 8);
-  // Kick & Drop spring impulses (never raw volume -> scale)
-  const kickImpulse = useBeatTrigger(globalFrame, AUDIO_BEAT_MAP.kickFrames, {
-    amplitude: 0.042,
+  // Audio reactivity smoothly tapers to 0 before Phase 2 Finale (f165..180 local / f705..720 global)
+  // so Hyper-Expansion (f180..215), Magnetic Collapse (f215..240), and 360° Tour (f240..360)
+  // run on 100% pure original math with zero beat conflict or frame-750 discontinuity.
+  const audioPhase1Weight = interpolate(
+    frame,
+    [PHASE1_END_FRAME - 15, PHASE1_END_FRAME],
+    [1, 0],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+  );
+  const bassEnv =
+    useAudioEnvelope(globalFrame, AUDIO_BEAT_MAP.bassEnergy, 2, 8) *
+    audioPhase1Weight;
+  const rawKickImpulse = useBeatTrigger(globalFrame, AUDIO_BEAT_MAP.kickFrames, {
+    amplitude: 0.036,
     damping: 13,
     stiffness: 195,
     mass: 0.72,
   });
-  const dropImpulse = useBeatTrigger(globalFrame, AUDIO_BEAT_MAP.dropFrames, {
-    amplitude: 0.08,
-    damping: 11,
-    stiffness: 230,
-    mass: 0.65,
-  });
-  const beatScaleImpulse = Math.max(kickImpulse, dropImpulse);
-
-  // Lock Magnetic Collapse start directly onto the closest real Kick/Drop frame in the collapse window
-  const snappedCollapseGlobal = findNearestBeatFrame(
-    globalFrameOffset + PHASE2_COLLAPSE_START,
-    AUDIO_BEAT_MAP.kickFrames,
-    16,
-  );
-  const collapseStartFrame = Math.max(
-    PHASE2_FINALE_START + 20,
-    Math.min(PHASE2_SNAP_END - 16, snappedCollapseGlobal - globalFrameOffset),
-  );
+  const beatScaleImpulse = 1 + (rawKickImpulse - 1) * audioPhase1Weight;
 
   // Typewriter title reveal in opening beat
   const typedCharCount = Math.floor(
@@ -196,11 +187,11 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = ({
         })
       : 0;
 
-  // Phase 2B (collapseStartFrame..240): Magnetic Collapse spring locked to Kick Drop (180px -> 0px unified layer)
+  // Phase 2B (f215..240, 25f): Pure Magnetic Collapse spring (180px -> 0px unified layer)
   const magneticCollapseSpring =
-    frame >= collapseStartFrame
+    frame >= PHASE2_COLLAPSE_START
       ? spring({
-          frame: frame - collapseStartFrame,
+          frame: frame - PHASE2_COLLAPSE_START,
           fps,
           config: {
             damping: 10,
@@ -228,13 +219,13 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = ({
     ) *
     interpolate(
       frame,
-      [collapseStartFrame, collapseStartFrame + 5],
+      [PHASE2_COLLAPSE_START, PHASE2_COLLAPSE_START + 5],
       [1, 0],
       { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
     );
 
-  // Bass-driven organic breathing buoyancy across all 4 glass slates (damps to 0 on Magnetic Snap)
-  const bassFloatWeight = collapseZMultiplier;
+  // Bass-driven organic breathing buoyancy strictly in Phase 1 (0 in Finale & Collapse)
+  const bassFloatWeight = audioPhase1Weight * collapseZMultiplier;
   const getZeroGDrift = (tierIndex: number) => {
     const bassLiftY =
       Math.sin(frame * 0.09 + tierIndex * 1.15) *
@@ -266,11 +257,11 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = ({
   const drift3 = getZeroGDrift(2);
   const drift4 = getZeroGDrift(3);
 
-  // Stage alignment into unified plane runs during Phase 2B Magnetic Collapse (collapseStartFrame..240)
-  // so the 3D Hyper-Expansion in Phase 2A remains dramatically readable in oblique view
+  // Stage alignment into unified plane runs during Phase 2B Magnetic Collapse (f215..240)
+  // so the 3D Hyper-Expansion in Phase 2A (f180..215) remains dramatically readable in oblique view
   const snapProgress = interpolate(
     frame,
-    [collapseStartFrame, PHASE2_SNAP_END],
+    [PHASE2_COLLAPSE_START, PHASE2_SNAP_END],
     [0, 1],
     {
       easing: Easing.out(Easing.cubic),
@@ -321,7 +312,7 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = ({
 
   const currentPitchX = interpolate(
     frame,
-    [collapseStartFrame, PHASE2_SNAP_END],
+    [PHASE2_COLLAPSE_START, PHASE2_SNAP_END],
     [42, 0],
     {
       easing: Easing.out(Easing.cubic),
