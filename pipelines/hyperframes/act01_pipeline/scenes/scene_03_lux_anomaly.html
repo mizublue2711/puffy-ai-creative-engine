@@ -316,31 +316,222 @@
 
     #s3-buttons {
       display: flex;
-      align-items: center;
-      gap: 20px;
+      align-items: stretch;
+      gap: 22px;
     }
 
     .s3-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 7px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 22px;
-      font-weight: 700;
-      padding: 18px 34px;
-      border-radius: 14px;
-      border: 1.5px solid rgba(255, 51, 102, 0.42);
-      background: rgba(14, 19, 29, 0.94);
-      color: #CBD5E1;
+      padding: 12px 26px 14px 22px;
+      border-radius: 0;
       white-space: nowrap;
+      box-sizing: border-box;
+    }
+
+    .s3-btn-telemetry {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .s3-btn-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+
+    #s3-btn-delete {
+      clip-path: polygon(8px 0%, 100% 0%, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0% 100%, 0% 8px);
+      background:
+        repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(255, 64, 129, 0.04) 8px, rgba(255, 64, 129, 0.04) 16px),
+        rgba(255, 64, 129, 0.08);
+      border: 1px solid rgba(255, 64, 129, 0.4);
+      color: #CBD5E1;
+      box-shadow: inset 0 0 14px rgba(255, 64, 129, 0.08);
+    }
+
+    #s3-btn-delete::before,
+    #s3-btn-delete::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 1.5px;
+      background: rgba(255, 64, 129, 0.72);
+      pointer-events: none;
+    }
+
+    #s3-btn-delete::before {
+      top: 2px;
+      left: -3px;
+      transform: rotate(-45deg);
+    }
+
+    #s3-btn-delete::after {
+      bottom: 2px;
+      right: -3px;
+      transform: rotate(-45deg);
+    }
+
+    #s3-btn-delete .s3-btn-telemetry {
+      color: rgba(255, 64, 129, 0.88);
+    }
+
+    #s3-icon-delete {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      overflow: visible;
+      animation: s3-wireframe-pulse 1.5s ease-in-out 0s 4 both;
+    }
+
+    #s3-cube-rig {
+      transform-origin: 12px 13px;
+      animation: s3-cube-rock 2s ease-in-out 0s 3 both;
+    }
+
+    @keyframes s3-cube-rock {
+      0%, 100% {
+        transform: rotate(-5deg) translateY(0px);
+      }
+      50% {
+        transform: rotate(5deg) translateY(-1.2px);
+      }
+    }
+
+    @keyframes s3-wireframe-pulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 3px rgba(255, 64, 129, 0.55));
+        opacity: 0.86;
+      }
+      50% {
+        filter: drop-shadow(0 0 8px rgba(255, 64, 129, 0.98));
+        opacity: 1;
+      }
     }
 
     #s3-btn-enter-anchor {
       position: relative;
+      filter: drop-shadow(0 0 18px rgba(0, 229, 255, 0.35));
     }
 
     #s3-btn-enter {
-      border: 2px solid #00E5FF;
+      clip-path: polygon(0% 0%, calc(100% - 10px) 0%, 100% 10px, 100% 100%, 10px 100%, 0% calc(100% - 10px));
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.16) 0%, rgba(11, 13, 17, 0.95) 100%);
+      border: 1px solid #00E5FF;
       color: #F8FAFC;
-      background: linear-gradient(135deg, rgba(0, 229, 255, 0.26), rgba(14, 165, 233, 0.34));
-      box-shadow: 0 0 28px rgba(0, 229, 255, 0.55);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.35), inset 0 0 12px rgba(0, 229, 255, 0.2);
+    }
+
+    #s3-btn-enter::before,
+    #s3-btn-enter::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 1.5px;
+      background: #00E5FF;
+      box-shadow: 0 0 8px rgba(0, 229, 255, 0.9);
+      pointer-events: none;
+    }
+
+    #s3-btn-enter::before {
+      top: 3px;
+      right: -3px;
+      transform: rotate(45deg);
+    }
+
+    #s3-btn-enter::after {
+      bottom: 3px;
+      left: -3px;
+      transform: rotate(45deg);
+    }
+
+    #s3-btn-enter .s3-btn-telemetry {
+      color: rgba(0, 229, 255, 0.9);
+    }
+
+    .s3-energy-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+      font-size: 8px;
+      letter-spacing: 0.08em;
+    }
+
+    .s3-energy-bar {
+      display: inline-block;
+      width: 2px;
+      height: 8px;
+      background: #00E5FF;
+      box-shadow: 0 0 5px rgba(0, 229, 255, 0.85);
+    }
+
+    .s3-energy-bar.is-gold {
+      background: #C5A059;
+      box-shadow: 0 0 6px rgba(197, 160, 89, 0.9);
+    }
+
+    #s3-icon-enter {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      overflow: visible;
+      filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.65));
+    }
+
+    #s3-octa-rig {
+      transform-origin: 13px 13px;
+      animation: s3-octa-spin 2.8s ease-in-out 0s 3 both;
+    }
+
+    #s3-octa-photon {
+      transform-origin: 13px 13px;
+      animation: s3-photon-pulse 1.6s ease-out 0s 4 both;
+    }
+
+    @keyframes s3-octa-spin {
+      0%, 100% {
+        transform: scaleX(1) rotate(0deg);
+      }
+      25% {
+        transform: scaleX(0.42) rotate(4deg);
+      }
+      50% {
+        transform: scaleX(-1) rotate(0deg);
+      }
+      75% {
+        transform: scaleX(0.42) rotate(-4deg);
+      }
+    }
+
+    @keyframes s3-photon-pulse {
+      0% {
+        transform: scale(0.72);
+        opacity: 0.9;
+      }
+      70% {
+        transform: scale(1.22);
+        opacity: 0.25;
+      }
+      100% {
+        transform: scale(1.32);
+        opacity: 0;
+      }
     }
 
     #s3-cursor-anchor {
@@ -424,9 +615,64 @@
 but dare to press [✨ Enter to Dream]</span>
                 </div>
                 <div data-hf-id="hf-armf" id="s3-buttons">
-                  <div data-hf-id="hf-scji" class="layout-anchor"><div data-hf-id="hf-kan0" id="s3-btn-delete" class="s3-btn motion-rig">🗑️ Delete</div></div>
+                  <div data-hf-id="hf-scji" class="layout-anchor">
+                    <div data-hf-id="hf-kan0" id="s3-btn-delete" class="s3-btn motion-rig">
+                      <div class="s3-btn-telemetry">
+                        <span>GATE // 01 [ABORT]</span>
+                      </div>
+                      <div class="s3-btn-main">
+                        <svg id="s3-icon-delete" data-start="0" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+                          <g id="s3-cube-rig" data-start="0" stroke="#FF4081" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Isometric back wireframe depth -->
+                            <path d="M12 7.5 L12 16 M5 12 L12 16 L19 12" stroke-width="0.9" stroke-opacity="0.35" stroke-dasharray="1.8 1.6" />
+                            <!-- Hinged open lid (45deg tilt) -->
+                            <path d="M5 9.2 L10.2 3.2 L17.6 5.6 L12.4 11.4 Z" stroke-width="1.5" fill="rgba(255, 64, 129, 0.12)" />
+                            <!-- Isometric 3D wireframe cube body -->
+                            <polygon points="5,9.5 12,13.5 12,21.5 5,17.5" stroke-width="1.5" fill="rgba(255, 64, 129, 0.08)" />
+                            <polygon points="12,13.5 19,9.5 19,17.5 12,21.5" stroke-width="1.5" fill="rgba(255, 64, 129, 0.04)" />
+                            <path d="M5 9.5 L12 6 L19 9.5" stroke-width="1.2" stroke-opacity="0.65" />
+                            <!-- Internal laser shredder grid -->
+                            <line x1="7.5" y1="12.2" x2="7.5" y2="17.8" stroke-width="1" stroke-opacity="0.85" />
+                            <line x1="9.8" y1="13.5" x2="9.8" y2="19.1" stroke-width="1" stroke-opacity="0.85" />
+                            <line x1="14.4" y1="13.5" x2="14.4" y2="19.1" stroke-width="1" stroke-opacity="0.85" />
+                            <line x1="16.7" y1="12.2" x2="16.7" y2="17.8" stroke-width="1" stroke-opacity="0.85" />
+                          </g>
+                        </svg>
+                        <span>Delete</span>
+                      </div>
+                    </div>
+                  </div>
                   <div data-hf-id="hf-r5mf" id="s3-btn-enter-anchor" class="layout-anchor">
-                    <div data-hf-id="hf-zk4j" id="s3-btn-enter" class="s3-btn motion-rig">✨ enter-to-dream</div>
+                    <div data-hf-id="hf-zk4j" id="s3-btn-enter" class="s3-btn motion-rig">
+                      <div class="s3-btn-telemetry">
+                        <span>NODE // LUX_OVERRIDE</span>
+                        <span class="s3-energy-bars" aria-hidden="true">
+                          <span class="s3-energy-bar"></span>
+                          <span class="s3-energy-bar"></span>
+                          <span class="s3-energy-bar is-gold"></span>
+                        </span>
+                      </div>
+                      <div class="s3-btn-main">
+                        <svg id="s3-icon-enter" data-start="0" viewBox="0 0 26 26" width="26" height="26" fill="none" aria-hidden="true">
+                          <!-- Expanding photon pulse halo -->
+                          <polygon id="s3-octa-photon" data-start="0" points="13,1.5 24,13 13,24.5 2,13" stroke="#00E5FF" stroke-width="0.9" stroke-opacity="0.7" />
+                          <!-- Axial-spinning 3D wireframe octahedron prism core -->
+                          <g id="s3-octa-rig" data-start="0" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Outer cyan octahedron wireframe -->
+                            <polygon points="13,2 22.5,13 13,24 3.5,13" stroke="#00E5FF" stroke-width="1.5" fill="rgba(0, 229, 255, 0.1)" />
+                            <!-- Equatorial 3D diamond belt -->
+                            <path d="M3.5 13 L13 15.6 L22.5 13" stroke="#00E5FF" stroke-width="1.35" />
+                            <path d="M3.5 13 L13 10.4 L22.5 13" stroke="#00E5FF" stroke-width="0.95" stroke-opacity="0.45" stroke-dasharray="1.8 1.4" />
+                            <!-- Central vertical crystal axis -->
+                            <line x1="13" y1="2" x2="13" y2="24" stroke="#00E5FF" stroke-width="1.15" stroke-opacity="0.85" />
+                            <!-- Inner Gold (#C5A059) diamond core synced to Scene 1 -->
+                            <polygon points="13,6.8 17.8,13 13,19.2 8.2,13" stroke="#C5A059" stroke-width="1.35" fill="rgba(197, 160, 89, 0.16)" />
+                            <line x1="8.2" y1="13" x2="17.8" y2="13" stroke="#C5A059" stroke-width="1" />
+                          </g>
+                        </svg>
+                        <span>enter-to-dream</span>
+                      </div>
+                    </div>
                     <div data-hf-id="hf-si6c" id="s3-cursor-anchor" class="layout-anchor-abs">
                       <svg data-hf-id="hf-9q75" id="s3-cursor" class="motion-rig" viewBox="0 0 24 24" aria-hidden="true">
                         <path data-hf-id="hf-k2cu" d="M4 2 L20 11 L13 13.5 L10 21 Z" fill="#FFFFFF" stroke="#00E5FF" stroke-width="1.6" stroke-linejoin="round" />
