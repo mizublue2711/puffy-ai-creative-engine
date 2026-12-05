@@ -1,0 +1,39 @@
+{
+  "id": "3d.StudioLightingRig",
+  "domain": "3d",
+  "category": "lighting",
+  "slug": "StudioLightingRig",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "hasProgressProp": true,
+  "boundingBox": {
+    "x": 10.0,
+    "y": 8.0,
+    "z": 9.0
+  },
+  "pivots": {
+    "center": [0, 0, 0],
+    "base": [0, 0, 0]
+  },
+  "sockets": {
+    "keyLightOrigin": [4, 6, 5],
+    "overheadSoftboxOrigin": [0, 8, 0.5],
+    "rimKickerOrigin": [-5, 2.5, -4],
+    "fillLightOrigin": [-4, 1.5, 3]
+  },
+  "styling": {
+    "cssVariables": [
+      "--cap-studio-key",
+      "--cap-studio-rim"
+    ]
+  },
+  "capabilities": {
+    "zeroGsap": true,
+    "zeroCanvas": true,
+    "zeroBrandIp": true,
+    "fourPointStudioRig": true,
+    "proceduralPmremSoftbox": true,
+    "acesFilmicToneMappingPreset": true,
+    "progressSweepHighlight": true
+  }
+}

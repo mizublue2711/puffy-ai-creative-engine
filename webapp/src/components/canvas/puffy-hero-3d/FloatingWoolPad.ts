@@ -184,8 +184,8 @@ export class FloatingWoolPad {
   private localHitPoint = new THREE.Vector3(0, 0, 0);
   private currentDentDepth = 0.0;
   private targetDentDepth = 0.0;
-  private readonly maxDentDepth = 0.035; // 35mm authentic local memory-foam sink
-  private readonly dentRadius = 0.28; // Gaussian sigma radius (~0.5m gentle depression)
+  private readonly maxDentDepth = 0.070; // 70mm authentic local memory-foam sink
+  private readonly dentRadius = 0.22; // Gaussian sigma radius (0.22m localized depression)
 
   // Two-Tier Motion Decoupling: Continuous Antigravity Idle Wave + Damped Buoyancy
   private readonly floatSpeed = 1.2;
@@ -1595,7 +1595,7 @@ export class FloatingWoolPad {
 
   public triggerCompressionAtWorldPoint(
     worldPoint: THREE.Vector3,
-    dentStrength = 0.032,
+    dentStrength = 0.070,
     autoReleaseAfterMs?: number,
   ): void {
     if (this.autoReleaseTimer !== null) {
@@ -1615,28 +1615,13 @@ export class FloatingWoolPad {
       this.localHitPoint.set(worldPoint.x, 0, worldPoint.z);
     }
 
-    // 1. Local Dent Target Depth (simulating Puffy high-density memory foam)
+    // 1. Local Dent Target Depth (70mm Puffy Royal high-density memory foam indentation)
     this.targetDentDepth = Math.min(Math.max(dentStrength, 0.015), this.maxDentDepth);
 
-    // 2. Macro Inertial Response (Subtle Buoyancy & Tilt)
-    const halfW = (2.15 * this.currentScaleX) / 2;
-    const halfL = (2.55 * this.currentScaleZ) / 2;
-    const normX = THREE.MathUtils.clamp(this.localHitPoint.x / halfW, -1, 1);
-    const normZ = THREE.MathUtils.clamp(this.localHitPoint.z / halfL, -1, 1);
-
-    // Gentle angular torque:
-    // If pressed on the right edge (normX = +1), tilt rotation.z by +0.03 rad
-    // If pressed on the front (normZ = +1), tilt rotation.x by +0.03 rad
-    this.targetTorqueRotZ = normX * 0.03;
-    this.targetTorqueRotX = normZ * 0.03;
-
-    // Damped vertical impulse: maximum displacement clamped to 0.035m (strictly <= 0.05m / ~2 inches),
-    // absorbing the press like a floating cushion on calm water, never breaching the ground plane
-    this.targetBuoyancySinkY = THREE.MathUtils.clamp(
-      this.maxBuoyancySink * (0.65 + 0.35 * (1 - Math.hypot(normX, normZ) * 0.5)),
-      0.015,
-      this.maxBuoyancySink,
-    );
+    // 2. Base Lock: Suppress macro bounce, buoyancy sink, and inertial tilt so only surface foam deforms
+    this.targetTorqueRotZ = 0.0;
+    this.targetTorqueRotX = 0.0;
+    this.targetBuoyancySinkY = 0.0;
 
     if (autoReleaseAfterMs && autoReleaseAfterMs > 0) {
       this.autoReleaseTimer = window.setTimeout(() => {
@@ -1811,9 +1796,8 @@ export class FloatingWoolPad {
   }
 
   public getCompressionMm(): number {
-    const foamMm = (this.currentDentDepth / this.maxDentDepth) * 35;
-    const sinkMm = (this.currentBuoyancySinkY / this.maxBuoyancySink) * 15;
-    return Math.round(foamMm + sinkMm);
+    const foamMm = (this.currentDentDepth / this.maxDentDepth) * 70;
+    return Math.round(foamMm);
   }
 
   public getCurrentElevation(): number {
@@ -1920,20 +1904,10 @@ export class FloatingWoolPad {
       : 0;
     const y_base = this.baseY + idleFloatY;
 
-    // Damp vertical impulse smoothly like floating cushion on calm water (max clamped to 0.035m <= 0.05m)
-    const sinkDampSpeed = this.isPressed ? 7.5 : 3.8;
-    this.currentBuoyancySinkY = THREE.MathUtils.damp(
-      this.currentBuoyancySinkY,
-      Number.isFinite(this.targetBuoyancySinkY) ? this.targetBuoyancySinkY : 0,
-      sinkDampSpeed,
-      dt,
-    );
-    if (!Number.isFinite(this.currentBuoyancySinkY)) {
-      this.currentBuoyancySinkY = 0;
-    }
-    this.currentElevation = Number.isFinite(y_base - this.currentBuoyancySinkY)
-      ? y_base - this.currentBuoyancySinkY
-      : this.baseY;
+    // Keep mattress base locked on Y during compression (no macro bounce or buoyancy sink)
+    this.targetBuoyancySinkY = 0.0;
+    this.currentBuoyancySinkY = 0.0;
+    this.currentElevation = Number.isFinite(y_base) ? y_base : this.baseY;
     this.group.position.y = this.currentElevation;
 
     // 2. Macro Inertial Angular Tilt / Torque Response
@@ -1965,8 +1939,8 @@ export class FloatingWoolPad {
     this.group.rotation.x = idleRotX + hoverParallaxX + this.currentTorqueRotX;
     this.group.rotation.z = idleRotZ + hoverParallaxZ + this.currentTorqueRotZ;
 
-    // 3. Authentic Tactile Local Dent & Viscoelastic Memory Foam Rebound
-    const foamDampSpeed = this.isPressed ? 12.0 : 3.6;
+    // 3. Authentic Tactile Local Dent & Viscoelastic Memory Foam Rebound (99.4% slow recovery damping 2.2)
+    const foamDampSpeed = this.isPressed ? 12.0 : 2.2;
     this.currentDentDepth = THREE.MathUtils.damp(
       Number.isFinite(this.currentDentDepth) ? this.currentDentDepth : 0,
       Number.isFinite(this.targetDentDepth) ? this.targetDentDepth : 0,
@@ -2015,27 +1989,9 @@ export class FloatingWoolPad {
       }
     }
 
-    // 4. Subtle Volumetric Elastic Cushion Conservation (1% Y cushion compression & lateral expansion)
-    const targetPressScaleY = this.isPressed ? 0.988 : 1.0;
-    const targetPressScaleXZ = this.isPressed ? 1.003 : 1.0;
-    this.currentPressScaleY = THREE.MathUtils.damp(
-      this.currentPressScaleY,
-      targetPressScaleY,
-      6.0,
-      dt,
-    );
-    this.currentPressScaleXZ = THREE.MathUtils.damp(
-      this.currentPressScaleXZ,
-      targetPressScaleXZ,
-      6.0,
-      dt,
-    );
-    if (!Number.isFinite(this.currentPressScaleY) || this.currentPressScaleY <= 0) {
-      this.currentPressScaleY = 1.0;
-    }
-    if (!Number.isFinite(this.currentPressScaleXZ) || this.currentPressScaleXZ <= 0) {
-      this.currentPressScaleXZ = 1.0;
-    }
+    // 4. Base Scale Lock: Suppress global press squish so only topQuiltGeo vertices deform
+    this.currentPressScaleY = 1.0;
+    this.currentPressScaleXZ = 1.0;
 
     // 5. Smoothly damp mattress size changes (Twin -> Cal King)
     this.currentScaleX = THREE.MathUtils.damp(
@@ -2051,9 +2007,9 @@ export class FloatingWoolPad {
       dt,
     );
     this.group.scale.set(
-      Math.max(0.1, this.currentScaleX * this.currentPressScaleXZ),
-      Math.max(0.1, this.currentPressScaleY),
-      Math.max(0.1, this.currentScaleZ * this.currentPressScaleXZ),
+      Math.max(0.1, this.currentScaleX),
+      1.0,
+      Math.max(0.1, this.currentScaleZ),
     );
 
     // 5. Phase 1 Kinematics: Two-Step "Lift-then-Slide" (0% Side-Wall Clipping)

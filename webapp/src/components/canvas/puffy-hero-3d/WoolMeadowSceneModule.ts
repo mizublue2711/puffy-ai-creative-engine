@@ -824,8 +824,8 @@ export class WoolMeadowSceneModule implements ISceneModule {
     if (hits.length > 0) {
       this.isPointerDownOnMattress = true;
       this.floatingWoolPad.setHoverState(true, this.pointerNdc);
-      // Gentle authentic tactile squish with local foam dent & macro buoyancy tilt
-      this.floatingWoolPad.triggerCompressionAtWorldPoint(hits[0].point, 0.035);
+      // Authentic 70mm local memory-foam dent (base locked, zero macro bounce)
+      this.floatingWoolPad.triggerCompressionAtWorldPoint(hits[0].point, 0.070);
     } else {
       this.isPointerDownOnMattress = false;
     }
@@ -1091,7 +1091,7 @@ export class WoolMeadowSceneModule implements ISceneModule {
       (Math.random() - 0.5) * 0.55,
     );
     // Softly indents top memory foam, holds briefly, then smoothly rebounds over 0.8s
-    this.floatingWoolPad.triggerCompressionAtWorldPoint(randomOffset, 0.035, 320);
+    this.floatingWoolPad.triggerCompressionAtWorldPoint(randomOffset, 0.070, 320);
   }
 
   public onTelemetry(cb: (readout: TelemetryReadout) => void): void {
