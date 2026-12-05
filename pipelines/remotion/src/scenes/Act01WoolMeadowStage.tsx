@@ -13,10 +13,18 @@ import {
 } from "remotion";
 import act1Manifest from "../config/act1_manifest.json";
 import { DustField, HudCalloutLine, SpotlightSweep } from "../components";
+import {
+  AUDIO_BEAT_MAP,
+  findNearestBeatFrame,
+  useAudioEnvelope,
+  useBeatTrigger,
+} from "../utils/useAudioReactive";
 
 export interface Act01WoolMeadowStageProps {
   /** Camera choreography mode (default: 'surface_skim' 5-beat sequence) */
   cameraMode?: "classic" | "surface_skim";
+  /** Global timeline frame offset inside PuffyMasterCommercial (default: 540) */
+  globalFrameOffset?: number;
 }
 
 const TITLE_TEXT = "PROJECT: ZERO-GRAVITY SHOWCASE // SCENE_01: WOOL_MEADOW";
@@ -115,9 +123,40 @@ const MOMENTUM_EASING = Easing.bezier(0.16, 1, 0.3, 1);
  * - Phase 2B (f215..240, 25f): Magnetic Collapse (180px -> 0px unified layer + 0.98->1.0 rebound squash) + continuous 2° camera skim
  * - Phase 3 (f240..360): 4.0s 360° cinematic tour crossfade
  */
-export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
+export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = ({
+  globalFrameOffset = 540,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const globalFrame = frame + globalFrameOffset;
+
+  // Audio-reactive bass envelope (smooth attack=2, decay=8) for floating glass slate buoyancy
+  const bassEnv = useAudioEnvelope(globalFrame, AUDIO_BEAT_MAP.bassEnergy, 2, 8);
+  // Kick & Drop spring impulses (never raw volume -> scale)
+  const kickImpulse = useBeatTrigger(globalFrame, AUDIO_BEAT_MAP.kickFrames, {
+    amplitude: 0.042,
+    damping: 13,
+    stiffness: 195,
+    mass: 0.72,
+  });
+  const dropImpulse = useBeatTrigger(globalFrame, AUDIO_BEAT_MAP.dropFrames, {
+    amplitude: 0.08,
+    damping: 11,
+    stiffness: 230,
+    mass: 0.65,
+  });
+  const beatScaleImpulse = Math.max(kickImpulse, dropImpulse);
+
+  // Lock Magnetic Collapse start directly onto the closest real Kick/Drop frame in the collapse window
+  const snappedCollapseGlobal = findNearestBeatFrame(
+    globalFrameOffset + PHASE2_COLLAPSE_START,
+    AUDIO_BEAT_MAP.kickFrames,
+    16,
+  );
+  const collapseStartFrame = Math.max(
+    PHASE2_FINALE_START + 20,
+    Math.min(PHASE2_SNAP_END - 16, snappedCollapseGlobal - globalFrameOffset),
+  );
 
   // Typewriter title reveal in opening beat
   const typedCharCount = Math.floor(
@@ -157,11 +196,11 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
         })
       : 0;
 
-  // Phase 2B (f215..240, 25f): Magnetic Collapse spring (180px -> 0px unified layer)
+  // Phase 2B (collapseStartFrame..240): Magnetic Collapse spring locked to Kick Drop (180px -> 0px unified layer)
   const magneticCollapseSpring =
-    frame >= PHASE2_COLLAPSE_START
+    frame >= collapseStartFrame
       ? spring({
-          frame: frame - PHASE2_COLLAPSE_START,
+          frame: frame - collapseStartFrame,
           fps,
           config: {
             damping: 10,
@@ -189,36 +228,49 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
     ) *
     interpolate(
       frame,
-      [PHASE2_COLLAPSE_START, PHASE2_COLLAPSE_START + 5],
+      [collapseStartFrame, collapseStartFrame + 5],
       [1, 0],
       { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
     );
 
-  const getZeroGDrift = (tierIndex: number) => ({
-    y:
-      Math.sin(finaleLocalFrame * 0.14 + tierIndex * 1.45) *
-      (5 + tierIndex * 2.5) *
-      driftEnvelope,
-    z:
-      Math.cos(finaleLocalFrame * 0.11 + tierIndex * 1.1) *
-      (6 + tierIndex * 3) *
-      driftEnvelope,
-    rotZ:
-      Math.sin(finaleLocalFrame * 0.09 + tierIndex * 1.7) *
-      (0.3 + tierIndex * 0.12) *
-      driftEnvelope,
-  });
+  // Bass-driven organic breathing buoyancy across all 4 glass slates (damps to 0 on Magnetic Snap)
+  const bassFloatWeight = collapseZMultiplier;
+  const getZeroGDrift = (tierIndex: number) => {
+    const bassLiftY =
+      Math.sin(frame * 0.09 + tierIndex * 1.15) *
+      (6 + tierIndex * 3.5) *
+      bassEnv *
+      bassFloatWeight;
+    const bassBreathZ = (8 + tierIndex * 10) * bassEnv * bassFloatWeight;
+    return {
+      y:
+        Math.sin(finaleLocalFrame * 0.14 + tierIndex * 1.45) *
+          (5 + tierIndex * 2.5) *
+          driftEnvelope +
+        bassLiftY,
+      z:
+        Math.cos(finaleLocalFrame * 0.11 + tierIndex * 1.1) *
+          (6 + tierIndex * 3) *
+          driftEnvelope +
+        bassBreathZ,
+      rotZ:
+        Math.sin(finaleLocalFrame * 0.09 + tierIndex * 1.7) *
+          (0.3 + tierIndex * 0.12) *
+          driftEnvelope +
+        Math.cos(frame * 0.07 + tierIndex) * 0.25 * bassEnv * bassFloatWeight,
+    };
+  };
 
   const drift1 = getZeroGDrift(0);
   const drift2 = getZeroGDrift(1);
   const drift3 = getZeroGDrift(2);
   const drift4 = getZeroGDrift(3);
 
-  // Stage alignment into unified plane runs during Phase 2B Magnetic Collapse (f215..240)
-  // so the 3D Hyper-Expansion in Phase 2A (f180..215) remains dramatically readable in oblique view
+  // Stage alignment into unified plane runs during Phase 2B Magnetic Collapse (collapseStartFrame..240)
+  // so the 3D Hyper-Expansion in Phase 2A remains dramatically readable in oblique view
   const snapProgress = interpolate(
     frame,
-    [PHASE2_COLLAPSE_START, PHASE2_SNAP_END],
+    [collapseStartFrame, PHASE2_SNAP_END],
     [0, 1],
     {
       easing: Easing.out(Easing.cubic),
@@ -263,13 +315,13 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
   });
 
   const baseScale = interpolate(snapProgress, [0, 1], [phase1Scale, 1.0]);
-  const scale = baseScale * magneticSquashScale;
+  const scale = baseScale * magneticSquashScale * beatScaleImpulse;
   const panX = interpolate(snapProgress, [0, 1], [phase1PanX, 0]);
   const panY = interpolate(snapProgress, [0, 1], [phase1PanY, 0]);
 
   const currentPitchX = interpolate(
     frame,
-    [PHASE2_COLLAPSE_START, PHASE2_SNAP_END],
+    [collapseStartFrame, PHASE2_SNAP_END],
     [42, 0],
     {
       easing: Easing.out(Easing.cubic),

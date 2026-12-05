@@ -16,6 +16,11 @@ import {
   Mattress10LayerSchematicIcon3D,
   QuantumTriggerNodeIcon3D,
 } from "../components/ui/CyberpunkHudElements";
+import {
+  AUDIO_BEAT_MAP,
+  useAudioEnvelope,
+  useBeatTrigger,
+} from "../utils/useAudioReactive";
 
 export const MASTER_TOTAL_FRAMES = 1890;
 
@@ -105,18 +110,24 @@ const WipeSeam: React.FC<{ frame: number }> = ({ frame }) => {
 
 // Seam 3 @1500: pure zero-gap hard cut (no overlay).
 
-const MASTER_BEAT_FRAMES = [45, 75, 105, 145, 1445, 1795, 1800] as const;
-
 const MasterTelemetryHud: React.FC<{ frame: number }> = ({ frame }) => {
+  // Audio-reactive beat trigger + smooth bass envelope for Master HUD (Acts 2, 3, 4)
+  const kickImpulse = useBeatTrigger(frame, AUDIO_BEAT_MAP.kickFrames, {
+    amplitude: 0.08,
+    damping: 12,
+    stiffness: 220,
+    mass: 0.65,
+  });
+  const bassEnv = useAudioEnvelope(frame, AUDIO_BEAT_MAP.bassEnergy, 2, 8);
+
   // Show subtle top-right telemetry badge during Acts 2, 3, and 4 (frames 900..1890)
   // while keeping Act 1 HyperFrames + Meadow clean.
   if (frame < 900) return null;
 
   const isAct2 = frame >= 900 && frame < 1200;
   const isAct3 = frame >= 1200 && frame < 1500;
-  const isBeatPulse = MASTER_BEAT_FRAMES.some(
-    (bf) => frame >= bf && frame < bf + 12,
-  );
+  const kickGlow = Math.min(1, Math.max(0, (kickImpulse - 1.0) / 0.08));
+  const hudGlow = Math.min(1, bassEnv * 0.65 + kickGlow * 0.45);
 
   const label = isAct2
     ? "OPTICAL_SCAN // ACT_02"
@@ -138,11 +149,9 @@ const MasterTelemetryHud: React.FC<{ frame: number }> = ({ frame }) => {
         padding: "8px 14px",
         borderRadius: 6,
         backgroundColor: "rgba(11, 13, 17, 0.72)",
-        border: `1px solid ${isBeatPulse ? "rgba(0, 240, 255, 0.7)" : "rgba(0, 240, 255, 0.28)"}`,
+        border: `1px solid rgba(0, 240, 255, ${(0.24 + hudGlow * 0.56).toFixed(3)})`,
         backdropFilter: "blur(10px)",
-        boxShadow: isBeatPulse
-          ? "0 0 20px rgba(0, 240, 255, 0.35)"
-          : "0 8px 24px rgba(0, 0, 0, 0.38)",
+        boxShadow: `0 8px 24px rgba(0, 0, 0, 0.38), 0 0 ${(10 + hudGlow * 20).toFixed(1)}px rgba(0, 240, 255, ${(0.12 + hudGlow * 0.34).toFixed(3)})`,
         fontFamily:
           "'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, Menlo, Monaco, Consolas, monospace",
       }}
@@ -183,12 +192,12 @@ export const PuffyMasterCommercial: React.FC = () => {
       </Sequence>
       <Sequence from={ACT_2_FROM} durationInFrames={ACT_2_DUR}>
         <AbsoluteFill style={{ transform: `scale(${push})` }}>
-          <Act02BedroomSanctuaryComposition />
+          <Act02BedroomSanctuaryComposition globalFrameOffset={ACT_2_FROM} />
         </AbsoluteFill>
       </Sequence>
       <Sequence from={ACT_3_FROM} durationInFrames={ACT_3_DUR}>
         <AbsoluteFill style={{ transform: `scale(${push})` }}>
-          <Act03MattressAnatomyComposition />
+          <Act03MattressAnatomyComposition globalFrameOffset={ACT_3_FROM} />
         </AbsoluteFill>
       </Sequence>
       <Sequence from={ACT_4_FROM} durationInFrames={ACT_4_DUR}>

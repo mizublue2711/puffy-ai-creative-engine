@@ -1184,12 +1184,12 @@ const Beat4NeonBeamLockdown: React.FC<Beat4LockdownProps> = ({
         in 360° directly in your browser.
       </p>
 
-      {/* Cyberpunk Master HUD CTA Button (with f295 tactile click & audio-beat border radiance) */}
+      {/* Cyberpunk Master HUD CTA Button (with f295 tactile click & bassEnergy-reactive border + ||| meter) */}
       <CyberpunkMasterCtaButton
         label="LAUNCH INTERACTIVE 3D WEBAPP"
         icon={<QuantumTriggerNodeIcon3D size={24} active triggerFrame={295} />}
         clickFrame={295}
-        beatFrames={[275, 295, 315, 345, 375]}
+        globalFrameOffset={1500}
         style={{ marginTop: 28 }}
       />
 
@@ -1393,8 +1393,8 @@ const DigitalStageEnvironment: React.FC<DigitalStageEnvironmentProps> = ({
       </mesh>
 
       {/* Volumetric Horizon Glow (#04060A -> #081C26) */}
-      <mesh position={[0, 1.8, -11.5]} material={horizonMaterial}>
-        <planeGeometry args={[32, 12]} />
+      <mesh position={[0, 2.0, -14.2]} material={horizonMaterial}>
+        <planeGeometry args={[38, 14]} />
       </mesh>
 
       {/* Low Rear Cyan Rim Kicker grazing up onto Space Gray aluminum spine (zero floor hotspot) */}

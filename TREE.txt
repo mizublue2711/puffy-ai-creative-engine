@@ -1405,6 +1405,7 @@
 │   │   │           ├── vocal_03_snap.wav
 │   │   │           └── vocal_04_outro.wav
 │   │   ├── scripts/
+│   │   │   ├── extract_audio_beats.py
 │   │   │   ├── render-act01-gun-oneshot.mjs
 │   │   │   ├── render-trigger-gun-shot.mjs
 │   │   │   ├── seam_stills.sh
@@ -1450,6 +1451,8 @@
 │   │   │   │   └── index.ts
 │   │   │   ├── config/
 │   │   │   │   └── act1_manifest.json
+│   │   │   ├── data/
+│   │   │   │   └── audio_beat_map.json
 │   │   │   ├── scenes/
 │   │   │   │   ├── Act01GunBarrelIntro.tsx
 │   │   │   │   ├── Act01GunOneShot.tsx
@@ -1461,6 +1464,8 @@
 │   │   │   │   ├── Act03MattressAnatomyComposition.tsx
 │   │   │   │   ├── Act04InteractiveWebappOutro.tsx
 │   │   │   │   └── PuffyMasterCommercial.tsx
+│   │   │   ├── utils/
+│   │   │   │   └── useAudioReactive.ts
 │   │   │   ├── assets.d.ts
 │   │   │   ├── index.ts
 │   │   │   ├── PuffyHeroComposition.tsx

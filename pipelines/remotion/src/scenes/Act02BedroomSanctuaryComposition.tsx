@@ -14,6 +14,11 @@ import {
   InspectionReticleIcon3D,
   Mattress10LayerSchematicIcon3D,
 } from "../components/ui/CyberpunkHudElements";
+import {
+  AUDIO_BEAT_MAP,
+  useAudioEnvelope,
+  useBeatTrigger,
+} from "../utils/useAudioReactive";
 
 interface Act02ShotConfig {
   readonly id: string;
@@ -94,9 +99,40 @@ function getActiveShot(frame: number): Act02ShotConfig {
   return SEQUENCE_MAP[0];
 }
 
-export const Act02BedroomSanctuaryComposition: React.FC = () => {
+export interface Act02BedroomSanctuaryProps {
+  /** Global timeline frame offset inside PuffyMasterCommercial (default: 900) */
+  globalFrameOffset?: number;
+}
+
+export const Act02BedroomSanctuaryComposition: React.FC<
+  Act02BedroomSanctuaryProps
+> = ({ globalFrameOffset = 900 }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
+  const globalFrame = frame + globalFrameOffset;
+
+  const kickCameraScale = useBeatTrigger(
+    globalFrame,
+    AUDIO_BEAT_MAP.kickFrames,
+    {
+      amplitude: 0.028,
+      damping: 15,
+      stiffness: 200,
+      mass: 0.75,
+    },
+  );
+  const dropCameraScale = useBeatTrigger(
+    globalFrame,
+    AUDIO_BEAT_MAP.dropFrames,
+    {
+      amplitude: 0.06,
+      damping: 12,
+      stiffness: 220,
+      mass: 0.65,
+    },
+  );
+  const beatScale = Math.max(kickCameraScale, dropCameraScale);
+  const bassEnv = useAudioEnvelope(globalFrame, AUDIO_BEAT_MAP.bassEnergy, 2, 8);
 
   const activeShot = getActiveShot(frame);
   const overallProgress = frame / Math.max(1, durationInFrames - 1);
@@ -145,7 +181,12 @@ export const Act02BedroomSanctuaryComposition: React.FC = () => {
           from={shot.from}
           durationInFrames={shot.duration}
         >
-          <AbsoluteFill>
+          <AbsoluteFill
+            style={{
+              transform: `scale(${beatScale.toFixed(4)})`,
+              transformOrigin: "center center",
+            }}
+          >
             <OffthreadVideo
               src={staticFile(shot.file)}
               startFrom={Math.round(shot.from * SOURCE_TO_COMP_RATE)}
@@ -209,7 +250,7 @@ export const Act02BedroomSanctuaryComposition: React.FC = () => {
           padding: "10px 18px",
           borderRadius: 6,
           backgroundColor: "rgba(11, 13, 17, 0.72)",
-          border: "1px solid rgba(255, 255, 255, 0.14)",
+          border: `1px solid rgba(0, 240, 255, ${(0.18 + bassEnv * 0.45).toFixed(3)})`,
           backdropFilter: "blur(10px)",
           fontFamily:
             "'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, Menlo, Monaco, Consolas, monospace",
@@ -217,7 +258,7 @@ export const Act02BedroomSanctuaryComposition: React.FC = () => {
           fontWeight: 500,
           letterSpacing: "0.08em",
           color: "#F3F5F8",
-          boxShadow: "0 8px 24px rgba(0, 0, 0, 0.35)",
+          boxShadow: `0 8px 24px rgba(0, 0, 0, 0.35), 0 0 ${(10 + bassEnv * 18).toFixed(1)}px rgba(0, 240, 255, ${(0.12 + bassEnv * 0.25).toFixed(3)})`,
         }}
       >
         <InspectionReticleIcon3D size={26} color="#34D399" accentColor="#00F0FF" />

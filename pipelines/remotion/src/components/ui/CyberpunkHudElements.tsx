@@ -6,6 +6,11 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import {
+  AUDIO_BEAT_MAP,
+  useAudioEnvelope,
+  useBeatTrigger,
+} from "../../utils/useAudioReactive";
 
 const clampOpt = {
   extrapolateLeft: "clamp",
@@ -721,6 +726,8 @@ export interface CyberpunkMasterCtaButtonProps {
   readonly secondaryColor?: string;
   /** Optional list of frame numbers where audio beats spike the border glow */
   readonly beatFrames?: readonly number[];
+  /** Global timeline frame offset inside PuffyMasterCommercial for BGM lookup (default: 0) */
+  readonly globalFrameOffset?: number;
   /** Optional frame where a tactile click dip & bloom shockwave occur */
   readonly clickFrame?: number;
   /** Optional frame override; defaults to Remotion useCurrentFrame() */
@@ -745,32 +752,50 @@ export const CyberpunkMasterCtaButton: React.FC<
   accentColor = "#00F0FF",
   secondaryColor = "#008080",
   beatFrames,
+  globalFrameOffset = 0,
   clickFrame,
   frameOverride,
   style,
 }) => {
   const hookFrame = useCurrentFrame();
   const frame = frameOverride ?? hookFrame;
+  const globalFrame = frame + globalFrameOffset;
   const uid = useId().replace(/:/g, "");
 
   // 1. Continuous perimeter stroke-dasharray beam offset
   const beamOffset = -((frame * 2.4) % 100);
 
-  // 2. Audio-beat reactive border radiance (explicit beatFrames or deterministic 15f 120 BPM grid)
-  let beatPulse = 0;
-  if (beatFrames && beatFrames.length > 0) {
-    for (const bf of beatFrames) {
-      if (frame >= bf && frame < bf + 18) {
-        const decay = Math.exp(-(frame - bf) * 0.25);
-        if (decay > beatPulse) beatPulse = decay;
-      }
-    }
-  } else {
-    const modBeat = frame % 15;
-    beatPulse = Math.exp(-modBeat * 0.28);
-  }
-  const breathPulse = 0.5 + 0.5 * Math.sin(frame * 0.16);
-  const combinedGlow = Math.min(1, 0.38 + beatPulse * 0.48 + breathPulse * 0.14);
+  // 2. Audio-reactive Neon radiance & ||| energy bars driven by bassEnergy + real kickFrames
+  const bassEnv = useAudioEnvelope(globalFrame, AUDIO_BEAT_MAP.bassEnergy, 2, 8);
+  const trebleEnv = useAudioEnvelope(
+    globalFrame,
+    AUDIO_BEAT_MAP.trebleEnergy,
+    2,
+    8,
+  );
+  const effectiveBeatFrames =
+    beatFrames && beatFrames.length > 0
+      ? beatFrames
+      : AUDIO_BEAT_MAP.kickFrames;
+  const beatLookupFrame =
+    beatFrames && beatFrames.length > 0 ? frame : globalFrame;
+  const kickSpring = useBeatTrigger(beatLookupFrame, effectiveBeatFrames, {
+    amplitude: 0.08,
+    damping: 12,
+    stiffness: 220,
+    mass: 0.65,
+  });
+  const beatPulse = Math.min(1, Math.max(0, (kickSpring - 1.0) / 0.08));
+  const combinedGlow = Math.min(
+    1,
+    0.26 + bassEnv * 0.52 + beatPulse * 0.34,
+  );
+  // 3-bar CNC energy meter levels (|||) smoothly modulated by bassEnergy & trebleEnergy
+  const energyBars = [
+    Math.min(1, 0.28 + bassEnv * 0.72),
+    Math.min(1, 0.24 + bassEnv * 0.56 + beatPulse * 0.32),
+    Math.min(1, 0.22 + bassEnv * 0.45 + trebleEnv * 0.45),
+  ] as const;
 
   // 3. Vertical laser scanline sweeping top-to-bottom every 60 frames
   const scanT = (frame % 60) / 60;
@@ -1007,11 +1032,40 @@ export const CyberpunkMasterCtaButton: React.FC<
             fontWeight: 700,
             letterSpacing: "0.09em",
             color: "#FFFFFF",
-            textShadow: `0 0 ${8 + combinedGlow * 10}px rgba(0, 240, 255, 0.55)`,
+            textShadow: `0 0 ${(8 + combinedGlow * 14).toFixed(1)}px rgba(0, 240, 255, ${(0.45 + bassEnv * 0.45).toFixed(3)})`,
             whiteSpace: "nowrap",
           }}
         >
           {label}
+        </span>
+
+        {/* Audio-Reactive CNC Energy Level Bars (|||) */}
+        <span
+          aria-hidden
+          style={{
+            position: "relative",
+            display: "inline-flex",
+            alignItems: "flex-end",
+            gap: 3,
+            height: 18,
+            paddingLeft: 4,
+            paddingRight: 2,
+            flexShrink: 0,
+          }}
+        >
+          {energyBars.map((level, idx) => (
+            <span
+              key={idx}
+              style={{
+                width: 3,
+                height: `${Math.round(5 + level * 13)}px`,
+                borderRadius: 1.5,
+                backgroundColor: level > 0.72 ? "#FFFFFF" : accentColor,
+                opacity: 0.48 + level * 0.52,
+                boxShadow: `0 0 ${(4 + level * 12).toFixed(1)}px ${accentColor}`,
+              }}
+            />
+          ))}
         </span>
 
         {/* Trailing Icon / Arrow */}

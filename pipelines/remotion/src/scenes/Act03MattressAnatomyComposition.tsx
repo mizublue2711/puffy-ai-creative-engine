@@ -17,6 +17,12 @@ import {
   Mattress10LayerSchematicIcon3D,
   QuantumTriggerNodeIcon3D,
 } from "../components/ui/CyberpunkHudElements";
+import {
+  AUDIO_BEAT_MAP,
+  getFramesSinceBeat,
+  useAudioEnvelope,
+  useBeatTrigger,
+} from "../utils/useAudioReactive";
 
 interface Act03ClipConfig {
   readonly id: string;
@@ -49,9 +55,59 @@ const CLIP_SEQUENCE: readonly Act03ClipConfig[] = [
 const MONO_FONT =
   "'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, Menlo, Monaco, Consolas, monospace";
 
-export const Act03MattressAnatomyComposition: React.FC = () => {
+export interface Act03MattressAnatomyProps {
+  /** Global timeline frame offset inside PuffyMasterCommercial (default: 1200) */
+  globalFrameOffset?: number;
+}
+
+export const Act03MattressAnatomyComposition: React.FC<
+  Act03MattressAnatomyProps
+> = ({ globalFrameOffset = 1200 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
+  const globalFrame = frame + globalFrameOffset;
+
+  // Snare-triggered spring impulse for laser scan & 10-layer dissection kick
+  const snareImpulse = useBeatTrigger(globalFrame, AUDIO_BEAT_MAP.snareFrames, {
+    amplitude: 0.06,
+    damping: 12,
+    stiffness: 260,
+    mass: 0.55,
+  });
+  const snareNormalized = Math.min(1, Math.max(0, (snareImpulse - 1.0) / 0.06));
+  const framesSinceSnare = getFramesSinceBeat(
+    globalFrame,
+    AUDIO_BEAT_MAP.snareFrames,
+  );
+  const trebleEnv = useAudioEnvelope(
+    globalFrame,
+    AUDIO_BEAT_MAP.trebleEnergy,
+    2,
+    8,
+  );
+  const bassEnv = useAudioEnvelope(
+    globalFrame,
+    AUDIO_BEAT_MAP.bassEnergy,
+    2,
+    8,
+  );
+  // Dynamic horizontal laser sweep re-fired on every Snare during layer anatomy (f25..245)
+  const isSnareLaserActive =
+    frame >= 25 && frame <= 245 && framesSinceSnare <= 12;
+  const snareLaserT = Math.min(1, framesSinceSnare / 12);
+  const snareLaserY = interpolate(snareLaserT, [0, 1], [190, 880], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const snareLaserOpacity =
+    interpolate(snareLaserT, [0, 0.15, 0.75, 1], [0.95, 1, 0.45, 0], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    }) *
+    (0.65 + trebleEnv * 0.35);
+  // Subtle snare-synced bounce on mattress footage (1.0 -> 1.032 -> 1.0)
+  const footageSnareScale = 1.0 + snareNormalized * 0.032;
+  const footageSnareY = -snareNormalized * 4.5;
 
   const overallProgress = frame / Math.max(1, durationInFrames - 1);
 
@@ -176,7 +232,12 @@ export const Act03MattressAnatomyComposition: React.FC = () => {
           from={clip.from}
           durationInFrames={clip.duration}
         >
-          <AbsoluteFill>
+          <AbsoluteFill
+            style={{
+              transform: `scale(${footageSnareScale.toFixed(4)}) translateY(${footageSnareY.toFixed(2)}px)`,
+              transformOrigin: "center center",
+            }}
+          >
             <OffthreadVideo
               src={staticFile(clip.file)}
               muted
@@ -238,6 +299,43 @@ export const Act03MattressAnatomyComposition: React.FC = () => {
         </AbsoluteFill>
       )}
 
+      {/* Snare-Triggered Horizontal Laser Scan Pulse during 10-layer dissection */}
+      {isSnareLaserActive && (
+        <AbsoluteFill
+          style={{
+            zIndex: 22,
+            pointerEvents: "none",
+            opacity: snareLaserOpacity,
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              top: 0,
+              height: 84,
+              transform: `translateY(${(snareLaserY - 42).toFixed(1)}px)`,
+              background:
+                "linear-gradient(180deg, rgba(0, 240, 255, 0) 0%, rgba(0, 240, 255, 0.28) 50%, rgba(0, 240, 255, 0) 100%)",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              top: 0,
+              height: 3,
+              transform: `translateY(${snareLaserY.toFixed(1)}px)`,
+              background:
+                "linear-gradient(90deg, rgba(0, 240, 255, 0.08) 0%, #00F0FF 24%, #FFFFFF 50%, #00F0FF 76%, rgba(0, 240, 255, 0.08) 100%)",
+              filter: `drop-shadow(0 0 ${(8 + trebleEnv * 14).toFixed(1)}px #00F0FF)`,
+            }}
+          />
+        </AbsoluteFill>
+      )}
+
       {/* Layer 2 (f30..210): Vertical 10-Layer Indoor Lab Stepper (L1..L10) */}
       {isStepperVisible && (
         <div
@@ -286,8 +384,10 @@ export const Act03MattressAnatomyComposition: React.FC = () => {
             const isHighlighted = isMacroPhase
               ? layer.id === 7 || layer.id === 8
               : idx === scanLayerIdx;
+            const layerKickX = isHighlighted ? snareNormalized * 7.5 : 0;
+            const layerScale = isHighlighted ? 1 + snareNormalized * 0.035 : 1;
             const pulse = isHighlighted
-              ? 0.78 + 0.22 * Math.sin(frame * 0.35 + idx)
+              ? Math.min(1, 0.78 + snareNormalized * 0.22 + trebleEnv * 0.1)
               : 1;
 
             return (
@@ -300,14 +400,16 @@ export const Act03MattressAnatomyComposition: React.FC = () => {
                   padding: "6px 10px",
                   borderRadius: 6,
                   backgroundColor: isHighlighted
-                    ? "rgba(0, 240, 255, 0.14)"
+                    ? `rgba(0, 240, 255, ${(0.14 + snareNormalized * 0.16).toFixed(3)})`
                     : "rgba(255, 255, 255, 0.03)",
                   border: isHighlighted
-                    ? "1px solid rgba(0, 240, 255, 0.65)"
+                    ? `1px solid rgba(0, 240, 255, ${(0.62 + snareNormalized * 0.35).toFixed(3)})`
                     : "1px solid rgba(255, 255, 255, 0.06)",
                   boxShadow: isHighlighted
-                    ? "0 0 14px rgba(0, 240, 255, 0.22)"
+                    ? `0 0 ${(14 + snareNormalized * 18 + bassEnv * 8).toFixed(1)}px rgba(0, 240, 255, ${(0.22 + snareNormalized * 0.36).toFixed(3)})`
                     : "none",
+                  transform: `translateX(${layerKickX.toFixed(2)}px) scale(${layerScale.toFixed(4)})`,
+                  transformOrigin: "left center",
                   opacity: isHighlighted ? pulse : 0.68,
                 }}
               >
