@@ -29,6 +29,8 @@ const SLATE_TOP = (1080 - SLATE_HEIGHT) / 2; // 165px
 
 interface GlassSlateProps {
   zOffsetPx: number;
+  driftY?: number;
+  driftRotZ?: number;
   opacity?: number;
   blurPx?: number;
   specularOffsetPct?: number;
@@ -40,6 +42,8 @@ interface GlassSlateProps {
  */
 const GlassSlate: React.FC<GlassSlateProps> = ({
   zOffsetPx,
+  driftY = 0,
+  driftRotZ = 0,
   opacity = 1,
   blurPx = 10,
   specularOffsetPct = 35,
@@ -55,7 +59,7 @@ const GlassSlate: React.FC<GlassSlateProps> = ({
         height: SLATE_HEIGHT,
         borderRadius: SLATE_RADIUS,
         transformStyle: "preserve-3d",
-        transform: `translateZ(${zOffsetPx.toFixed(2)}px)`,
+        transform: `translate3d(0, ${driftY.toFixed(2)}px, ${zOffsetPx.toFixed(2)}px) rotateZ(${driftRotZ.toFixed(3)}deg)`,
         opacity,
         background:
           "linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%)",
@@ -92,9 +96,12 @@ const CORNER_BRACKET_BASE: React.CSSProperties = {
   pointerEvents: "none",
 };
 
-const SCENE_DURATION_FRAMES = 360; // 180f drift + 60f snap + 120f (4.0s) Beat 3 360° tour
+const SCENE_DURATION_FRAMES = 360; // 180f drift + 60f hyper-expansion/magnetic collapse + 120f (4.0s) Beat 3 360° tour
 const PHASE1_END_FRAME = 180;
-const PHASE2_SNAP_START = 180;
+const PHASE2_FINALE_START = 180;
+const PHASE2_HYPER_EXPANSION_FRAMES = 35; // offset 0 -> 35 (f180..215)
+const PHASE2_COLLAPSE_START =
+  PHASE2_FINALE_START + PHASE2_HYPER_EXPANSION_FRAMES; // f215 (offset 35 -> 60: 25f magnetic collapse)
 const PHASE2_SNAP_END = 240;
 const BEAT5_HANDOFF_START = 240; // 4.0s (120f) 360° tour from f240..360
 const BEAT5_CROSSFADE_FRAMES = 15;
@@ -104,7 +111,8 @@ const MOMENTUM_EASING = Easing.bezier(0.16, 1, 0.3, 1);
  * Act01WoolMeadowStage
  * Tightened 360-frame (12.0s @ 30fps) 4-Tier Frosted Glass Slate Architecture:
  * - Phase 1 (f0..180): 2.5D Oblique Stage Rig with inertia push-in (1.30x, -130px, -50px) + HUD & Spotlight accents
- * - Phase 2 (f180..240): Mechanical Snap-to-Plane (scale -> 1.0, pan -> 0, 42° -> 0°, tiltZ -> 0°, Z -> 0)
+ * - Phase 2A (f180..215, 35f): Hyper-Expansion (Z-spacing ~80px -> 180px/tier + Zero-G floating drift) + Slow Push-in Skim
+ * - Phase 2B (f215..240, 25f): Magnetic Collapse (180px -> 0px unified layer + 0.98->1.0 rebound squash) + continuous 2° camera skim
  * - Phase 3 (f240..360): 4.0s 360° cinematic tour crossfade
  */
 export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
@@ -130,22 +138,87 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
     },
   );
 
-  // Phase 2 mechanical Snap-to-Plane Z-collapse (f180..240 -> 1.0..0.0)
-  const zDispersion = interpolate(
-    frame,
-    [PHASE2_SNAP_START, PHASE2_SNAP_END],
-    [1.0, 0.0],
-    {
-      easing: Easing.out(Easing.cubic),
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    },
+  // Finale 60f local clock (f180..240 -> 0..60)
+  const finaleLocalFrame = Math.max(
+    0,
+    Math.min(
+      PHASE2_SNAP_END - PHASE2_FINALE_START,
+      frame - PHASE2_FINALE_START,
+    ),
   );
 
-  // Phase 1 (f0..180) inertia entry push-in & pan -> Phase 2 (f180..240) centered Snap-to-Plane
+  // Phase 2A (f180..215, 35f): Hyper-Expansion spring (Z-spacing ~80px -> 180px/tier)
+  const hyperExpandSpring =
+    frame >= PHASE2_FINALE_START
+      ? spring({
+          frame: frame - PHASE2_FINALE_START,
+          fps,
+          config: { damping: 14, mass: 0.9, stiffness: 100 },
+        })
+      : 0;
+
+  // Phase 2B (f215..240, 25f): Magnetic Collapse spring (180px -> 0px unified layer)
+  const magneticCollapseSpring =
+    frame >= PHASE2_COLLAPSE_START
+      ? spring({
+          frame: frame - PHASE2_COLLAPSE_START,
+          fps,
+          config: {
+            damping: 10,
+            mass: 0.6,
+            stiffness: 220,
+            overshootClamping: false,
+          },
+        })
+      : 0;
+
+  // Physical stop at Z=0px prevents Z-fighting while overshoot drives magnetic rebound squash
+  const collapseZMultiplier = Math.max(0, 1 - magneticCollapseSpring);
+  const collapseOvershoot = Math.max(0, magneticCollapseSpring - 1);
+  // Magnetic impact rebound squash: 1.0 -> 0.98 -> 1.0 synchronized to collision overshoot
+  const magneticSquashScale =
+    1 - Math.min(0.02, (collapseOvershoot / 0.215) * 0.02);
+
+  // Zero-G floating drift envelope during Hyper-Expansion (f180..215), locked to 0 on collapse
+  const driftEnvelope =
+    interpolate(
+      frame,
+      [PHASE2_FINALE_START, PHASE2_FINALE_START + 8],
+      [0, 1],
+      { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+    ) *
+    interpolate(
+      frame,
+      [PHASE2_COLLAPSE_START, PHASE2_COLLAPSE_START + 5],
+      [1, 0],
+      { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+    );
+
+  const getZeroGDrift = (tierIndex: number) => ({
+    y:
+      Math.sin(finaleLocalFrame * 0.14 + tierIndex * 1.45) *
+      (5 + tierIndex * 2.5) *
+      driftEnvelope,
+    z:
+      Math.cos(finaleLocalFrame * 0.11 + tierIndex * 1.1) *
+      (6 + tierIndex * 3) *
+      driftEnvelope,
+    rotZ:
+      Math.sin(finaleLocalFrame * 0.09 + tierIndex * 1.7) *
+      (0.3 + tierIndex * 0.12) *
+      driftEnvelope,
+  });
+
+  const drift1 = getZeroGDrift(0);
+  const drift2 = getZeroGDrift(1);
+  const drift3 = getZeroGDrift(2);
+  const drift4 = getZeroGDrift(3);
+
+  // Stage alignment into unified plane runs during Phase 2B Magnetic Collapse (f215..240)
+  // so the 3D Hyper-Expansion in Phase 2A (f180..215) remains dramatically readable in oblique view
   const snapProgress = interpolate(
     frame,
-    [PHASE2_SNAP_START, PHASE2_SNAP_END],
+    [PHASE2_COLLAPSE_START, PHASE2_SNAP_END],
     [0, 1],
     {
       easing: Easing.out(Easing.cubic),
@@ -181,13 +254,22 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
   );
   const phase1TiltZ = -18 + phase1RotationDelta;
 
-  const scale = interpolate(snapProgress, [0, 1], [phase1Scale, 1.0]);
+  // Continuous Slow Push-in Skim across the entire 60f finale (CSS 3D equivalent of camera.position.z -= 0.006/f)
+  // plus gentle 2° oblique tilt to capture the full hyper-expansion and magnetic snap
+  const cameraSkimZPx = finaleLocalFrame * 1.4;
+  const cameraSkimTiltY = interpolate(finaleLocalFrame, [0, 60], [0, 2], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  const baseScale = interpolate(snapProgress, [0, 1], [phase1Scale, 1.0]);
+  const scale = baseScale * magneticSquashScale;
   const panX = interpolate(snapProgress, [0, 1], [phase1PanX, 0]);
   const panY = interpolate(snapProgress, [0, 1], [phase1PanY, 0]);
 
   const currentPitchX = interpolate(
     frame,
-    [PHASE2_SNAP_START, PHASE2_SNAP_END],
+    [PHASE2_COLLAPSE_START, PHASE2_SNAP_END],
     [42, 0],
     {
       easing: Easing.out(Easing.cubic),
@@ -223,32 +305,43 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
     extrapolateRight: "clamp",
   });
 
-  // Staggered Spring Z-offsets across the 4 Frosted Glass Slates (f0 / f8 / f20 / f32), collapsing to 0px in Phase 2
-  const zTier1 = 0;
-  const zTier2 =
-    (frame >= 8
+  // Staggered Spring Z-offsets across the 4 Frosted Glass Slates (f0 / f8 / f20 / f32),
+  // expanding to 180px/tier in Phase 2A (f180..215) and magnetically snapping to 0px in Phase 2B (f215..240)
+  const entryTier2 =
+    frame >= 8
       ? spring({
           frame: Math.max(0, frame - 8),
           fps,
           config: { damping: 14, mass: 0.8, stiffness: 120 },
         }) * 70
-      : 0) * zDispersion;
-  const zTier3 =
-    (frame >= 20
+      : 0;
+  const entryTier3 =
+    frame >= 20
       ? spring({
           frame: Math.max(0, frame - 20),
           fps,
           config: { damping: 12, mass: 0.9, stiffness: 110 },
         }) * 160
-      : 0) * zDispersion;
-  const zTier4 =
-    (frame >= 32
+      : 0;
+  const entryTier4 =
+    frame >= 32
       ? spring({
           frame: Math.max(0, frame - 32),
           fps,
           config: { damping: 13, mass: 0.7, stiffness: 130 },
         }) * 240
-      : 0) * zDispersion;
+      : 0;
+
+  const zTier1 = drift1.z * collapseZMultiplier;
+  const zTier2 =
+    (entryTier2 + (180 - 70) * hyperExpandSpring + drift2.z) *
+    collapseZMultiplier;
+  const zTier3 =
+    (entryTier3 + (360 - 160) * hyperExpandSpring + drift3.z) *
+    collapseZMultiplier;
+  const zTier4 =
+    (entryTier4 + (540 - 240) * hyperExpandSpring + drift4.z) *
+    collapseZMultiplier;
 
   // Monotonic specular reflection sweep across glass panes
   const specularOffsetPct = interpolate(frame, [0, PHASE2_SNAP_END], [22, 78], {
@@ -312,12 +405,14 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
             height: 1080,
             transformStyle: "preserve-3d",
             transformOrigin: "center center",
-            transform: `scale(${scale.toFixed(4)}) rotateX(${currentPitchX.toFixed(2)}deg) rotateZ(${currentTiltZ.toFixed(2)}deg) translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0)`,
+            transform: `scale(${scale.toFixed(4)}) rotateX(${currentPitchX.toFixed(2)}deg) rotateY(${cameraSkimTiltY.toFixed(2)}deg) rotateZ(${currentTiltZ.toFixed(2)}deg) translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, ${cameraSkimZPx.toFixed(1)}px)`,
           }}
         >
           {/* TIER 1 (Z = 0px): THE_WIREFRAME_BASE_SCREEN */}
           <GlassSlate
             zOffsetPx={zTier1}
+            driftY={drift1.y}
+            driftRotZ={drift1.rotZ}
             blurPx={10}
             specularOffsetPct={specularOffsetPct}
           >
@@ -366,9 +461,11 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
             </div>
           </GlassSlate>
 
-          {/* TIER 2 (Z = +70px): THE_LIVING_MEADOW_SCREEN */}
+          {/* TIER 2 (Z = +70px -> +180px -> 0px): THE_LIVING_MEADOW_SCREEN */}
           <GlassSlate
             zOffsetPx={zTier2}
+            driftY={drift2.y}
+            driftRotZ={drift2.rotZ}
             blurPx={10}
             specularOffsetPct={specularOffsetPct + 4}
           >
@@ -414,9 +511,11 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
             </div>
           </GlassSlate>
 
-          {/* TIER 3 (Z = +140px): THE_MATTRESS_PRODUCT_SCREEN */}
+          {/* TIER 3 (Z = +160px -> +360px -> 0px): THE_MATTRESS_PRODUCT_SCREEN */}
           <GlassSlate
             zOffsetPx={zTier3}
+            driftY={drift3.y}
+            driftRotZ={drift3.rotZ}
             blurPx={0}
             specularOffsetPct={specularOffsetPct + 8}
           >
@@ -506,9 +605,11 @@ export const Act01WoolMeadowStage: React.FC<Act01WoolMeadowStageProps> = () => {
             </div>
           </GlassSlate>
 
-          {/* TIER 4 (Z = +210px): THE_INTERACTIVE_UI_HUD_SCREEN (Perimeter Frosted + Clear Center) */}
+          {/* TIER 4 (Z = +240px -> +540px -> 0px): THE_INTERACTIVE_UI_HUD_SCREEN (Perimeter Frosted + Clear Center) */}
           <GlassSlate
             zOffsetPx={zTier4}
+            driftY={drift4.y}
+            driftRotZ={drift4.rotZ}
             opacity={hudOpacity}
             blurPx={0}
             specularOffsetPct={specularOffsetPct + 12}
