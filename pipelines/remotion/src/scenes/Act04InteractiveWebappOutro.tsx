@@ -21,6 +21,130 @@ import {
 const CANVAS_WIDTH = 1920;
 const CANVAS_HEIGHT = 1080;
 
+// MacBookPro3DStage 16" display geometry SSOT (openAngleDeg = 115)
+const HINGE_Y = 0.08;
+const HINGE_Z = -1.24;
+const LID_ANGLE_RAD = (-115 * Math.PI) / 180;
+const COS_LID = Math.cos(LID_ANGLE_RAD);
+const SIN_LID = Math.sin(LID_ANGLE_RAD);
+const SCREEN_WIDTH = 3.42;
+const SCREEN_HEIGHT = 2.14;
+const SCREEN_Z_CENTER = 1.24 + 0.016;
+const SCREEN_TILT_X = (-25 * Math.PI) / 180; // Parallel to the 115-deg open display
+
+const clamp = (v: number, lo: number, hi: number): number =>
+  Math.max(lo, Math.min(hi, v));
+const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
+const easeInOutCubic = (t: number): number => {
+  const x = clamp(t, 0, 1);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+};
+
+/**
+ * Exact macOS cursor trajectory matching `screen_tactile_rebound_demo.mp4` (1920x1080):
+ * - f0..29: subtle idle near upper-right mattress
+ * - f30..52: glides smoothly onto mattress center (960, 545)
+ * - f52..89: holds click pressing 70mm local memory-foam dent
+ * - f90..149: releases click & lifts to (1130, 395) while viscoelastic foam rebounds
+ * - f150..179: glides to BedroomConfiguratorDock 'Milan (Royal)' button (815, 865) & clicks
+ */
+function sampleCursorUvAtFrame(f: number): { u: number; v: number; pressed: boolean } {
+  const startX = 1360;
+  const startY = 310;
+  const hitX = 960;
+  const hitY = 545;
+  const liftX = 1130;
+  const liftY = 395;
+  const milanX = 815;
+  const milanY = 865;
+
+  let px = startX;
+  let py = startY;
+  let pressed = false;
+
+  if (f < 30) {
+    const t = easeInOutCubic(f / 29);
+    px = lerp(startX + 40, startX, t);
+    py = lerp(startY - 20, startY, t);
+  } else if (f < 60) {
+    const moveT = easeInOutCubic(clamp((f - 30) / 20, 0, 1));
+    px = lerp(startX, hitX, moveT);
+    py = lerp(startY, hitY, moveT);
+    pressed = f >= 52;
+  } else if (f < 90) {
+    px = hitX;
+    py = hitY;
+    pressed = true;
+  } else if (f < 150) {
+    const liftT = easeInOutCubic(clamp((f - 90) / 28, 0, 1));
+    px = lerp(hitX, liftX, liftT);
+    py = lerp(hitY, liftY, liftT);
+  } else {
+    const dockT = easeInOutCubic(clamp((f - 150) / 14, 0, 1));
+    px = lerp(liftX, milanX, dockT);
+    py = lerp(liftY, milanY, dockT);
+    pressed = f >= 164 && f <= 170;
+  }
+
+  return {
+    u: clamp(px / CANVAS_WIDTH, 0.04, 0.96),
+    v: clamp(1 - py / CANVAS_HEIGHT, 0.04, 0.96),
+    pressed,
+  };
+}
+
+/**
+ * Deterministic spring-damped cursor tracker (scrubbing-safe in Remotion):
+ * Smoothly averages recent cursor positions for authentic physical inertia.
+ */
+function sampleSpringTrackedCursor(frame: number): {
+  u: number;
+  v: number;
+  clickDepth: number;
+} {
+  let sumU = 0;
+  let sumV = 0;
+  let sumPress = 0;
+  let totalWeight = 0;
+  const windowFrames = 9;
+
+  for (let i = 0; i < windowFrames; i++) {
+    const f = Math.max(0, frame - i);
+    const weight = Math.exp(-i * 0.34);
+    const s = sampleCursorUvAtFrame(f);
+    sumU += s.u * weight;
+    sumV += s.v * weight;
+    sumPress += (s.pressed ? 1 : 0) * weight;
+    totalWeight += weight;
+  }
+
+  return {
+    u: sumU / totalWeight,
+    v: sumV / totalWeight,
+    clickDepth: sumPress / totalWeight,
+  };
+}
+
+/**
+ * Projects a screen texture UV (u, v) + outward normal hover distance onto the
+ * 3D world position on MacBookPro3DStage's 115° open Retina display.
+ */
+function projectScreenUvToWorld(
+  u: number,
+  v: number,
+  hoverNormalDist: number,
+): [number, number, number] {
+  const localX = (u - 0.5) * SCREEN_WIDTH;
+  const localY = -0.003 - hoverNormalDist;
+  const localZ = SCREEN_Z_CENTER + (v - 0.5) * SCREEN_HEIGHT;
+
+  const worldX = localX;
+  const worldY = HINGE_Y + (localY * COS_LID - localZ * SIN_LID);
+  const worldZ = HINGE_Z + (localY * SIN_LID + localZ * COS_LID);
+
+  return [worldX, worldY, worldZ];
+}
+
 interface CameraRigProps {
   frame: number;
   durationInFrames: number;
@@ -61,12 +185,10 @@ const Act04CameraRig: React.FC<CameraRigProps> = ({
       },
     );
 
-    // Phase 1 (f0..60): Front Showcase preset with gentle push-in
     const frontX = 0;
     const frontY = interpolate(introT, [0, 1], [1.44, 1.4]);
     const frontZ = interpolate(introT, [0, 1], [2.95, 2.8]);
 
-    // Phase 2 (f60..180): Smooth transition to Hero 45° preset
     const camX = interpolate(heroT, [0, 1], [frontX, 2.5]);
     const camY = interpolate(heroT, [0, 1], [frontY, 2.0]);
     const camZ = interpolate(heroT, [0, 1], [frontZ, 2.8]);
@@ -89,8 +211,7 @@ const Act04CameraRig: React.FC<CameraRigProps> = ({
 
 /**
  * Remotion-synced HTML5 VideoTexture hook:
- * Eliminates black frames / autoplay blocks / scrubbing freeze by seeking the video
- * deterministically to `frame / fps` and guarding frame readiness with delayRender().
+ * Seeks video deterministically to `frame / fps` guarded by delayRender().
  */
 function useRemotionVideoTexture(
   src: string,
@@ -217,61 +338,33 @@ export const Act04InteractiveWebappOutro: React.FC = () => {
   const screenVideoSrc = staticFile(
     "assets/act4/screen_tactile_rebound_demo.mp4",
   );
-  const macroVideoSrc = staticFile("assets/act4/macro_foam_dent_closeup.mp4");
 
+  // Single live VideoTexture shared directly between MacBook screen & DigitalMagnifier3D (Zero Frame Drift)
   const screenTexture = useRemotionVideoTexture(
     screenVideoSrc,
     frame,
     fps,
-    "MacBook screen",
-  );
-  const macroTexture = useRemotionVideoTexture(
-    macroVideoSrc,
-    frame,
-    fps,
-    "Magnifier macro dent",
+    "MacBook live screen",
   );
 
-  // Magnifier choreography:
-  // f0..40: Glide in from outside top-right to [1.4, 0.9, 0.8]
-  // f40..160: Hover beside laptop screen with active Cyan HUD reticle inspecting 5X 70mm dent
-  // f160..180: Gentle retreat to make room for CTA
-  const enterT = interpolate(frame, [0, 40], [0, 1], {
+  // Exact live UV for shader focus + spring-damped 3D magnifier tracking
+  const liveCursor = sampleCursorUvAtFrame(frame);
+  const tracked = sampleSpringTrackedCursor(frame);
+
+  // Tactile click depth: presses closer to screen glass (+0.02m) during click hold, floats +0.13m when gliding
+  const hoverNormalDist = lerp(0.13, 0.02, tracked.clickDepth);
+  const magPosition = projectScreenUvToWorld(
+    tracked.u,
+    tracked.v,
+    hoverNormalDist,
+  );
+
+  // Subtle entrance fade-in on lens scale (f0..18)
+  const magScale = interpolate(frame, [0, 18], [0.88, 1.0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   });
-  const retreatT = interpolate(frame, [160, 179], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.inOut(Easing.quad),
-  });
-
-  const magX =
-    frame < 160
-      ? interpolate(enterT, [0, 1], [2.8, 1.05])
-      : interpolate(retreatT, [0, 1], [1.05, 1.85]);
-  const magY =
-    frame < 160
-      ? interpolate(enterT, [0, 1], [1.35, 1.02])
-      : interpolate(retreatT, [0, 1], [1.02, 1.18]);
-  const magZ =
-    frame < 160
-      ? interpolate(enterT, [0, 1], [1.1, 0.75])
-      : interpolate(retreatT, [0, 1], [0.75, 0.45]);
-
-  const reticleOpacity =
-    frame < 40
-      ? interpolate(frame, [12, 40], [0.25, 0.9], {
-          extrapolateLeft: "clamp",
-          extrapolateRight: "clamp",
-        })
-      : frame > 160
-        ? interpolate(frame, [160, 179], [0.9, 0.45], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          })
-        : 0.9;
 
   return (
     <AbsoluteFill
@@ -340,17 +433,17 @@ export const Act04InteractiveWebappOutro: React.FC = () => {
 
           <DigitalMagnifier3D
             progress={timelineProgress}
-            zoomFactor={5.0}
-            lensRadius={0.85}
-            lensCenter={[0.5, 0.5]}
-            targetTexture={macroTexture}
+            zoomFactor={4.5}
+            lensRadius={0.48}
+            lensCenter={[liveCursor.u, liveCursor.v]}
+            targetTexture={screenTexture}
             accentColor="#00F0FF"
-            reticleOpacity={reticleOpacity}
-            floating={true}
+            reticleOpacity={0.55}
+            floating={false}
             fovDeg={18.4}
-            position={[magX, magY, magZ]}
-            rotation={[0, -0.25, 0.05]}
-            scale={0.78}
+            position={magPosition}
+            rotation={[SCREEN_TILT_X, 0, 0]}
+            scale={magScale}
           />
         </Canvas>
       </div>

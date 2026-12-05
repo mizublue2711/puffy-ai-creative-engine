@@ -15,11 +15,11 @@ export interface MotionValue<T = number> {
  */
 export const DIGITAL_MAGNIFIER_3D_META = {
   id: '3d.DigitalMagnifier3D',
-  boundingBox: { x: 2.4, y: 2.8, z: 0.4 },
+  boundingBox: { x: 1.15, y: 1.34, z: 0.22 },
   pivots: {
     center: [0, 0, 0] as readonly [number, number, number],
     lensFocalCenter: [0, 0, 0.02] as readonly [number, number, number],
-    gripEnd: [1.9, -1.9, -0.04] as readonly [number, number, number],
+    gripEnd: [0.91, -0.91, -0.04] as readonly [number, number, number],
   },
   sockets: {
     reticleFocus: [0, 0, 0.04] as readonly [number, number, number],
@@ -100,13 +100,13 @@ function resolveCssColor(
   return exprFallback || fallback;
 }
 
-// 5X Optical Magnification Shader + Barrel Distortion + Chromatic Aberration + Fresnel Glare
+// 4.5X+ Live Optical Magnification Shader + Barrel Distortion + Subtle Chromatic Aberration + Fresnel Glare
 const MagnifierLensShader = {
   uniforms: {
     uTexture: { value: null as THREE.Texture | null },
-    uZoom: { value: 5.0 },
-    uRadius: { value: 1.0 },
-    uAberration: { value: 0.015 },
+    uZoom: { value: 4.5 },
+    uRadius: { value: 0.48 },
+    uAberration: { value: 0.006 },
     uLensCenter: { value: new THREE.Vector2(0.5, 0.5) },
     uAccentColor: { value: new THREE.Color(DEFAULT_ACCENT_HEX) },
   },
@@ -133,24 +133,29 @@ const MagnifierLensShader = {
     varying vec3 vNormal;
 
     void main() {
-      vec2 d = vUv - uLensCenter;
+      // Radial vector relative to the circular lens center (0.5, 0.5)
+      vec2 d = vUv - vec2(0.5, 0.5);
       float dist = length(d);
 
       // Spherical barrel distortion toward the outer lens rim
-      float distortion = 1.0 + dist * dist * 0.15;
+      float distortion = 1.0 + dist * dist * 0.14;
       float safeZoom = max(uZoom, 0.001);
-      vec2 zoomedUv = uLensCenter + (d / safeZoom) * distortion;
 
-      // Chromatic Aberration (RGB channel split along radial offset)
-      float r = texture2D(uTexture, clamp(zoomedUv + (d * uAberration), 0.0, 1.0)).r;
+      // 16:9 aspect compensation so live laptop video pixels stay geometrically circular
+      vec2 aspectD = vec2(d.x * 0.5625, d.y);
+      vec2 zoomedUv = uLensCenter + (aspectD / safeZoom) * distortion;
+
+      // Subtle Chromatic Aberration along radial offset
+      vec2 caOffset = aspectD * uAberration;
+      float r = texture2D(uTexture, clamp(zoomedUv + caOffset, 0.0, 1.0)).r;
       float g = texture2D(uTexture, clamp(zoomedUv, 0.0, 1.0)).g;
-      float b = texture2D(uTexture, clamp(zoomedUv - (d * uAberration), 0.0, 1.0)).b;
+      float b = texture2D(uTexture, clamp(zoomedUv - caOffset, 0.0, 1.0)).b;
 
       // Fresnel rim glare tinted with the active laser HUD accent
       float fresnel = pow(1.0 - abs(dot(normalize(vNormal), vec3(0.0, 0.0, 1.0))), 3.0);
-      vec3 glare = uAccentColor * fresnel * 0.4;
+      vec3 glare = mix(vec3(1.0), uAccentColor, 0.5) * fresnel * 0.35;
 
-      gl_FragColor = vec4(vec3(r, g, b) + glare, 0.96);
+      gl_FragColor = vec4(vec3(r, g, b) + glare, 0.98);
     }
   `,
 };
@@ -160,8 +165,8 @@ const MagnifierLensShader = {
  * Centered on Z = 0 so the central lens core remains 100% unobstructed.
  */
 function buildOctagonalBezelGeometry(lensRadius: number): THREE.ExtrudeGeometry {
-  const outerRadius = lensRadius * 1.12;
-  const innerRadius = lensRadius * 0.94;
+  const outerRadius = lensRadius * 1.11;
+  const innerRadius = lensRadius * 0.95;
   const shape = new THREE.Shape();
 
   const sides = 8;
@@ -183,13 +188,14 @@ function buildOctagonalBezelGeometry(lensRadius: number): THREE.ExtrudeGeometry 
   hole.absarc(0, 0, innerRadius, 0, Math.PI * 2, true);
   shape.holes.push(hole);
 
-  const depth = 0.13;
+  const depth = lensRadius * 0.14;
+  const bevel = lensRadius * 0.018;
   const geometry = new THREE.ExtrudeGeometry(shape, {
     depth,
     bevelEnabled: true,
-    bevelThickness: 0.015,
-    bevelSize: 0.015,
-    bevelSegments: 2,
+    bevelThickness: bevel,
+    bevelSize: bevel,
+    bevelSegments: 3,
     curveSegments: 48,
   });
 
@@ -219,12 +225,16 @@ const CAD_VECTOR_GLYPHS: Record<string, readonly StrokeSegment[]> = {
   '9': [[0, 0, 1, 0], [1, 0, 1, 1], [1, 1, 0, 1], [0, 1, 0, 0.5], [0, 0.5, 1, 0.5]],
   'A': [[0, 0, 0.5, 1], [0.5, 1, 1, 0], [0.2, 0.4, 0.8, 0.4]],
   'C': [[1, 1, 0, 1], [0, 1, 0, 0], [0, 0, 1, 0]],
+  'E': [[1, 1, 0, 1], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0.5, 0.78, 0.5]],
   'F': [[0, 0, 0, 1], [0, 1, 1, 1], [0, 0.55, 0.75, 0.55]],
   'G': [[1, 1, 0, 1], [0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 1, 0.5], [1, 0.5, 0.5, 0.5]],
   'I': [[0.2, 1, 0.8, 1], [0.5, 1, 0.5, 0], [0.2, 0, 0.8, 0]],
+  'L': [[0, 1, 0, 0], [0, 0, 1, 0]],
   'M': [[0, 0, 0, 1], [0, 1, 0.5, 0.45], [0.5, 0.45, 1, 1], [1, 1, 1, 0]],
+  'N': [[0, 0, 0, 1], [0, 1, 1, 0], [1, 0, 1, 1]],
   'O': [[0, 0, 1, 0], [1, 0, 1, 1], [1, 1, 0, 1], [0, 1, 0, 0]],
   'P': [[0, 0, 0, 1], [0, 1, 1, 1], [1, 1, 1, 0.5], [1, 0.5, 0, 0.5]],
+  'S': [[1, 1, 0, 1], [0, 1, 0, 0.5], [0, 0.5, 1, 0.5], [1, 0.5, 1, 0], [1, 0, 0, 0]],
   'T': [[0, 1, 1, 1], [0.5, 1, 0.5, 0]],
   'V': [[0, 1, 0.5, 0], [0.5, 0, 1, 1]],
   'X': [[0, 1, 1, 0], [0, 0, 1, 1]],
@@ -288,12 +298,12 @@ const GRIP_RING_OFFSETS = [-0.3, -0.5, -0.7, -0.9] as const;
  */
 export const DigitalMagnifier3D: React.FC<DigitalMagnifier3DProps> = ({
   progress = 0,
-  zoomFactor = 5.0,
-  lensRadius = 1.0,
+  zoomFactor = 4.5,
+  lensRadius = 0.48,
   lensCenter = [0.5, 0.5],
   targetTexture = null,
   accentColor = 'var(--cap-accent-cyan, #00e5ff)',
-  reticleOpacity = 0.85,
+  reticleOpacity = 0.55,
   floating = false,
   fovDeg = 18.4,
   themeElement = null,
@@ -350,7 +360,7 @@ export const DigitalMagnifier3D: React.FC<DigitalMagnifier3DProps> = ({
   }, [bezelGeometry]);
 
   // Build zero-canvas procedural vector-stroke HUD telemetry labels
-  const topTelemetryLabel = `${zoomFactor.toFixed(1)}X MAG_OPTIC`;
+  const topTelemetryLabel = `${zoomFactor.toFixed(1)}X LIVE_INSPECT`;
   const bottomTelemetryLabel = `FOV: ${fovDeg.toFixed(1)}°`;
 
   const topLabelGeometry = useMemo(
@@ -420,35 +430,43 @@ export const DigitalMagnifier3D: React.FC<DigitalMagnifier3DProps> = ({
           )}
         </mesh>
 
-        {/* 2. HOLLOW OCTAGONAL CYBER BEZEL CHASSIS */}
+        {/* 2. HOLLOW OCTAGONAL PHYSICAL GLASS BEZEL CHASSIS */}
         <mesh position={[0, 0, 0]} geometry={bezelGeometry} name="OctagonalCyberBezel">
-          <meshStandardMaterial
-            color="#121316"
-            metalness={0.92}
-            roughness={0.22}
-            flatShading
+          <meshPhysicalMaterial
+            color="#FFFFFF"
+            transmission={0.95}
+            roughness={0.08}
+            metalness={0.05}
+            ior={1.52}
+            thickness={0.35}
+            clearcoat={1.0}
+            clearcoatRoughness={0.05}
+            transparent={true}
+            opacity={1.0}
           />
         </mesh>
 
-        {/* Inner CNC-milled protective bezel ring */}
-        <mesh position={[0, 0, 0.06]} name="CncProtectiveRing">
-          <ringGeometry args={[lensRadius * 0.94, lensRadius * 1.04, 48]} />
+        {/* Inner CNC-milled silver-glass micro rim */}
+        <mesh position={[0, 0, lensRadius * 0.06]} name="CncProtectiveRing">
+          <ringGeometry args={[lensRadius * 0.945, lensRadius * 0.985, 48]} />
           <meshStandardMaterial
-            color="#22252e"
-            metalness={0.88}
-            roughness={0.35}
+            color="#dce6f2"
+            metalness={0.92}
+            roughness={0.14}
+            transparent
+            opacity={0.48}
           />
         </mesh>
 
         {/* 3. DIGITAL OPTICAL RETICLE HUD */}
-        <group position={[0, 0, 0.04]} name="HUDReticle">
+        <group position={[0, 0, lensRadius * 0.045]} name="HUDReticle">
           {/* 360-degree laser graduation ring */}
           <mesh name="ReticleOuterRing">
-            <ringGeometry args={[lensRadius * 0.88, lensRadius * 0.90, 64]} />
+            <ringGeometry args={[lensRadius * 0.885, lensRadius * 0.90, 64]} />
             <meshBasicMaterial
               color={resolvedAccentColor}
               transparent
-              opacity={reticleOpacity * 0.6}
+              opacity={reticleOpacity * 0.65}
             />
           </mesh>
 
@@ -465,7 +483,7 @@ export const DigitalMagnifier3D: React.FC<DigitalMagnifier3DProps> = ({
                   0.001,
                 ]}
               >
-                <planeGeometry args={[lensRadius * 0.12, 0.015]} />
+                <planeGeometry args={[lensRadius * 0.11, lensRadius * 0.012]} />
                 <meshBasicMaterial
                   color={resolvedAccentColor}
                   transparent
@@ -488,7 +506,7 @@ export const DigitalMagnifier3D: React.FC<DigitalMagnifier3DProps> = ({
                   0.001,
                 ]}
               >
-                <planeGeometry args={[lensRadius * 0.055, 0.008]} />
+                <planeGeometry args={[lensRadius * 0.055, lensRadius * 0.007]} />
                 <meshBasicMaterial
                   color={resolvedAccentColor}
                   transparent
@@ -500,7 +518,7 @@ export const DigitalMagnifier3D: React.FC<DigitalMagnifier3DProps> = ({
 
           {/* Micro Center Crosshair */}
           <mesh position={[0, 0, 0.002]} name="CenterCrosshairH">
-            <planeGeometry args={[0.08, 0.006]} />
+            <planeGeometry args={[lensRadius * 0.08, lensRadius * 0.006]} />
             <meshBasicMaterial
               color={resolvedAccentColor}
               transparent
@@ -508,7 +526,7 @@ export const DigitalMagnifier3D: React.FC<DigitalMagnifier3DProps> = ({
             />
           </mesh>
           <mesh position={[0, 0, 0.002]} name="CenterCrosshairV">
-            <planeGeometry args={[0.006, 0.08]} />
+            <planeGeometry args={[lensRadius * 0.006, lensRadius * 0.08]} />
             <meshBasicMaterial
               color={resolvedAccentColor}
               transparent
@@ -541,35 +559,36 @@ export const DigitalMagnifier3D: React.FC<DigitalMagnifier3DProps> = ({
           </lineSegments>
         </group>
 
-        {/* 4. ERGONOMIC INDUSTRIAL CYBERNETIC HANDLE */}
+        {/* 4. SLEEK SCALED OPTICAL HANDLE */}
         <group
-          position={[lensRadius * 0.95, -lensRadius * 0.95, -0.04]}
-          rotation={[0, 0, -Math.PI / 4]}
+          position={[lensRadius * 0.79, -lensRadius * 0.79, 0]}
+          rotation={[0, 0, Math.PI / 4]}
+          scale={lensRadius}
           name="IndustrialHandle"
         >
-          {/* Metallic hinge joint */}
+          {/* Metallic silver-glass hinge joint */}
           <mesh position={[0, 0.15, 0]}>
-            <boxGeometry args={[0.22, 0.3, 0.14]} />
-            <meshStandardMaterial color="#1a1c22" metalness={0.9} roughness={0.3} />
+            <boxGeometry args={[0.16, 0.24, 0.1]} />
+            <meshStandardMaterial color="#cfd8e3" metalness={0.92} roughness={0.2} />
           </mesh>
 
-          {/* Main heat-sink grip shaft */}
-          <mesh position={[0, -0.7, 0]}>
-            <cylinderGeometry args={[0.09, 0.08, 1.4, 24]} />
-            <meshStandardMaterial color="#0f1013" metalness={0.7} roughness={0.45} />
+          {/* Main slim grip shaft */}
+          <mesh position={[0, -0.58, 0]}>
+            <cylinderGeometry args={[0.068, 0.06, 1.15, 24]} />
+            <meshStandardMaterial color="#1f242d" metalness={0.78} roughness={0.35} />
           </mesh>
 
           {/* CNC anti-slip grip rings */}
           {GRIP_RING_OFFSETS.map((yOffset, idx) => (
-            <mesh key={idx} position={[0, yOffset, 0]}>
-              <cylinderGeometry args={[0.102, 0.102, 0.05, 24]} />
-              <meshStandardMaterial color="#20232a" metalness={0.95} roughness={0.2} />
+            <mesh key={idx} position={[0, yOffset * 0.82, 0]}>
+              <cylinderGeometry args={[0.078, 0.078, 0.036, 24]} />
+              <meshStandardMaterial color="#b8c4d4" metalness={0.94} roughness={0.18} />
             </mesh>
           ))}
 
           {/* Optical power status LED cap */}
-          <mesh position={[0, -1.42, 0]} name="PowerStatusCap">
-            <cylinderGeometry args={[0.06, 0.06, 0.04, 16]} />
+          <mesh position={[0, -1.16, 0]} name="PowerStatusCap">
+            <cylinderGeometry args={[0.045, 0.045, 0.035, 16]} />
             <meshBasicMaterial color={resolvedAccentColor} />
           </mesh>
         </group>

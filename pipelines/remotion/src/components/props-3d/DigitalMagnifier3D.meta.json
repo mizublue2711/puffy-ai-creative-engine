@@ -7,14 +7,14 @@
   "tier": "tier-1-universal",
   "hasProgressProp": true,
   "boundingBox": {
-    "x": 2.4,
-    "y": 2.8,
-    "z": 0.4
+    "x": 1.15,
+    "y": 1.34,
+    "z": 0.22
   },
   "pivots": {
     "center": [0, 0, 0],
     "lensFocalCenter": [0, 0, 0.02],
-    "gripEnd": [1.9, -1.9, -0.04]
+    "gripEnd": [0.91, -0.91, -0.04]
   },
   "sockets": {
     "reticleFocus": [0, 0, 0.04],
