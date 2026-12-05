@@ -1,22 +1,28 @@
 {
   "schema_version": "1.0.0",
   "project_name": "puffy-ai-creative-engine",
-  "last_updated": "2026-12-04T14:50:00+07:00",
+  "last_updated": "2026-12-05T01:49:38+07:00",
   "active_task": {
-    "task_id": "ACT_01_REFACTOR_MODULAR_HYPERFRAMES_AND_TOKEN_MINIMAL_QA",
-    "description": "Modularize Act 01 HyperFrames pipeline (15.5s / 465f @ 30fps) with config.json, 3 isolated <template> scenes, Lego Spatial Tuner, and two-tier JSON QA",
+    "task_id": "ACT_02_REMOTION_PERMUTATION_COMPOSITION_ASSEMBLY_MP4",
+    "description": "Act 02 Bedroom Sanctuary 300f @ 30fps Remotion composition assembled from 8 locked-trajectory H.264 tv/bt709 MP4 permutation clips (2 rooms x 4 styles x 3 bed frames x 3 mattresses) with DustField, Luma Mist Bloom entrance, SpotlightSweep, 4-dimension mono HUD telemetry, and Cyan Laser Scanner gate to Act 3",
     "lead_orchestrator": "NotebookLM",
     "assigned_worker": "An (Antigravity)",
-    "current_phase": "Human Review Gate (Preview on :3002)",
+    "current_phase": "Human Review Gate (Preview ready at http://localhost:3000/Act02BedroomSanctuary)",
     "status": "READY_FOR_REVIEW",
     "pending_approvals": [
-      "Human director visual review on http://localhost:3002/#project/act01_pipeline",
-      "Final MP4 render approval"
+      "Human director visual review in Remotion Studio (Act02BedroomSanctuary, 300f @ 30fps)",
+      "Proceed to Act 3 (10-Layer Anatomy Cutaway) handoff"
     ],
     "completed_milestones": [
       "INFRA_STEP_0: Patched AGENT.md (Sections 4 & 5), created VIDEO_PIPELINE_PROTOCOL.md, installed 9 HyperFrames skills, scaffolded Lego Spatial Tuner & base_parametric_stage.html",
-      "ACT_01_REFACTOR: Extracted config.json + config.js, decomposed into scene_01_slam_hook.html (3.0s), scene_02_pipeline_flow.html (6.67s), scene_03_lux_anomaly.html (5.83s), and master index.html (15.5s)",
-      "QA: Tier 1 lint --json (0 errors, 0 warnings) & Tier 2 check --json (0 layout/runtime/audio errors)"
+      "ACT_01_STEP_1 (0f9cce4): Enforced Parent-Child (.layout-anchor / .motion-rig) across scenes 01-03, restored 160px Scene 1 chunks & ripple immediateRender fix, restored 3-track Flexbox + 3 cubic Bezier SVG + 6.0s-6.67s Lux FAULT blink + viewport anchor fix in Scene 2, and 45fr/55fr 2-column Lux anomaly (+30px Y lift, 92% scale) + magnetic cursor in Scene 3",
+      "ACT_01_STEP_2 (25b47e6): Mounted headless-safe Tweakpane Spatial Tuner HUD (S1 FontSize 120-200px, S2 TrackGapY 180-320px, S3 ShadowOffsetCm 10-100cm), Run/Pose Mode calibration engine (progress=1.0), deep-frozen INITIAL_SNAPSHOT Reset All, and clean config.json Clipboard exporter",
+      "ACT_01_STEP_3 (3466a14): Stitched 3 sub-compositions via class='clip scene-host' (0.0s-3.0s / 3.0s-9.67s / 9.67s-15.5s, #0B0D11 final frame seal), fixed 8 text_occluded layout findings, passed npx hyperframes check --json . (exit 0, 0 errors), and synced canonical TREE.txt",
+      "ACT_02_CAPTURE_BASE (026467d): Built window.__PUFFY_ACT2_CAPTURE__ bridge & webapp/scripts/capture_act2_permutations.mjs (locked BEDROOM_SPLINE -> BEDROOM_TARGET, 30fps frame-locked), fixed BedroomSanctuaryScene currentStyle hoist & lux->flux store mapping",
+      "ACT_02_COMPOSITION_INIT (9ac3ba7): Created pipelines/remotion/src/scenes/Act02BedroomSanctuaryComposition.tsx (300f @ 30fps, 1920x1080) & registered Act02BedroomSanctuary in Root.tsx",
+      "ACT_02_BED_FRAMES (37bf5b6): Integrated 3 bed frame archetypes (kyoto, milan, solace) into capture bridge, runner, and 8x permutation assets",
+      "ACT_02_DECODE_FIX_MP4 (37964ab, 5424592): Root-caused Chromium PIPELINE_ERROR_DECODE (pc/bt470bg VP9) and transcoded all 8 clips to H.264 High 4.1 MP4 (tv/bt709, -g 15, +faststart); verified via remotion still (f60, f110)",
+      "ACT_02_MP4_ASSEMBLY_FINAL (10def0b): Upgraded HUD telemetry to 4-dimension ROOM // STYLE // BED_FRAME // MATTRESS format & mistScale 1.04 -> 1.0; verified tsc --noEmit (0 errors)"
     ]
   },
   "lockdown_registry": {
@@ -318,5 +324,31 @@
         ]
       }
     ]
+  },
+  "act02_bedroom_sanctuary": {
+    "status": "READY_FOR_REVIEW",
+    "composition_id": "Act02BedroomSanctuary",
+    "scene_file": "pipelines/remotion/src/scenes/Act02BedroomSanctuaryComposition.tsx",
+    "capture_script": "webapp/scripts/capture_act2_permutations.mjs",
+    "manifest_file": "pipelines/remotion/public/assets/act2/act2_manifest.json",
+    "spec": {
+      "durationInFrames": 300,
+      "durationSeconds": 10.0,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "sourceCodec": "h264 (High 4.1, yuv420p, tv/bt709, -g 15, +faststart)",
+      "videoPrimitive": "OffthreadVideo (playbackRate=0.8, startFrom=Math.round(shot.from * 0.8))",
+      "cameraLock": "BEDROOM_SPLINE -> BEDROOM_TARGET (power2.inOut)"
+    },
+    "layers": [
+      "layer0_video: 8x H.264 MP4 hard Match-Cut sequence (shot01..shot08)",
+      "layer1_dust: DustField (48 warm sunlit motes, seed=2026)",
+      "layer2_mist_entrance: f0..25 Luma Mist Bloom (#F6F4EE -> #E3DFD5, opacity 1->0, scale 1.04->1.0)",
+      "layer3_spotlight_sweep: f235..270 SpotlightSweep (angle=-25, tint=rgba(255,255,255,0.75))",
+      "layer4_hud_telemetry: Bottom-left mono HUD with mint dot (#34D399), 4D format ROOM // STYLE // BED_FRAME // MATTRESS",
+      "layer5_laser_gate: f275..300 Cyan Laser Scanner (#00F0FF) + '[ TARGET LOCKED: PUFFY ROYAL 14\" // INITIALIZING 10-LAYER ANATOMY... ]'"
+    ],
+    "commits": ["026467d", "9ac3ba7", "37bf5b6", "37964ab", "5424592", "10def0b"]
   }
 }

@@ -47,3 +47,5 @@ temp_*
 public/assets/video/*.mov
 public/assets/images/7.png
 notebooklm_export/
+
+.agent/
