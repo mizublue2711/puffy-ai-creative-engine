@@ -1347,7 +1347,8 @@
 │   │   │           ├── macro_foam_dent_closeup.mp4
 │   │   │           └── screen_tactile_rebound_demo.mp4
 │   │   ├── scripts/
-│   │   │   └── render-trigger-gun-shot.mjs
+│   │   │   ├── render-trigger-gun-shot.mjs
+│   │   │   └── seam_stills.sh
 │   │   ├── src/
 │   │   │   ├── components/
 │   │   │   │   ├── motion/
@@ -1394,7 +1395,8 @@
 │   │   │   │   ├── Act01WoolMeadowStage.tsx
 │   │   │   │   ├── Act02BedroomSanctuaryComposition.tsx
 │   │   │   │   ├── Act03MattressAnatomyComposition.tsx
-│   │   │   │   └── Act04InteractiveWebappOutro.tsx
+│   │   │   │   ├── Act04InteractiveWebappOutro.tsx
+│   │   │   │   └── PuffyMasterCommercial.tsx
 │   │   │   ├── assets.d.ts
 │   │   │   ├── index.ts
 │   │   │   ├── PuffyHeroComposition.tsx

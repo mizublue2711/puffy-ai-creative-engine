@@ -13,6 +13,7 @@ import { Act01MasterComposition } from "./scenes/Act01MasterComposition";
 import { Act02BedroomSanctuaryComposition } from "./scenes/Act02BedroomSanctuaryComposition";
 import { Act03MattressAnatomyComposition } from "./scenes/Act03MattressAnatomyComposition";
 import { Act04InteractiveWebappOutro } from "./scenes/Act04InteractiveWebappOutro";
+import { PuffyMasterCommercial } from "./scenes/PuffyMasterCommercial";
 import { Act00StudioStage } from "./components/studio/Act00StudioStage";
 
 const FPS = 30;
@@ -106,6 +107,14 @@ export const RemotionRoot: React.FC = () => {
         id="Act04InteractiveWebappOutro"
         component={Act04InteractiveWebappOutro}
         durationInFrames={390}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="PuffyMasterCommercial"
+        component={PuffyMasterCommercial}
+        durationInFrames={1815}
         fps={30}
         width={1920}
         height={1080}
