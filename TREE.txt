@@ -988,12 +988,24 @@
 │   │   │   │   │   │   ├── 02a2f07a-0305-4dcf-8fdc-899f9d090479.json
 │   │   │   │   │   │   ├── 18b5495f-4cd7-4dd0-9125-0c3f836db10a.json
 │   │   │   │   │   │   ├── b21a02d4-1746-4e8a-82f3-765a196e162b.json
+│   │   │   │   │   │   ├── b7b6e2c5-d76f-4daf-9d37-1ebaaed8ae01.json
 │   │   │   │   │   │   ├── e666eed6-d5b7-4bb6-81db-95a5d4025369.json
 │   │   │   │   │   │   └── f0c8cb60-973f-4505-acd3-0ff7b0793273.json
 │   │   │   │   │   └── snapshots/
 │   │   │   │   │       ├── 08e1f83b-021e-4895-aae6-1d3894da5aad/
 │   │   │   │   │       │   ├── .capture-owner.json
 │   │   │   │   │       │   └── contact-sheet.jpg
+│   │   │   │   │       ├── 16859088-733b-43f6-bd15-f1757ff86871/
+│   │   │   │   │       │   ├── .capture-owner.json
+│   │   │   │   │       │   ├── contact-sheet.jpg
+│   │   │   │   │       │   ├── frame-00-at-4.83s.png
+│   │   │   │   │       │   ├── frame-01-at-4.97s.png
+│   │   │   │   │       │   ├── frame-02-at-5.1s.png
+│   │   │   │   │       │   ├── frame-03-at-5.3s.png
+│   │   │   │   │       │   ├── frame-04-at-5.53s.png
+│   │   │   │   │       │   ├── frame-05-at-5.67s.png
+│   │   │   │   │       │   ├── frame-06-at-5.77s.png
+│   │   │   │   │       │   └── frame-07-at-17.75s.png
 │   │   │   │   │       ├── 1bcd668a-7a9e-4799-a2db-db99a212aee1/
 │   │   │   │   │       │   ├── .capture-owner.json
 │   │   │   │   │       │   └── contact-sheet.jpg
@@ -1205,6 +1217,7 @@
 │   │   │   │   ├── v5_v3_908d335a85a5c596_0f41423d5704bcb9_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796366971302_3.00.jpg
 │   │   │   │   ├── v5_v3_9563e9d3fd987251_eb7209213e5e8f2a_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796391574203_3.00.jpg
 │   │   │   │   ├── v5_v3_9830f8abb2428c13_619c26cfb1a2c6e8_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796378568492_3.00.jpg
+│   │   │   │   ├── v5_v3_9aab17ac36d83b53_7cdc2fad4588f7ee_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796485883694_3.00.jpg
 │   │   │   │   ├── v5_v3_9bf8bba6fd76125c_62650a4de5979a87_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796367215578_2.52.jpg
 │   │   │   │   ├── v5_v3_9c14a3543c0b6ac1_8bacddd737b040f0_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796390385204_3.00.jpg
 │   │   │   │   ├── v5_v3_9c779675ad32bce2_9dc3a08fb35ca74f_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796388071034_3.00.jpg
@@ -1251,6 +1264,7 @@
 │   │   │   │   ├── v5_v3_d38e8f7b7e7972b9_fc86ca680c93e50a_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796388589121_3.00.jpg
 │   │   │   │   ├── v5_v3_d38e8f7b7e7972b9_fc86ca680c93e50a_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796390111653_3.00.jpg
 │   │   │   │   ├── v5_v3_d502302e80ac1084_01fb4f7928a5464a_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796384270304_3.00.jpg
+│   │   │   │   ├── v5_v3_d7f8fa92bc54a10f_c7d75f9cf289e9ca_jpeg_preview_scenes_scene_01_slam_hook.html_1920x1080_240x135_1796485871225_3.00.jpg
 │   │   │   │   ├── v5_v3_d8589d6cd39911c0_8bacddd737b040f0_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796390385204_3.00.jpg
 │   │   │   │   ├── v5_v3_d8d839b272b79db3_7bc854f04cebbbd7_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796388561614_3.00.jpg
 │   │   │   │   ├── v5_v3_da087a3937fead80_7070b0669ca455f3_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796386329074_3.00.jpg

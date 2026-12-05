@@ -173,6 +173,17 @@
       filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.7));
       z-index: 20;
     }
+
+    #s1-bullet-tracer {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      z-index: 25;
+      opacity: 0;
+      visibility: hidden;
+    }
   </style>
 
   <div data-hf-id="hf-ioar" id="root" data-composition-id="scene_01_slam_hook" data-width="1920" data-height="1080" data-composition-variables="[
@@ -216,6 +227,65 @@
 
     <svg data-hf-id="hf-ftnv" id="s1-cursor" viewBox="0 0 24 24" aria-hidden="true">
       <path data-hf-id="hf-guuu" d="M4 2 L20 11 L13 13.5 L10 21 Z" fill="#FFFFFF" stroke="#00F0FF" stroke-width="1.6" stroke-linejoin="round" />
+    </svg>
+
+    <svg id="s1-bullet-tracer" viewBox="0 0 1920 1080" aria-hidden="true">
+      <defs>
+        <linearGradient id="s1-laser-streak-grad" x1="0%" y1="50%" x2="100%" y2="50%">
+          <stop offset="0%" stop-color="#00E5FF" stop-opacity="0" />
+          <stop offset="55%" stop-color="#00E5FF" stop-opacity="0.55" />
+          <stop offset="92%" stop-color="#E0FCFF" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1" />
+        </linearGradient>
+        <linearGradient id="s1-wake-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#00E5FF" stop-opacity="0" />
+          <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#C5A059" stop-opacity="0.95" />
+        </linearGradient>
+        <radialGradient id="s1-muzzle-grad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+          <stop offset="35%" stop-color="#C5A059" stop-opacity="0.95" />
+          <stop offset="70%" stop-color="#00E5FF" stop-opacity="0.65" />
+          <stop offset="100%" stop-color="#00E5FF" stop-opacity="0" />
+        </radialGradient>
+        <filter id="s1-cyan-glow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="4" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Muzzle flash at barrel tip (480, 560) -->
+      <g id="s1-muzzle-flash" transform="translate(480, 560)" opacity="0">
+        <circle r="72" fill="url(#s1-muzzle-grad)" />
+        <polygon points="-90,0 -12,-10 0,-68 12,-10 90,0 12,10 0,68 -12,10" fill="#E0FCFF" opacity="0.9" />
+      </g>
+
+      <!-- High-speed plasma wake & motion lines along chase vector so frame is never empty dot-grid -->
+      <path id="s1-tracer-wake" d="M 480 560 L 1680 320" fill="none" stroke="url(#s1-wake-grad)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1240" stroke-dashoffset="1240" filter="url(#s1-cyan-glow)" />
+      <g id="s1-speed-lines" opacity="0">
+        <line x1="120" y1="310" x2="640" y2="206" stroke="#00E5FF" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round" />
+        <line x1="280" y1="740" x2="960" y2="604" stroke="#00E5FF" stroke-width="2.5" stroke-opacity="0.3" stroke-linecap="round" />
+        <line x1="720" y1="420" x2="1480" y2="268" stroke="#C5A059" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round" />
+      </g>
+
+      <!-- 3D Octahedral Diamond Bullet + 160px Laser Streak -->
+      <g id="s1-bullet-group" transform="translate(480, 560) rotate(-11.31)">
+        <!-- 160px Laser Motion Streak -->
+        <polygon points="-172,-7 -12,-13 -12,13 -172,7" fill="url(#s1-laser-streak-grad)" filter="url(#s1-cyan-glow)" />
+        <rect x="-172" y="-2.5" width="162" height="5" rx="2.5" fill="#FFFFFF" opacity="0.88" />
+        <!-- 3D Octahedral Wireframe Shell (Cyan #00E5FF) -->
+        <g filter="url(#s1-cyan-glow)">
+          <polygon points="-24,0 0,-18 28,0 0,18" fill="rgba(0, 229, 255, 0.22)" stroke="#00E5FF" stroke-width="2.4" stroke-linejoin="round" />
+          <line x1="-24" y1="0" x2="28" y2="0" stroke="#E0FCFF" stroke-width="1.6" />
+          <line x1="0" y1="-18" x2="0" y2="18" stroke="#00E5FF" stroke-width="1.6" />
+          <polygon points="-10,0 0,-10 14,0 0,10" fill="none" stroke="#00E5FF" stroke-width="1.4" opacity="0.9" />
+          <!-- Gold Core (#C5A059) -->
+          <polygon points="-8,0 1,-7 12,0 1,7" fill="#C5A059" stroke="#FFF3C4" stroke-width="1.2" />
+        </g>
+      </g>
     </svg>
   </div>
 
@@ -274,7 +344,7 @@
           return sampleY(u);
         };
       }
-      const whipEase = cubicBezier(0.05, 0.9, 0.1, 1.0);
+      const whipEase = cubicBezier(0.12, 0.8, 0.2, 1.0);
 
       // Reveal n8n dot grid & ambient bloom as camera exits the dark titanium barrel bore (f75..f90)
       tl.fromTo('#s1-grid', { opacity: 0 }, { opacity: 1, duration: f(15), ease: 'power2.out' }, f(75))
@@ -322,13 +392,30 @@
         .to('#s1-trigger-btn', { boxShadow: baseGlow, duration: 0.25 }, CLICK + 0.06)
         .to('#s1-cursor', { autoAlpha: 0, duration: 0.18 }, CLICK + 0.2);
 
-      // Whip-Pan f145..f170 (25f): explosive launch synced to CLICK + diamond projectile, 4px optical blur, Hard Brake into Node 01
-      // (no wrapper group: a transformed parent would isolate mix-blend-mode: screen from the dot grid)
+      // Bullet-Driven Whip-Pan f145..f170 (25f):
+      // (1) 3D octahedral diamond bullet + 160px laser streak fires (480, 560) -> (1680, 320)
+      // (2) Camera whip-pan chases bullet along X; blur(8px) peaks f152..f162 on gun/UI/grid while bullet stays crisp
       const W0 = f(145), WD = f(25);
       const PAN = '#s1-gun-video, #s1-shake-wrap, #s1-laser, #s1-laser-tip, #s1-ripple, #s1-trigger-btn, #s1-cursor';
-      tl.to(PAN, { x: '-=1920', duration: WD, ease: whipEase }, W0)
-        .fromTo(PAN, { filter: 'blur(0px)' }, { filter: 'blur(4px)', duration: f(8), ease: 'power2.out', immediateRender: false }, W0)
-        .to(PAN, { filter: 'blur(0px)', duration: f(17), ease: 'power2.inOut' }, W0 + f(8))
+      const BLUR_TARGETS = PAN + ', #s1-grid';
+
+      tl.set('#s1-bullet-tracer', { autoAlpha: 1 }, W0)
+        .fromTo('#s1-muzzle-flash',
+          { opacity: 1, scale: 0.4, transformOrigin: 'center center' },
+          { opacity: 0, scale: 1.45, duration: f(6), ease: 'power2.out', immediateRender: false }, W0)
+        .fromTo('#s1-bullet-group',
+          { x: 480, y: 560, rotation: -11.31 },
+          { x: 1680, y: 320, rotation: -11.31, duration: WD, ease: whipEase, immediateRender: false }, W0)
+        .fromTo('#s1-tracer-wake',
+          { strokeDashoffset: 1240, opacity: 0.95 },
+          { strokeDashoffset: 0, opacity: 0.55, duration: WD, ease: whipEase, immediateRender: false }, W0)
+        .fromTo('#s1-speed-lines',
+          { opacity: 0, x: 120 },
+          { opacity: 0.85, x: -320, duration: f(15), ease: 'power2.out', immediateRender: false }, W0 + f(2))
+        .to('#s1-speed-lines', { opacity: 0, duration: f(8) }, W0 + f(17))
+        .to(PAN, { x: '-=1920', duration: WD, ease: whipEase }, W0)
+        .fromTo(BLUR_TARGETS, { filter: 'blur(0px)' }, { filter: 'blur(8px)', duration: f(7), ease: 'power2.out', immediateRender: false }, W0)
+        .to(BLUR_TARGETS, { filter: 'blur(0px)', duration: f(8), ease: 'power2.inOut' }, W0 + f(17))
         .fromTo('#s1-grid', { backgroundPosition: '0px 0px' },
           { backgroundPosition: '-1920px 0px', duration: WD, ease: whipEase, immediateRender: false }, W0)
         .to('#s1-bloom', { opacity: 0.4, duration: WD, ease: whipEase }, W0);

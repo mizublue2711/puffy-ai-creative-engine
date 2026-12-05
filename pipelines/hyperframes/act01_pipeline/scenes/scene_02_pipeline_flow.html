@@ -206,6 +206,7 @@
     }
 
     .s2-prompt-card {
+      position: relative;
       width: 440px;
       height: 240px;
       box-sizing: border-box;
@@ -216,6 +217,52 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+    }
+
+    #s2-node01-bloom {
+      position: absolute;
+      inset: -16px;
+      border-radius: 26px;
+      background: radial-gradient(circle at 22% 35%, rgba(0, 229, 255, 0.72) 0%, rgba(197, 160, 89, 0.28) 38%, rgba(0, 229, 255, 0) 72%);
+      box-shadow: 0 0 48px rgba(0, 229, 255, 0.65);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 8;
+    }
+
+    #s2-node01-shockwave {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 160px;
+      height: 160px;
+      margin: -80px 0 0 -80px;
+      border-radius: 50%;
+      border: 3px solid #00E5FF;
+      box-shadow: 0 0 28px 6px rgba(0, 229, 255, 0.85), inset 0 0 18px rgba(0, 229, 255, 0.45);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 9;
+    }
+
+    .s2-badge-stack {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    #s2-node01-badge-active {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      white-space: nowrap;
+      background: rgba(0, 229, 255, 0.22);
+      border-color: #00E5FF;
+      color: #E0FCFF;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.75);
+      opacity: 0;
     }
 
     .s2-prompt-card-fault {
@@ -458,8 +505,16 @@
           <div data-hf-id="hf-u293" id="s2-tracks">
             <!-- TRACK 1: CLOUD -->
             <div data-hf-id="hf-20nz" id="track_cloud" class="s2-track" data-tuner-target="" data-tuner-id="track_cloud">
-              <div data-hf-id="hf-voi5" class="s2-prompt-card">
-                <div data-hf-id="hf-7asl" class="s2-node-hdr"><span data-hf-id="hf-7t6a">PROMPT // CLOUD</span><span data-hf-id="hf-lk3b" class="s2-badge">NODE 01</span></div>
+              <div data-hf-id="hf-voi5" id="s2-node01-card" class="s2-prompt-card">
+                <div id="s2-node01-bloom" aria-hidden="true"></div>
+                <div id="s2-node01-shockwave" aria-hidden="true"></div>
+                <div data-hf-id="hf-7asl" class="s2-node-hdr">
+                  <span data-hf-id="hf-7t6a">PROMPT // CLOUD</span>
+                  <span class="s2-badge-stack">
+                    <span data-hf-id="hf-lk3b" id="s2-node01-badge" class="s2-badge">NODE 01</span>
+                    <span id="s2-node01-badge-active" class="s2-badge">[PROCESSING // ACTIVE]</span>
+                  </span>
+                </div>
                 <div data-hf-id="hf-hhto" class="s2-prompt-code">
                   <div data-hf-id="hf-9ffk" class="layout-anchor"><div data-hf-id="hf-2yoa" id="s2-type-c1" class="s2-type-line motion-rig" data-var-text="scene2-cloud-prompt-1">&gt; isolate_mattress --model=cloud</div></div>
                   <div data-hf-id="hf-t55k" class="layout-anchor"><div data-hf-id="hf-yesz" id="s2-type-c2" class="s2-type-line motion-rig" data-var-text="scene2-cloud-prompt-2">&gt; ground_shadow --contact=0.0cm</div></div>
@@ -586,13 +641,19 @@
       }
       const snapEase = cubicBezier(0.05, 0.9, 0.1, 1.0);
 
-      // 0.00s - 1.15s: Hard-brake arrival from Scene 1 Whip-Pan -> push into Master Repo (Node 01)
+      // 0.00s - 1.15s: Impact Handoff at f170 -> Cyan Shockwave (r: 0->80px) + Bloom + [PROCESSING // ACTIVE] on Node 01
       tl.fromTo(
         '#s2-camera-rig',
         { autoAlpha: 1, scale: 0.56, x: 480, y: -120 },
         { autoAlpha: 1, scale: 0.64, x: -230, y: -115, duration: 0.35, ease: snapEase },
         0.0
-      ).to('#s2-camera-rig', { scale: 1.12, x: 420, y: -140, duration: 0.32, ease: snapEase }, 0.83);
+      )
+        .fromTo('#s2-node01-bloom', { opacity: 1 }, { opacity: 0, duration: 0.45, ease: 'power2.out', immediateRender: false }, 0.0)
+        .fromTo('#s2-node01-shockwave', { scale: 0, opacity: 1 }, { scale: 1, opacity: 0, duration: 0.42, ease: 'power2.out', immediateRender: false }, 0.0)
+        .to('#s2-node01-card', { borderColor: 'rgba(0, 229, 255, 0.85)', boxShadow: '0 0 36px rgba(0, 229, 255, 0.45)', duration: 0.16, ease: 'power2.out' }, 0.0)
+        .to('#s2-node01-badge', { opacity: 0, duration: 0.08 }, 0.0)
+        .fromTo('#s2-node01-badge-active', { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'power2.out', immediateRender: false }, 0.0)
+        .to('#s2-camera-rig', { scale: 1.12, x: 420, y: -140, duration: 0.32, ease: snapEase }, 0.83);
 
       // Shared conveyor + vertical left-to-right laser peel-off + Z-axis pop (translateZ: 10px, scale: 1.05)
       function addTrackFlow({
