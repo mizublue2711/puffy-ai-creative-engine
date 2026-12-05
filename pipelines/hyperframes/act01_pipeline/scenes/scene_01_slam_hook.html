@@ -1,14 +1,12 @@
 <template>
   <style>
-    :root { --font-size-chunk: 160px; }
-
     #root {
       position: absolute;
       inset: 0;
       overflow: hidden;
       background-color: #0B0D11;
-      font-family: 'Outfit', sans-serif;
-      color: #F8FAFC;
+      font-family: 'Space Grotesk', 'Syne', sans-serif;
+      color: #FFFFFF;
     }
 
     /* n8n dot grid (32px pitch: 1920 / 32 = 60 cells, so a 1920px pan loops seamlessly) */
@@ -60,36 +58,36 @@
     }
 
     .s1-chunk {
+      font-family: 'Space Grotesk', 'Syne', sans-serif;
+      font-size: 160px;
       font-weight: 900;
-      line-height: 0.94;
-      letter-spacing: -0.04em;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
       text-align: center;
       text-transform: uppercase;
-      white-space: pre-line;
-      color: #F8FAFC;
-      text-shadow: 0 0 42px rgba(0, 229, 255, 0.25);
+      color: #FFFFFF;
+      text-shadow: 0 0 50px rgba(0, 240, 255, 0.7), 0 10px 30px rgba(0, 0, 0, 0.9);
       opacity: 0;
       visibility: hidden;
-      will-change: transform, opacity;
+      will-change: transform, opacity, filter;
     }
-    #s1-chunk1 { font-size: var(--scene1-font-size-chunk1, var(--font-size-chunk, 160px)); }
-    #s1-chunk2 { font-size: var(--scene1-font-size-chunk2, var(--font-size-chunk, 160px)); }
 
-    /* Laser CAD callout: button left edge (480,680) -> trigger tip (430,706) */
+    /* Laser CAD callout: button left edge (490,680) -> trigger tip (430,706) */
     #s1-laser {
       position: absolute;
-      left: 480px;
+      left: 490px;
       top: 680px;
-      width: 55px;
+      width: 65px;
       height: 0;
-      border-top: 1px dashed rgba(0, 240, 255, 0.4);
+      border-top: 1px dashed rgba(0, 240, 255, 0.45);
       transform-origin: 0 0;
-      transform: rotate(151.6deg);
+      transform: rotate(156.6deg);
       z-index: 4;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
+
     #s1-laser-tip {
       position: absolute;
       left: 430px;
@@ -98,39 +96,39 @@
       height: 8px;
       margin: -4px 0 0 -4px;
       border-radius: 50%;
-      border: 1px solid rgba(0, 240, 255, 0.8);
-      box-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
+      border: 1px solid rgba(0, 240, 255, 0.85);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.75);
       z-index: 4;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
 
-    /* Golden anchor point */
+    /* Golden anchor point (680, 680) */
     #s1-trigger-btn {
       position: absolute;
-      left: 640px;
+      left: 680px;
       top: 680px;
       transform: translate(-50%, -50%);
-      width: 320px;
-      height: 76px;
+      width: 380px;
+      height: 84px;
       box-sizing: border-box;
       border-radius: 9999px;
-      background: rgba(11, 15, 23, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1.5px solid rgba(0, 240, 255, 0.45);
-      box-shadow: 0 0 24px rgba(0, 240, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 2px solid #00F0FF;
+      box-shadow: 0 0 35px rgba(0, 240, 255, 0.45), inset 0 0 15px rgba(0, 240, 255, 0.2);
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       color: #FFFFFF;
-      text-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
       white-space: nowrap;
       z-index: 5;
       opacity: 0;
@@ -140,25 +138,25 @@
 
     #s1-ripple {
       position: absolute;
-      left: 640px;
+      left: 680px;
       top: 680px;
-      width: 320px;
-      height: 76px;
+      width: 380px;
+      height: 84px;
       box-sizing: border-box;
-      margin: -38px 0 0 -160px;
+      margin: -42px 0 0 -190px;
       border-radius: 9999px;
       border: 2px solid #00F0FF;
-      box-shadow: 0 0 36px rgba(0, 240, 255, 0.85);
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.9);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       z-index: 5;
     }
 
-    /* cursor tip sits on the button centre (640,680) */
+    /* Cursor tip sits on the button centre (680, 680) */
     #s1-cursor {
       position: absolute;
-      left: 634px;
+      left: 674px;
       top: 677px;
       width: 34px;
       height: 34px;
@@ -171,32 +169,47 @@
   </style>
 
   <div data-hf-id="hf-ioar" id="root" data-composition-id="scene_01_slam_hook" data-width="1920" data-height="1080" data-composition-variables="[
-      {&quot;id&quot;:&quot;scene1-chunk1-text&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Opening Copy 1&quot;,&quot;default&quot;:&quot;IN THE\\nMILLISECOND&quot;,&quot;maxLength&quot;:80},
-      {&quot;id&quot;:&quot;scene1-chunk2-text&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Opening Copy 2&quot;,&quot;default&quot;:&quot;AFTER\\nYOU HIT&quot;,&quot;maxLength&quot;:80},
+      {&quot;id&quot;:&quot;scene1-chunk1-text&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Opening Copy 1&quot;,&quot;default&quot;:&quot;WHAT\nHAPPENS&quot;,&quot;maxLength&quot;:80},
+      {&quot;id&quot;:&quot;scene1-chunk2-text&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Opening Copy 2&quot;,&quot;default&quot;:&quot;IN THE\nMILLISECOND&quot;,&quot;maxLength&quot;:80},
+      {&quot;id&quot;:&quot;scene1-chunk3-text&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Opening Copy 3&quot;,&quot;default&quot;:&quot;AFTER\nYOU HIT&quot;,&quot;maxLength&quot;:80},
       {&quot;id&quot;:&quot;scene1-trigger-label&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Trigger Label&quot;,&quot;default&quot;:&quot;TRIGGER ENGINE&quot;,&quot;maxLength&quot;:32},
       {&quot;id&quot;:&quot;scene1-click-at&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Click Time&quot;,&quot;default&quot;:1.27,&quot;min&quot;:0.5,&quot;max&quot;:3,&quot;step&quot;:0.01,&quot;unit&quot;:&quot;s&quot;}
     ]">
-    <div id="s1-grid"></div>
-    <div id="s1-bloom"></div>
+    <div data-hf-id="hf-9btm" id="s1-grid"></div>
+    <div data-hf-id="hf-mhmb" id="s1-bloom"></div>
 
-      <video id="s1-gun-video" class="clip" src="assets/act1/digital_trigger_gun_shot.mp4"
-        data-start="0" data-duration="4" data-track-index="2" muted playsinline preload="auto"></video>
+    <video data-hf-id="hf-atsw" id="s1-gun-video" class="clip" src="assets/act1/digital_trigger_gun_shot.mp4"
+      data-start="0" data-duration="4" data-track-index="2" muted playsinline preload="auto"></video>
 
-      <div id="s1-shake-wrap">
-        <div class="s1-chunk-anchor"><div id="s1-chunk1" class="s1-chunk" data-var-text="scene1-chunk1-text">IN THE
-MILLISECOND</div></div>
-        <div class="s1-chunk-anchor"><div id="s1-chunk2" class="s1-chunk" data-var-text="scene1-chunk2-text">AFTER
-YOU HIT</div></div>
+    <div data-hf-id="hf-9o5x" id="s1-shake-wrap">
+      <div data-hf-id="hf-d23y" class="s1-chunk-anchor">
+        <div data-hf-id="hf-1gst" id="s1-chunk1" class="s1-chunk">
+          <div>WHAT</div>
+          <div>HAPPENS</div>
+        </div>
       </div>
+      <div data-hf-id="hf-bmr6" class="s1-chunk-anchor">
+        <div data-hf-id="hf-ncy8" id="s1-chunk2" class="s1-chunk">
+          <div>IN THE</div>
+          <div>MILLISECOND</div>
+        </div>
+      </div>
+      <div data-hf-id="hf-moc7" class="s1-chunk-anchor">
+        <div data-hf-id="hf-8qex" id="s1-chunk3" class="s1-chunk">
+          <div>AFTER</div>
+          <div>YOU HIT</div>
+        </div>
+      </div>
+    </div>
 
-      <div id="s1-laser"></div>
-      <div id="s1-laser-tip"></div>
-      <div id="s1-ripple"></div>
-      <div id="s1-trigger-btn"><span>⚡</span><span id="s1-trigger-label" data-var-text="scene1-trigger-label">TRIGGER ENGINE</span></div>
+    <div data-hf-id="hf-qmcv" id="s1-laser"></div>
+    <div data-hf-id="hf-fjdr" id="s1-laser-tip"></div>
+    <div data-hf-id="hf-jeys" id="s1-ripple"></div>
+    <div data-hf-id="hf-c56p" id="s1-trigger-btn"><span data-hf-id="hf-okn4">⚡</span><span data-hf-id="hf-5a60" id="s1-trigger-label" data-var-text="scene1-trigger-label">TRIGGER ENGINE</span></div>
 
-      <svg id="s1-cursor" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4 2 L20 11 L13 13.5 L10 21 Z" fill="#FFFFFF" stroke="#00F0FF" stroke-width="1.6" stroke-linejoin="round" />
-      </svg>
+    <svg data-hf-id="hf-ftnv" id="s1-cursor" viewBox="0 0 24 24" aria-hidden="true">
+      <path data-hf-id="hf-guuu" d="M4 2 L20 11 L13 13.5 L10 21 Z" fill="#FFFFFF" stroke="#00F0FF" stroke-width="1.6" stroke-linejoin="round" />
+    </svg>
   </div>
 
   <script>
@@ -205,58 +218,80 @@ YOU HIT</div></div>
       const f = (n) => n / FPS;
       const vars = window.__hyperframes?.getVariables?.() || {};
 
+      function setChunkLines(el, rawText, fallbackLines) {
+        const lines = rawText
+          ? String(rawText).replace(/\\n/g, '\n').split('\n').filter(Boolean)
+          : fallbackLines;
+        el.innerHTML = '';
+        lines.forEach((line) => {
+          const div = document.createElement('div');
+          div.textContent = line;
+          el.appendChild(div);
+        });
+      }
+
       const c1 = document.getElementById('s1-chunk1');
       const c2 = document.getElementById('s1-chunk2');
+      const c3 = document.getElementById('s1-chunk3');
       const label = document.getElementById('s1-trigger-label');
-      c1.textContent = vars['scene1-chunk1-text'] ?? 'IN THE\nMILLISECOND';
-      c2.textContent = vars['scene1-chunk2-text'] ?? 'AFTER\nYOU HIT';
+
+      setChunkLines(c1, vars['scene1-chunk1-text'], ['WHAT', 'HAPPENS']);
+      setChunkLines(c2, vars['scene1-chunk2-text'], ['IN THE', 'MILLISECOND']);
+      setChunkLines(c3, vars['scene1-chunk3-text'], ['AFTER', 'YOU HIT']);
       label.textContent = vars['scene1-trigger-label'] ?? 'TRIGGER ENGINE';
 
-      const rootEl = document.getElementById('root');
-      if (vars['scene1-font-size-chunk1']) rootEl.style.setProperty('--scene1-font-size-chunk1', vars['scene1-font-size-chunk1'] + 'px');
-      if (vars['scene1-font-size-chunk2']) rootEl.style.setProperty('--scene1-font-size-chunk2', vars['scene1-font-size-chunk2'] + 'px');
+      if (Number(vars['scene1-font-size-chunk1']) > 0) c1.style.fontSize = Number(vars['scene1-font-size-chunk1']) + 'px';
+      if (Number(vars['scene1-font-size-chunk2']) > 0) c2.style.fontSize = Number(vars['scene1-font-size-chunk2']) + 'px';
+      if (Number(vars['scene1-font-size-chunk3']) > 0) c3.style.fontSize = Number(vars['scene1-font-size-chunk3']) + 'px';
 
       const CLICK = Number(vars['scene1-click-at'] ?? f(38)); // frame 38 = gun trigger pull / recoil
       const tl = gsap.timeline({ paused: true });
 
-      // Anchor uses CSS translate(-50%,-50%); GSAP parses it, so scale tweens stay centred on (640,680)
+      // Kinetic Slam helper: 4-frame snap (scale 2.1 -> 1.0, blur 16px -> 0px) + 2px impact shake
+      function addSlam(selector, startFrame, endFrame) {
+        const t0 = f(startFrame);
+        const tImpact = f(startFrame + 4);
+        const tEnd = f(endFrame);
+        tl.fromTo(selector,
+          { scale: 2.1, autoAlpha: 0, filter: 'blur(16px)' },
+          { scale: 1.0, autoAlpha: 1, filter: 'blur(0px)', duration: f(4), ease: 'power4.out', immediateRender: false }, t0)
+          .fromTo('#s1-shake-wrap', { x: 0, y: 0 }, { x: -2, y: 2, duration: f(1), immediateRender: false }, tImpact)
+          .to('#s1-shake-wrap', { x: 2, y: -2, duration: f(1) }, tImpact + f(1))
+          .to('#s1-shake-wrap', { x: 0, y: 0, duration: f(1) }, tImpact + f(2))
+          .set(selector, { autoAlpha: 0 }, tEnd);
+      }
 
-      // Kinetic typography: f0..12, f12..24
-      tl.fromTo('#s1-chunk1',
-        { scale: 2.1, autoAlpha: 0, filter: 'blur(14px)' },
-        { scale: 1, autoAlpha: 1, filter: 'blur(0px)', duration: f(7), ease: 'power4.out' }, 0)
-        .set('#s1-chunk1', { autoAlpha: 0 }, f(12))
-        .fromTo('#s1-chunk2',
-          { scale: 1.6, autoAlpha: 0, filter: 'blur(12px)' },
-          { scale: 1, autoAlpha: 1, filter: 'blur(0px)', duration: f(6), ease: 'power4.out', immediateRender: false }, f(12))
-        .set('#s1-chunk2', { autoAlpha: 0 }, f(24))
-        .fromTo('#s1-shake-wrap', { x: 0, y: 0 }, { x: -8, y: 5, duration: 0.04 }, 0.12)
-        .to('#s1-shake-wrap', { x: 0, y: 0, duration: 0.05 }, 0.16);
+      // Full 3-Chunk Opening Question: f0..12, f12..24, f24..36
+      addSlam('#s1-chunk1', 0, 12);
+      addSlam('#s1-chunk2', 12, 24);
+      addSlam('#s1-chunk3', 24, 36);
 
-      // Trigger button blooms in at f24 (0.8s), with laser callout
+      // Golden Trigger Button blooms in f30..36 at (680, 680), with laser callout
       tl.fromTo('#s1-trigger-btn',
-        { autoAlpha: 0, scale: 0.8 },
-        { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'back.out(2)' }, f(24))
-        .fromTo('#s1-laser', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, f(26))
-        .fromTo('#s1-laser-tip', { autoAlpha: 0, scale: 2 }, { autoAlpha: 1, scale: 1, duration: 0.2 }, f(26));
+        { autoAlpha: 0, scale: 0.82 },
+        { autoAlpha: 1, scale: 1.0, duration: f(6), ease: 'back.out(1.8)' }, f(30))
+        .fromTo('#s1-laser', { autoAlpha: 0 }, { autoAlpha: 1, duration: f(5) }, f(31))
+        .fromTo('#s1-laser-tip', { autoAlpha: 0, scale: 2 }, { autoAlpha: 1, scale: 1, duration: f(5) }, f(31));
 
-      // Cursor glides in, arrives on button centre at f35, clicks at f38
+      // Cursor glides in f28..35 to button centre (680, 680), clicks at f38 (1.27s)
+      const baseGlow = '0 0 35px rgba(0, 240, 255, 0.45), inset 0 0 15px rgba(0, 240, 255, 0.2)';
+      const peakGlow = '0 0 70px rgba(0, 240, 255, 0.95), inset 0 0 25px rgba(0, 240, 255, 0.45)';
       tl.fromTo('#s1-cursor',
-        { autoAlpha: 0, x: 620, y: 360 },
-        { autoAlpha: 1, x: 0, y: 0, duration: f(35) - 0.9, ease: 'power3.out' }, 0.9)
-        .to('#s1-trigger-btn', { scale: 0.94, duration: 0.06, ease: 'power2.out' }, CLICK)
-        .to('#s1-trigger-btn', { scale: 1, duration: 0.14, ease: 'power2.out' }, CLICK + 0.06)
+        { autoAlpha: 0, x: 580, y: 340 },
+        { autoAlpha: 1, x: 0, y: 0, duration: f(7), ease: 'power3.out' }, f(28))
+        .to('#s1-trigger-btn', { scale: 0.93, duration: 0.06, ease: 'power2.out' }, CLICK)
+        .to('#s1-trigger-btn', { scale: 1.0, duration: 0.14, ease: 'power2.out' }, CLICK + 0.06)
         .fromTo('#s1-ripple',
-          { autoAlpha: 0.95, scale: 1 },
-          { autoAlpha: 0, scale: 2.6, duration: 0.45, ease: 'power2.out', immediateRender: false }, CLICK)
-        .fromTo('#s1-trigger-btn', { boxShadow: '0 0 24px rgba(0,240,255,0.25), inset 0 1px 0 rgba(255,255,255,0.2)' },
-          { boxShadow: '0 0 60px rgba(0,240,255,0.9), inset 0 1px 0 rgba(255,255,255,0.2)', duration: 0.06, immediateRender: false }, CLICK)
-        .to('#s1-trigger-btn', { boxShadow: '0 0 24px rgba(0,240,255,0.25), inset 0 1px 0 rgba(255,255,255,0.2)', duration: 0.3 }, CLICK + 0.06)
+          { autoAlpha: 0.95, scale: 1.0 },
+          { autoAlpha: 0, scale: 2.8, duration: 0.45, ease: 'power2.out', immediateRender: false }, CLICK)
+        .fromTo('#s1-trigger-btn', { boxShadow: baseGlow },
+          { boxShadow: peakGlow, duration: 0.06, immediateRender: false }, CLICK)
+        .to('#s1-trigger-btn', { boxShadow: baseGlow, duration: 0.35 }, CLICK + 0.06)
         .to('#s1-cursor', { autoAlpha: 0, duration: 0.2 }, CLICK + 0.3);
 
       // One-shot whip pan f105..120: canvas glides left, no cut / no explosion
-      const W0 = f(105), WD = f(15);
       // (no wrapper group: a transformed parent would isolate mix-blend-mode: screen from the dot grid)
+      const W0 = f(105), WD = f(15);
       const PAN = '#s1-gun-video, #s1-shake-wrap, #s1-laser, #s1-laser-tip, #s1-ripple, #s1-trigger-btn, #s1-cursor';
       tl.to(PAN, { x: '-=1920', duration: WD, ease: 'power3.in' }, W0)
         .fromTo(PAN, { filter: 'blur(0px)' }, { filter: 'blur(18px)', duration: WD, ease: 'power2.in', immediateRender: false }, W0)
