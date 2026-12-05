@@ -198,6 +198,120 @@ const BarrelPlasmaCharge: React.FC<BarrelPlasmaChargeProps> = ({
   );
 };
 
+const LASER_RAIL_VERTEX_SHADER = `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const LASER_RAIL_FRAGMENT_SHADER = `
+  uniform float uTime;
+  uniform float uOpacity;
+  uniform float uCharge;
+  varying vec2 vUv;
+
+  void main() {
+    // vUv.x = 0 at breech (core), 1 at muzzle -> +uTime pulls pulses inward toward the breech core
+    float surge1 = pow(0.5 + 0.5 * sin(vUv.x * 16.0 + uTime * 15.0), 6.0);
+    float surge2 = pow(0.5 + 0.5 * sin(vUv.x * 32.0 + uTime * 24.0 + 1.4), 10.0);
+    float coreProximity = smoothstep(0.95, 0.0, vUv.x);
+
+    vec3 cyan = vec3(0.0, 0.941, 1.0); // #00F0FF
+    vec3 white = vec3(1.0, 1.0, 1.0);
+    float intensity = (0.38 + 0.45 * coreProximity + 0.95 * surge1 + 0.75 * surge2) * (0.75 + 0.35 * uCharge);
+    vec3 col = mix(cyan, white, clamp(surge1 * 0.65 + surge2 * 0.5, 0.0, 0.92));
+
+    gl_FragColor = vec4(col * intensity, clamp(intensity * uOpacity, 0.0, 1.0));
+  }
+`;
+
+/**
+ * Builds a sharp, chamfered trapezoidal mechanical rifling fin swept along a 180° helix.
+ * Uses unshared per-face vertices so Three.js computes crisp faceted metallic bevel normals.
+ */
+function buildChamferedRiflingFinGeometry(
+  baseAngle: number,
+  xStart: number,
+  xEnd: number,
+  wallRadius: number,
+  finHeight: number,
+  baseHalfWidth: number,
+  topHalfWidth: number,
+  totalTwist: number,
+  segments: number,
+): THREE.BufferGeometry {
+  const positions: number[] = [];
+
+  const sampleProfile = (u: number): [THREE.Vector3, THREE.Vector3, THREE.Vector3, THREE.Vector3] => {
+    const x = xStart + u * (xEnd - xStart);
+    const angle = baseAngle + u * totalTwist;
+    const sinA = Math.sin(angle);
+    const cosA = Math.cos(angle);
+    const ty = cosA;
+    const tz = -sinA;
+
+    const rBase = wallRadius;
+    const rTop = wallRadius - finHeight;
+
+    const p0 = new THREE.Vector3(
+      x,
+      MUZZLE_LOCAL_Y + sinA * rBase - ty * baseHalfWidth,
+      cosA * rBase - tz * baseHalfWidth,
+    );
+    const p1 = new THREE.Vector3(
+      x,
+      MUZZLE_LOCAL_Y + sinA * rTop - ty * topHalfWidth,
+      cosA * rTop - tz * topHalfWidth,
+    );
+    const p2 = new THREE.Vector3(
+      x,
+      MUZZLE_LOCAL_Y + sinA * rTop + ty * topHalfWidth,
+      cosA * rTop + tz * topHalfWidth,
+    );
+    const p3 = new THREE.Vector3(
+      x,
+      MUZZLE_LOCAL_Y + sinA * rBase + ty * baseHalfWidth,
+      cosA * rBase + tz * baseHalfWidth,
+    );
+    return [p0, p1, p2, p3];
+  };
+
+  const pushQuad = (
+    a: THREE.Vector3,
+    b: THREE.Vector3,
+    c: THREE.Vector3,
+    d: THREE.Vector3,
+  ) => {
+    positions.push(
+      a.x, a.y, a.z,
+      b.x, b.y, b.z,
+      c.x, c.y, c.z,
+      a.x, a.y, a.z,
+      c.x, c.y, c.z,
+      d.x, d.y, d.z,
+    );
+  };
+
+  let prev = sampleProfile(0);
+  for (let s = 1; s <= segments; s++) {
+    const curr = sampleProfile(s / segments);
+    // Left chamfer bevel
+    pushQuad(prev[0], prev[1], curr[1], curr[0]);
+    // Top machined land
+    pushQuad(prev[1], prev[2], curr[2], curr[1]);
+    // Right chamfer bevel
+    pushQuad(prev[2], prev[3], curr[3], curr[2]);
+    prev = curr;
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geo.computeVertexNormals();
+  return geo;
+}
+
 interface GunBarrelInteriorTunnelProps {
   frame: number;
   tunnelOpacity: number;
@@ -205,184 +319,285 @@ interface GunBarrelInteriorTunnelProps {
 }
 
 /**
- * High-detail hollow optical-glass & silver-chrome (#E0E5EC) rifled barrel bore
- * with 60Hz Cyan (#00F0FF) breech energy charging for the interior POV (f0..f25).
- * Unmounts completely by f26 so f26..f44 renders solely the unmodified DigitalTriggerGun3D.
+ * High-contrast cyberpunk abyssal barrel bore (#000000 / #0B0D11) with:
+ * - 8 chamfered dark titanium (#1A1D24) helical rifling fins
+ * - 8 hairline Neon Cyan (#00F0FF) laser rails pulsing inward toward the breech
+ * - Compact compressed HDR Cyan plasma nucleus framed by a dark contrast moat
+ * - CNC-machined titanium aperture iris rims with radial detent lugs
+ * Unmounts completely by f25 so f25..f44 renders solely the unmodified DigitalTriggerGun3D.
  */
 const GunBarrelInteriorTunnel: React.FC<GunBarrelInteriorTunnelProps> = ({
   frame,
   tunnelOpacity,
   chargePulse,
 }) => {
-  const riflingGeometries = useMemo(() => {
+  const { finGeometries, laserRailGeometries } = useMemo(() => {
     const numGrooves = 8;
     const xStart = 0.08;
     const xEnd = 1.84;
-    const radius = 0.19;
+    const wallRadius = 0.212;
+    const finHeight = 0.024;
     const totalTwist = Math.PI; // 180° helical rifling twist
-    const segments = 32;
 
-    return Array.from({ length: numGrooves }, (_, g) => {
+    const fins: THREE.BufferGeometry[] = [];
+    const rails: THREE.BufferGeometry[] = [];
+
+    for (let g = 0; g < numGrooves; g++) {
       const baseAngle = (g / numGrooves) * Math.PI * 2;
-      const pts: THREE.Vector3[] = [];
-      for (let s = 0; s <= segments; s++) {
-        const u = s / segments;
+      fins.push(
+        buildChamferedRiflingFinGeometry(
+          baseAngle,
+          xStart,
+          xEnd,
+          wallRadius,
+          finHeight,
+          0.02,
+          0.0075,
+          totalTwist,
+          44,
+        ),
+      );
+
+      // Recessed hairline Neon Cyan laser rail running along the spine of each titanium fin
+      const railPts: THREE.Vector3[] = [];
+      const railRadius = wallRadius - finHeight - 0.0018;
+      const railSegs = 36;
+      for (let s = 0; s <= railSegs; s++) {
+        const u = s / railSegs;
         const x = xStart + u * (xEnd - xStart);
         const angle = baseAngle + u * totalTwist;
-        pts.push(
+        railPts.push(
           new THREE.Vector3(
             x,
-            MUZZLE_LOCAL_Y + Math.sin(angle) * radius,
-            Math.cos(angle) * radius,
+            MUZZLE_LOCAL_Y + Math.sin(angle) * railRadius,
+            Math.cos(angle) * railRadius,
           ),
         );
       }
-      const curve = new THREE.CatmullRomCurve3(pts);
-      return new THREE.TubeGeometry(curve, 48, 0.012, 8, false);
-    });
+      const curve = new THREE.CatmullRomCurve3(railPts);
+      rails.push(new THREE.TubeGeometry(curve, 56, 0.0032, 6, false));
+    }
+
+    return { finGeometries: fins, laserRailGeometries: rails };
   }, []);
+
+  const laserRailMat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        uniforms: {
+          uTime: { value: 0 },
+          uOpacity: { value: 1 },
+          uCharge: { value: 1 },
+        },
+        vertexShader: LASER_RAIL_VERTEX_SHADER,
+        fragmentShader: LASER_RAIL_FRAGMENT_SHADER,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      }),
+    [],
+  );
+
+  useEffect(() => {
+    laserRailMat.uniforms.uTime.value = frame / 30;
+    laserRailMat.uniforms.uOpacity.value = tunnelOpacity;
+    laserRailMat.uniforms.uCharge.value = chargePulse;
+  }, [laserRailMat, frame, tunnelOpacity, chargePulse]);
 
   useEffect(() => {
     return () => {
-      riflingGeometries.forEach((g) => g.dispose());
+      finGeometries.forEach((g) => g.dispose());
+      laserRailGeometries.forEach((g) => g.dispose());
+      laserRailMat.dispose();
     };
-  }, [riflingGeometries]);
+  }, [finGeometries, laserRailGeometries, laserRailMat]);
+
+  const cncIrisLugs = useMemo(
+    () =>
+      Array.from({ length: 12 }, (_, i) => {
+        const a = (i / 12) * Math.PI * 2;
+        return {
+          angle: a,
+          y: MUZZLE_LOCAL_Y + Math.sin(a) * 0.194,
+          z: Math.cos(a) * 0.194,
+        };
+      }),
+    [],
+  );
 
   if (tunnelOpacity <= 0.005) return null;
 
-  const apertureXPositions = [0.32, 0.68, 1.04, 1.4, 1.76];
-  const plasmaRingPositions = [0.18, 0.36, 0.56];
+  const apertureXPositions = [0.34, 0.72, 1.1, 1.48, 1.78];
+  const plasmaRingPositions = [0.16, 0.34, 0.54];
 
   return (
     <group name="GunBarrelInteriorTunnel">
-      {/* Optical glass inner bore sleeve reflecting Cyan breech light */}
+      {/* Deep Abyssal (#05070A) inner bore wall — immune to external rim-light washout */}
       <mesh position={[0.96, MUZZLE_LOCAL_Y, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.215, 0.215, 1.84, 32, 1, true]} />
-        <meshPhysicalMaterial
-          color="#0a1622"
-          metalness={0.25}
-          roughness={0.06}
-          clearcoat={1.0}
-          clearcoatRoughness={0.03}
-          envMapIntensity={1.8}
+        <cylinderGeometry args={[0.215, 0.215, 1.84, 36, 1, true]} />
+        <meshBasicMaterial
+          color="#05070A"
           side={THREE.BackSide}
           transparent
-          opacity={tunnelOpacity * 0.94}
+          opacity={tunnelOpacity}
         />
       </mesh>
 
-      {/* Outer translucent glass barrel rim */}
-      <mesh position={[0.96, MUZZLE_LOCAL_Y, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.235, 0.235, 1.84, 24, 1, true]} />
-        <meshPhysicalMaterial
-          color="#c8f4ff"
-          metalness={0.1}
-          roughness={0.08}
-          clearcoat={1.0}
-          side={THREE.DoubleSide}
-          transparent
-          opacity={tunnelOpacity * 0.22}
-          blending={THREE.AdditiveBlending}
-          depthWrite={false}
-        />
-      </mesh>
-
-      {/* 8 Helical Silver-Chrome (#E0E5EC) Rifling Grooves */}
-      {riflingGeometries.map((geo, idx) => (
-        <mesh key={idx} geometry={geo}>
+      {/* 8 Chamfered Dark Titanium (#1A1D24) Mechanical Rifling Fins */}
+      {finGeometries.map((geo, idx) => (
+        <mesh key={`fin-${idx}`} geometry={geo}>
           <meshPhysicalMaterial
-            color="#E0E5EC"
-            metalness={0.95}
-            roughness={0.14}
+            color="#1A1D24"
+            metalness={0.96}
+            roughness={0.12}
             clearcoat={1.0}
-            clearcoatRoughness={0.06}
-            envMapIntensity={2.2}
+            clearcoatRoughness={0.04}
+            envMapIntensity={1.15}
+            side={THREE.DoubleSide}
             transparent
             opacity={tunnelOpacity}
           />
         </mesh>
       ))}
 
-      {/* Precision Silver-Chrome Bore Aperture Rings */}
+      {/* 8 Hairline Neon Cyan (#00F0FF) Laser Rails pulsing inward toward the core */}
+      {laserRailGeometries.map((geo, idx) => (
+        <mesh key={`rail-${idx}`} geometry={geo} material={laserRailMat} />
+      ))}
+
+      {/* Dark CNC-Machined Titanium Aperture Baffle Rings */}
       {apertureXPositions.map((ax, idx) => (
         <mesh
-          key={idx}
+          key={`baffle-${idx}`}
           position={[ax, MUZZLE_LOCAL_Y, 0]}
           rotation={[0, Math.PI / 2, 0]}
         >
-          <torusGeometry args={[0.198, 0.01, 12, 32]} />
+          <torusGeometry args={[0.204, 0.0085, 10, 36]} />
           <meshPhysicalMaterial
-            color="#E0E5EC"
-            metalness={0.94}
-            roughness={0.16}
+            color="#161A22"
+            metalness={0.96}
+            roughness={0.14}
             clearcoat={1.0}
+            clearcoatRoughness={0.06}
+            envMapIntensity={1.0}
             transparent
             opacity={tunnelOpacity}
           />
         </mesh>
       ))}
 
-      {/* Optical Glass Muzzle Lens Ring */}
+      {/* CNC Mechanical Aperture Iris Detent Lugs (x = 1.48 & 1.78) */}
+      {[1.48, 1.78].map((irisX, ringIdx) => (
+        <group key={`iris-${ringIdx}`} position={[irisX, 0, 0]}>
+          {cncIrisLugs.map((lug, idx) => (
+            <mesh
+              key={idx}
+              position={[0, lug.y, lug.z]}
+              rotation={[lug.angle, 0, 0]}
+            >
+              <boxGeometry args={[0.022, 0.016, 0.026]} />
+              <meshPhysicalMaterial
+                color="#202632"
+                metalness={0.96}
+                roughness={0.12}
+                clearcoat={1.0}
+                envMapIntensity={1.25}
+                transparent
+                opacity={tunnelOpacity}
+              />
+            </mesh>
+          ))}
+        </group>
+      ))}
+
+      {/* Subtle Razor-Thin Neon Cyan Muzzle Iris Accent */}
       <mesh
         position={[MUZZLE_LOCAL_X - 0.03, MUZZLE_LOCAL_Y, 0]}
         rotation={[0, Math.PI / 2, 0]}
       >
-        <ringGeometry args={[0.168, 0.212, 36]} />
+        <ringGeometry args={[0.194, 0.202, 40]} />
         <meshBasicMaterial
           color="#00F0FF"
           side={THREE.DoubleSide}
           transparent
-          opacity={tunnelOpacity * (0.28 + chargePulse * 0.35)}
+          opacity={tunnelOpacity * (0.25 + chargePulse * 0.25)}
           blending={THREE.AdditiveBlending}
           depthWrite={false}
         />
       </mesh>
 
-      {/* Breech Backplate (Dark gunmetal sealing the rear of the bore) */}
+      {/* Pure Void-Black (#000000) Abyssal Breech Backplate for Maximum HDR Contrast */}
       <mesh position={[0.04, MUZZLE_LOCAL_Y, 0]} rotation={[0, Math.PI / 2, 0]}>
         <circleGeometry args={[0.22, 32]} />
-        <meshStandardMaterial
-          color="#070a10"
-          metalness={0.9}
-          roughness={0.25}
+        <meshBasicMaterial
+          color="#000000"
           side={THREE.DoubleSide}
           transparent
           opacity={tunnelOpacity}
         />
       </mesh>
 
-      {/* 60Hz Cyan (#00F0FF) Breech Energy Charging Core */}
-      <group position={[0.11, MUZZLE_LOCAL_Y, 0]} name="BreechEnergyCore">
-        {/* Hot white-cyan core sphere */}
-        <mesh scale={[0.6, 1, 1]}>
-          <sphereGeometry args={[0.065 + chargePulse * 0.035, 20, 20]} />
+      {/* Compact Compressed Cyan (#00F0FF) Plasma Nucleus in Deep Abyss */}
+      <group position={[0.1, MUZZLE_LOCAL_Y, 0]} name="BreechEnergyCore">
+        {/* Obsidian containment collar creating a pitch-black contrast moat around the nucleus */}
+        <mesh position={[0.01, 0, 0]} rotation={[0, Math.PI / 2, 0]}>
+          <torusGeometry args={[0.088, 0.022, 12, 32]} />
+          <meshStandardMaterial
+            color="#05070A"
+            metalness={0.95}
+            roughness={0.22}
+            envMapIntensity={0.2}
+            transparent
+            opacity={tunnelOpacity}
+          />
+        </mesh>
+
+        {/* Pinpoint white-hot plasma singularity */}
+        <mesh scale={[0.5, 1, 1]}>
+          <sphereGeometry args={[0.012 + chargePulse * 0.004, 20, 20]} />
           <meshBasicMaterial
             color="#FFFFFF"
+            toneMapped={false}
             transparent
-            opacity={Math.min(1, tunnelOpacity * (0.55 + chargePulse * 0.45))}
+            opacity={tunnelOpacity}
             blending={THREE.AdditiveBlending}
             depthWrite={false}
           />
         </mesh>
 
-        {/* Outer Cyan plasma bloom */}
-        <mesh scale={[0.85, 1.35, 1.35]}>
-          <sphereGeometry args={[0.11 + chargePulse * 0.045, 20, 20]} />
+        {/* Compact compressed Cyan plasma nucleus (radius < 50% of previous) */}
+        <mesh scale={[0.7, 1, 1]}>
+          <sphereGeometry args={[0.024 + chargePulse * 0.007, 24, 24]} />
+          <meshStandardMaterial
+            color="#00F0FF"
+            emissive="#00F0FF"
+            emissiveIntensity={3.5 + chargePulse * 1.2}
+            toneMapped={false}
+            transparent
+            opacity={Math.min(1, tunnelOpacity * 0.95)}
+            depthWrite={false}
+          />
+        </mesh>
+
+        {/* Tight HDR Cyan corona ring */}
+        <mesh position={[0.015, 0, 0]} rotation={[0, Math.PI / 2, 0]}>
+          <ringGeometry args={[0.028, 0.044 + chargePulse * 0.008, 32]} />
           <meshBasicMaterial
             color="#00F0FF"
+            side={THREE.DoubleSide}
             transparent
-            opacity={Math.min(0.95, tunnelOpacity * (0.4 + chargePulse * 0.55))}
+            opacity={Math.min(0.85, tunnelOpacity * (0.45 + chargePulse * 0.35))}
             blending={THREE.AdditiveBlending}
             depthWrite={false}
           />
         </mesh>
 
-        {/* Expanding Cyan charge rings pulsing along the bore */}
+        {/* Razor-thin Cyan energy rings contracting inward into the breech core */}
         {plasmaRingPositions.map((rx, idx) => {
-          const wave = ((frame * 0.09 + idx * 0.33) % 1.0);
-          const ringX = rx + wave * 0.45;
-          const ringScale = 0.55 + wave * 0.65;
-          const ringAlpha = (1 - wave) * chargePulse * tunnelOpacity * 0.85;
+          const wave = 1.0 - ((frame * 0.085 + idx * 0.33) % 1.0);
+          const ringX = rx * wave + 0.04;
+          const ringScale = 0.28 + wave * 0.65;
+          const ringAlpha = Math.sin(wave * Math.PI) * chargePulse * tunnelOpacity * 0.65;
           return (
             <mesh
               key={idx}
@@ -390,7 +605,7 @@ const GunBarrelInteriorTunnel: React.FC<GunBarrelInteriorTunnelProps> = ({
               rotation={[0, Math.PI / 2, 0]}
               scale={[ringScale, ringScale, 1]}
             >
-              <ringGeometry args={[0.09, 0.135, 24]} />
+              <ringGeometry args={[0.145, 0.151, 32]} />
               <meshBasicMaterial
                 color="#00F0FF"
                 side={THREE.DoubleSide}
@@ -404,27 +619,20 @@ const GunBarrelInteriorTunnel: React.FC<GunBarrelInteriorTunnelProps> = ({
         })}
       </group>
 
-      {/* Interior Dynamic Lights illuminating silver-chrome rifling & glass walls */}
+      {/* Calibrated Low-Spill HDR Interior Lights (no washout, crisp specular glints only) */}
       <pointLight
-        position={[0.24, MUZZLE_LOCAL_Y, 0]}
+        position={[0.2, MUZZLE_LOCAL_Y, 0]}
         color="#00F0FF"
-        intensity={10.5 * chargePulse * tunnelOpacity}
-        distance={3.5}
-        decay={2}
+        intensity={1.65 * chargePulse * tunnelOpacity}
+        distance={1.5}
+        decay={2.2}
       />
       <pointLight
-        position={[0.92, MUZZLE_LOCAL_Y + 0.04, 0.02]}
-        color="#00F0FF"
-        intensity={4.2 * chargePulse * tunnelOpacity}
-        distance={2.8}
-        decay={2}
-      />
-      <pointLight
-        position={[1.45, MUZZLE_LOCAL_Y - 0.03, -0.02]}
-        color="#E0E5EC"
-        intensity={3.0 * tunnelOpacity}
-        distance={2.4}
-        decay={2}
+        position={[1.55, MUZZLE_LOCAL_Y + 0.05, 0.04]}
+        color="#8BA4B8"
+        intensity={0.55 * tunnelOpacity}
+        distance={1.6}
+        decay={2.0}
       />
     </group>
   );
