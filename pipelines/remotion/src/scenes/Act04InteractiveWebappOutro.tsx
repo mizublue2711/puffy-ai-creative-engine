@@ -12,6 +12,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { BlackRockStage } from "../components/props-3d/BlackRockStage";
 import { DigitalMagnifier3D } from "../components/props-3d/DigitalMagnifier3D";
 import { MacBookPro3DStage } from "../components/props-3d/MacBookPro3DStage";
 import {
@@ -33,6 +34,12 @@ const SCREEN_HEIGHT = 2.14;
 const SCREEN_Z_CENTER = 1.24 + 0.016;
 const SCREEN_TILT_X = (-25 * Math.PI) / 180; // Parallel to the 115-deg open display
 
+// BlackRockStage spatial grounding SSOT: plateau at y = +0.35, rubber feet bottom at -0.012
+const LAPTOP_POS_Y = 0.362;
+const LAPTOP_ROT_Y = -0.18;
+const COS_LAPTOP_Y = Math.cos(LAPTOP_ROT_Y);
+const SIN_LAPTOP_Y = Math.sin(LAPTOP_ROT_Y);
+
 // Safari Browser Chrome Bar logical dimensions (mapped cleanly onto MacBook 16:10 top strip)
 const BROWSER_BAR_WIDTH = 960;
 const BROWSER_BAR_HEIGHT = 34;
@@ -46,37 +53,43 @@ interface Act04CameraState {
 }
 
 /**
- * Deterministic 3-Phase Camera Choreography (390 frames @ 30fps, 13.0s):
- * Calibrated to MacBookPro3DStage's actual 115° open screen center [0, 1.22, -1.77]
- * and lid top rim [0, 2.33, -2.29] so the screen is NEVER clipped at the top edge:
- * - Phase 1 (Frames 0..60): Smooth dolly-out from tight flat close-up to full Space Gray chassis centered.
- * - Phase 2 (Frames 60..190): Smooth dolly-in to screen filling ~75% frame height for cursor & magnifier showcase.
- * - Phase 3A (Frames 190..295): Artistic 3/4 orbit placing the laptop in the left ~52% with a clean right-half CTA Safe Zone.
- * - Phase 3B (Frames 295..390): 3.0s damped slow micro-drift (~1.2° inertial glide) sustaining visual life post-click.
+ * Deterministic 4-Phase Camera Choreography (390 frames @ 30fps, 13.0s):
+ * Calibrated for MacBookPro3DStage anchored flush on BlackRockStage (y = 0.362, rotY = -0.18):
+ * - Phase 1 (Frames 0..65): CLIFF_TO_SCREEN_SWOOP — Worm's-eye view along weathered basalt cliff (f0..15),
+ *   then spring-accelerated crane-up swoop (f15..65, damping: 22, stiffness: 120) to Hero 3D reveal.
+ * - Phase 2 (Frames 65..190): TACTILE_INSPECT_AND_DOCK — Level head-on dolly-in to ~75.4% screen height.
+ * - Phase 3 (Frames 190..295): OFF_AXIS_200PX_BEATS + 3/4 orbit placing pedestal & laptop in left ~55%.
+ * - Phase 4 (Frames 295..390): LOCKDOWN_AND_3S_DRIFT — 3.0s damped slow micro-drift (~1.2° glide).
  */
 function computeAct04CameraState(frame: number, fps: number): Act04CameraState {
-  // Phase 1 (f0..60): Dolly-out (spring-eased for organic studio slider feel)
-  const p1Spring = spring({
-    frame,
+  // Phase 1 (f0..65): Worm's-eye micro-glide (f0..15) -> Spring crane-up swoop (f15..65)
+  const p1PreGlide = interpolate(frame, [0, 15], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.quad),
+  });
+  const p1SwoopSpring = spring({
+    frame: Math.max(0, frame - 15),
     fps,
-    config: { damping: 24, stiffness: 55, mass: 1.2 },
-    durationInFrames: 60,
+    config: { damping: 22, stiffness: 120, mass: 1.1 },
+    durationInFrames: 50,
   });
-  const p1Smooth = interpolate(frame, [0, 60], [0, 1], {
+  const p1SwoopSmooth = interpolate(frame, [15, 65], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.cubic),
   });
-  const p1 = clamp(lerp(p1Smooth, p1Spring, 0.35), 0, 1);
+  const p1Swoop =
+    frame < 15 ? 0 : clamp(lerp(p1SwoopSmooth, p1SwoopSpring, 0.45), 0, 1);
 
-  // Phase 2 (f60..190): Dolly-in toward screen center (~75% frame height)
-  const p2 = interpolate(frame, [60, 190], [0, 1], {
+  // Phase 2 (f65..190): Head-on dolly-in to screen (~75.4% height)
+  const p2 = interpolate(frame, [65, 190], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.cubic),
   });
 
-  // Phase 3A (f190..295): Artistic 3/4 orbit & left-52% reframe for right-side CTA Safe Zone
+  // Phase 3 (f190..295): Artistic 3/4 orbit & left-55% reframe for right-side CTA Safe Zone
   const p3Spring = spring({
     frame: Math.max(0, frame - 190),
     fps,
@@ -90,48 +103,65 @@ function computeAct04CameraState(frame: number, fps: number): Act04CameraState {
   });
   const p3 = frame < 190 ? 0 : clamp(lerp(p3Smooth, p3Spring, 0.3), 0, 1);
 
-  // Phase 3B (f295..390): 3.0s damped slow micro-drift (~1.2° inertial pull-back)
+  // Phase 4 (f295..390): 3.0s damped slow micro-drift (~1.2° inertial glide)
   const p4Drift = interpolate(frame, [295, 390], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   });
 
-  // Keyframe 0 (f0): Tight flat close-up on screen
-  const k0Pos: [number, number, number] = [0, 1.78, 1.65];
-  const k0Look: [number, number, number] = [0, 1.22, -1.77];
+  // Keyframe 0A (f0): Worm's-eye view outside basalt cliff wall (r = 3.16)
+  const k0StartPos: [number, number, number] = [-1.15, 0.2, 2.95];
+  const k0StartLook: [number, number, number] = [0.1, 0.38, 0.0];
 
-  // Keyframe 1 (f60): Full Space Gray MacBook Pro centered cleanly
-  const k1Pos: [number, number, number] = [0, 2.05, 5.65];
-  const k1Look: [number, number, number] = [0, 1.02, -0.55];
+  // Keyframe 0B (f15): Subtle cliff-edge creep before crane-up burst
+  const k0CreepPos: [number, number, number] = [-1.08, 0.24, 3.1];
+  const k0CreepLook: [number, number, number] = [0.08, 0.44, -0.05];
 
-  // Keyframe 2 (f190): Dolly-in to screen (~75% frame height)
-  const k2Pos: [number, number, number] = [0, 1.8, 2.65];
-  const k2Look: [number, number, number] = [0, 1.22, -1.77];
+  // Keyframe 1 (f65): Full BlackRockStage + Space Gray MacBook Pro Hero 3D reveal
+  const k1Pos: [number, number, number] = [-0.55, 2.45, 7.1];
+  const k1Look: [number, number, number] = [0.1, 1.18, -0.35];
 
-  // Keyframe 3 (f295): 3/4 artistic orbit, laptop in left ~52%, clean right CTA Safe Zone
-  const k3Pos: [number, number, number] = [-2.05, 2.05, 6.75];
-  const k3Look: [number, number, number] = [1.55, 1.02, -0.55];
+  // Keyframe 2 (f190): Level head-on dolly-in to screen (~75.4% height)
+  const k2Pos: [number, number, number] = [-0.46, 2.16, 2.6];
+  const k2Look: [number, number, number] = [0.32, 1.58, -1.74];
 
-  // Keyframe 4 (f390): Damped 3s slow micro-drift (~1.2° subtle glide)
-  const k4Pos: [number, number, number] = [-2.22, 2.13, 7.05];
-  const k4Look: [number, number, number] = [1.58, 1.03, -0.55];
+  // Keyframe 3 (f295): 3/4 artistic orbit, pedestal + laptop in left ~55%, clean right CTA Safe Zone
+  const k3Pos: [number, number, number] = [-2.35, 2.55, 7.65];
+  const k3Look: [number, number, number] = [1.75, 1.18, -0.4];
 
-  // Piecewise smooth evaluation across all phases
+  // Keyframe 4 (f390): Damped 3s slow micro-drift (~1.2° glide)
+  const k4Pos: [number, number, number] = [-2.52, 2.62, 7.92];
+  const k4Look: [number, number, number] = [1.78, 1.2, -0.4];
+
   let pos: [number, number, number];
   let look: [number, number, number];
+  let fov = 34;
 
-  if (frame <= 60) {
+  if (frame < 15) {
     pos = [
-      lerp(k0Pos[0], k1Pos[0], p1),
-      lerp(k0Pos[1], k1Pos[1], p1),
-      lerp(k0Pos[2], k1Pos[2], p1),
+      lerp(k0StartPos[0], k0CreepPos[0], p1PreGlide),
+      lerp(k0StartPos[1], k0CreepPos[1], p1PreGlide),
+      lerp(k0StartPos[2], k0CreepPos[2], p1PreGlide),
     ];
     look = [
-      lerp(k0Look[0], k1Look[0], p1),
-      lerp(k0Look[1], k1Look[1], p1),
-      lerp(k0Look[2], k1Look[2], p1),
+      lerp(k0StartLook[0], k0CreepLook[0], p1PreGlide),
+      lerp(k0StartLook[1], k0CreepLook[1], p1PreGlide),
+      lerp(k0StartLook[2], k0CreepLook[2], p1PreGlide),
     ];
+    fov = 42;
+  } else if (frame <= 65) {
+    pos = [
+      lerp(k0CreepPos[0], k1Pos[0], p1Swoop),
+      lerp(k0CreepPos[1], k1Pos[1], p1Swoop),
+      lerp(k0CreepPos[2], k1Pos[2], p1Swoop),
+    ];
+    look = [
+      lerp(k0CreepLook[0], k1Look[0], p1Swoop),
+      lerp(k0CreepLook[1], k1Look[1], p1Swoop),
+      lerp(k0CreepLook[2], k1Look[2], p1Swoop),
+    ];
+    fov = lerp(42, 34, p1Swoop);
   } else if (frame <= 190) {
     pos = [
       lerp(k1Pos[0], k2Pos[0], p2),
@@ -170,7 +200,7 @@ function computeAct04CameraState(frame: number, fps: number): Act04CameraState {
   return {
     position: pos,
     lookAt: look,
-    fov: 34,
+    fov,
   };
 }
 
@@ -338,21 +368,30 @@ function sampleSpringTrackedCursor(frame: number): {
 }
 
 /**
- * Projects a screen texture UV (u, v) + outward normal hover distance onto the
- * 3D world position on MacBookPro3DStage's 115° open Retina display.
+ * Projects a screen texture UV (u, v) + outward normal hover distance onto
+ * MacBookPro3DStage's 115° open Retina display (local or world space).
  */
 function projectScreenUvToWorld(
   u: number,
   v: number,
   hoverNormalDist: number,
+  applyLaptopTransform = true,
 ): [number, number, number] {
   const localX = (u - 0.5) * SCREEN_WIDTH;
   const localY = -0.003 - hoverNormalDist;
   const localZ = SCREEN_Z_CENTER + (v - 0.5) * SCREEN_HEIGHT;
 
-  const worldX = localX;
-  const worldY = HINGE_Y + (localY * COS_LID - localZ * SIN_LID);
-  const worldZ = HINGE_Z + (localY * SIN_LID + localZ * COS_LID);
+  const macX = localX;
+  const macY = HINGE_Y + (localY * COS_LID - localZ * SIN_LID);
+  const macZ = HINGE_Z + (localY * SIN_LID + localZ * COS_LID);
+
+  if (!applyLaptopTransform) {
+    return [macX, macY, macZ];
+  }
+
+  const worldX = macX * COS_LAPTOP_Y + macZ * SIN_LAPTOP_Y;
+  const worldY = macY + LAPTOP_POS_Y;
+  const worldZ = -macX * SIN_LAPTOP_Y + macZ * COS_LAPTOP_Y;
 
   return [worldX, worldY, worldZ];
 }
@@ -440,23 +479,23 @@ const SafariBrowserChromeBar: React.FC<SafariBrowserChromeBarProps> = ({
     ]);
   }, [cameraState]);
 
-  // Slide-down entrance at frames 20..60 (Y: -20px -> 0px, opacity: 0 -> 1)
+  // Slide-down entrance at frames 32..65 as camera crests the basalt cliff
   const revealSpring = spring({
-    frame: Math.max(0, frame - 20),
+    frame: Math.max(0, frame - 32),
     fps,
-    config: { damping: 20, stiffness: 90, mass: 0.9 },
-    durationInFrames: 40,
+    config: { damping: 20, stiffness: 95, mass: 0.9 },
+    durationInFrames: 33,
   });
-  const revealLinear = interpolate(frame, [20, 60], [0, 1], {
+  const revealLinear = interpolate(frame, [32, 65], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   });
   const revealProgress =
-    frame < 20 ? 0 : clamp(lerp(revealLinear, revealSpring, 0.4), 0, 1);
+    frame < 32 ? 0 : clamp(lerp(revealLinear, revealSpring, 0.4), 0, 1);
 
   const slideY = interpolate(revealProgress, [0, 1], [-20, 0]);
-  const barOpacity = interpolate(frame, [20, 48], [0, 1], {
+  const barOpacity = interpolate(frame, [32, 54], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.quad),
@@ -1606,6 +1645,13 @@ const DigitalStageEnvironment: React.FC<DigitalStageEnvironmentProps> = ({
         color="#00F0FF"
         intensity={1.35}
       />
+
+      {/* Low Grazing Basalt Facet Kicker highlighting weathered rock edges during cliff swoop */}
+      <directionalLight
+        position={[4.5, 0.55, 3.8]}
+        color="#b8dcff"
+        intensity={1.15}
+      />
     </group>
   );
 };
@@ -1637,18 +1683,25 @@ export const Act04InteractiveWebappOutro: React.FC = () => {
 
   // Tactile click depth: presses closer to screen glass (+0.02m) during click hold, floats +0.13m when gliding
   const hoverNormalDist = lerp(0.13, 0.02, tracked.clickDepth);
-  const magPosition = projectScreenUvToWorld(
+  const magLocalPosition = projectScreenUvToWorld(
     tracked.u,
     tracked.v,
     hoverNormalDist,
+    false,
   );
 
-  // Subtle entrance fade-in on lens scale (f0..18)
-  const magScale = interpolate(frame, [0, 18], [0.88, 1.0], {
+  // DigitalMagnifier3D: reveals after cliff swoop (f55..75), inspects 70mm dent (f90..155), fades out on Milan dock click (f162..178)
+  const magEnterScale = interpolate(frame, [55, 75], [0.0, 1.0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   });
+  const magExitScale = interpolate(frame, [162, 178], [1.0, 0.0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.in(Easing.cubic),
+  });
+  const magScale = frame < 162 ? magEnterScale : magExitScale;
 
   return (
     <AbsoluteFill
@@ -1678,8 +1731,8 @@ export const Act04InteractiveWebappOutro: React.FC = () => {
             toneMappingExposure: STUDIO_CANVAS_CONFIG.gl.toneMappingExposure,
           }}
           camera={{
-            position: [0, 1.78, 1.65],
-            fov: 34,
+            position: [-1.15, 0.2, 2.95],
+            fov: 42,
             near: 0.1,
             far: 100,
           }}
@@ -1705,33 +1758,48 @@ export const Act04InteractiveWebappOutro: React.FC = () => {
 
           <DigitalStageEnvironment frame={frame} />
 
-          <MacBookPro3DStage
-            progress={1.0}
-            floating={false}
-            screenTexture={screenTexture}
-            finish="space-gray"
-            bezelColor="#050507"
-            screenEmissive={0.45}
-            openAngleDeg={115}
+          {/* Basalt Monolith Pedestal planted solidly on Dark Mirror Floor */}
+          <BlackRockStage
             position={[0, 0, 0]}
-            rotation={[0, 0, 0]}
-            scale={1}
+            rockColor="#101216"
+            roughness={0.88}
+            plateauRadius={2.15}
+            emissiveFissures={false}
+            floating={false}
           />
 
-          <DigitalMagnifier3D
-            progress={timelineProgress}
-            zoomFactor={4.5}
-            lensRadius={0.48}
-            lensCenter={[liveCursor.u, liveCursor.v]}
-            targetTexture={screenTexture}
-            accentColor="#00F0FF"
-            reticleOpacity={0.55}
-            floating={false}
-            fovDeg={18.4}
-            position={magPosition}
-            rotation={[SCREEN_TILT_X, 0, 0]}
-            scale={magScale}
-          />
+          {/* MacBook Pro + Transform-Synced Magnifier seated flush on plateau (y = 0.362, rotY = -0.18) */}
+          <group position={[0, LAPTOP_POS_Y, 0]} rotation={[0, LAPTOP_ROT_Y, 0]}>
+            <MacBookPro3DStage
+              progress={1.0}
+              floating={false}
+              screenTexture={screenTexture}
+              finish="space-gray"
+              bezelColor="#050507"
+              screenEmissive={0.45}
+              openAngleDeg={115}
+              position={[0, 0, 0]}
+              rotation={[0, 0, 0]}
+              scale={1}
+            />
+
+            {magScale > 0.01 && (
+              <DigitalMagnifier3D
+                progress={timelineProgress}
+                zoomFactor={4.5}
+                lensRadius={0.48}
+                lensCenter={[liveCursor.u, liveCursor.v]}
+                targetTexture={screenTexture}
+                accentColor="#00F0FF"
+                reticleOpacity={0.55}
+                floating={false}
+                fovDeg={18.4}
+                position={magLocalPosition}
+                rotation={[SCREEN_TILT_X, 0, 0]}
+                scale={magScale}
+              />
+            )}
+          </group>
         </Canvas>
 
         {/* 3D-Tracked VisionOS Safari Browser Chrome Bar (Slides in f20..60) */}

@@ -1332,6 +1332,8 @@
 │   │   │   │   │   ├── UltramockCameraController.tsx
 │   │   │   │   │   └── WebsiteShowcase.tsx
 │   │   │   │   ├── props-3d/
+│   │   │   │   │   ├── BlackRockStage.meta.json
+│   │   │   │   │   ├── BlackRockStage.tsx
 │   │   │   │   │   ├── DigitalMagnifier3D.meta.json
 │   │   │   │   │   ├── DigitalMagnifier3D.tsx
 │   │   │   │   │   ├── DigitalTriggerGun3D.meta.json
@@ -1376,6 +1378,8 @@
 │   │       ├── capital/
 │   │       │   └── 3d/
 │   │       └── props-3d/
+│   │           ├── BlackRockStage.meta.json
+│   │           ├── BlackRockStage.tsx
 │   │           ├── DigitalTriggerGun3D.meta.json
 │   │           └── DigitalTriggerGun3D.tsx
 │   └── .capital-lock.json
