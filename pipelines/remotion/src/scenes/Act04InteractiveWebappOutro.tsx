@@ -672,6 +672,400 @@ function useRemotionVideoTexture(
   return texture;
 }
 
+interface StaggeredRevealStyle {
+  opacity: number;
+  translateY: number;
+  blurPx: number;
+}
+
+/**
+ * Deterministic staggered slide-up + blur-fade entrance helper for Phase 3 typography.
+ */
+function computeStaggeredReveal(
+  frame: number,
+  fps: number,
+  startFrame: number,
+  durationFrames: number,
+): StaggeredRevealStyle {
+  if (frame < startFrame) {
+    return { opacity: 0, translateY: 22, blurPx: 8 };
+  }
+  const spr = spring({
+    frame: frame - startFrame,
+    fps,
+    config: { damping: 22, stiffness: 95, mass: 0.9 },
+    durationInFrames: durationFrames,
+  });
+  const lin = interpolate(
+    frame,
+    [startFrame, startFrame + durationFrames],
+    [0, 1],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.out(Easing.cubic),
+    },
+  );
+  const t = clamp(lerp(lin, spr, 0.45), 0, 1);
+
+  return {
+    opacity: interpolate(t, [0, 0.75], [0, 1], { extrapolateRight: "clamp" }),
+    translateY: interpolate(t, [0, 1], [22, 0]),
+    blurPx: interpolate(t, [0, 0.85], [8, 0], { extrapolateRight: "clamp" }),
+  };
+}
+
+interface CommercialLockdownOverlayProps {
+  frame: number;
+  fps: number;
+}
+
+/**
+ * Phase 3 (Frames 190..300) Commercial Lockdown Overlay:
+ * - Anchored in the right-half Safe Zone (left: 54%, top: 22%, width: 42%).
+ * - Staggered Kinetic Typography Manifesto (f205..260).
+ * - VisionOS Frosted-Glass CTA Button with breathing glow (f250..300) & click + bloom flash (f280..290).
+ * - Technical Footnote & Puffy Cloudlet Outro brand lockup (f248..275).
+ */
+const CommercialLockdownOverlay: React.FC<CommercialLockdownOverlayProps> = ({
+  frame,
+  fps,
+}) => {
+  if (frame < 200) {
+    return null;
+  }
+
+  // Step 1: Staggered Kinetic Typography (f205..260)
+  const eyebrowReveal = computeStaggeredReveal(frame, fps, 205, 20);
+  const line1Reveal = computeStaggeredReveal(frame, fps, 214, 24);
+  const line2Reveal = computeStaggeredReveal(frame, fps, 224, 24);
+  const subheadReveal = computeStaggeredReveal(frame, fps, 234, 26);
+
+  // Step 2: VisionOS CTA Button (f235..250 entrance, f250..300 breathing glow, f280..290 click + bloom)
+  const ctaEntranceSpring = spring({
+    frame: Math.max(0, frame - 235),
+    fps,
+    config: { damping: 18, stiffness: 110, mass: 0.85 },
+    durationInFrames: 18,
+  });
+  const ctaEntranceLinear = interpolate(frame, [235, 250], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
+  const ctaIn =
+    frame < 235
+      ? 0
+      : clamp(lerp(ctaEntranceLinear, ctaEntranceSpring, 0.45), 0, 1);
+
+  const ctaOpacity = interpolate(ctaIn, [0, 0.7], [0, 1], {
+    extrapolateRight: "clamp",
+  });
+  const ctaSlideY = interpolate(ctaIn, [0, 1], [18, 0]);
+  const baseCtaScale = interpolate(ctaIn, [0, 1], [0.9, 1.0]);
+
+  // Breathing glow (f250..300)
+  const breathFactor =
+    frame >= 250 ? 0.5 + 0.5 * Math.sin((frame - 250) * 0.22) : 0;
+  const borderAlpha = lerp(0.55, 0.9, breathFactor);
+  const cyanGlowRadius = lerp(20, 34, breathFactor);
+  const cyanGlowAlpha = lerp(0.25, 0.52, breathFactor);
+
+  // Click interaction at f280..290 (scale 1.0 -> 0.96 -> 1.0)
+  const clickDipDown = interpolate(frame, [280, 284], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.quad),
+  });
+  const clickRelease = interpolate(frame, [284, 290], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.back(1.4)),
+  });
+  const clickScaleFactor =
+    frame < 280
+      ? 1
+      : frame <= 284
+        ? lerp(1.0, 0.96, clickDipDown)
+        : lerp(0.96, 1.0, clickRelease);
+
+  const finalCtaScale = baseCtaScale * clickScaleFactor;
+
+  // Bloom Flash pulse radiating outward at f280..294
+  const bloomT = interpolate(frame, [280, 294], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
+  const bloomActive = frame >= 280 && frame <= 294;
+  const bloomScale = lerp(1.0, 1.28, bloomT);
+  const bloomOpacity = bloomActive
+    ? interpolate(bloomT, [0, 0.18, 1], [0, 0.9, 0])
+    : 0;
+  const surfaceFlashOpacity = bloomActive
+    ? interpolate(bloomT, [0, 0.22, 0.7, 1], [0, 0.35, 0.08, 0])
+    : 0;
+
+  // Step 3: Technical Footnote & Puffy Cloudlet Outro Lockdown (f248..275)
+  const footnoteReveal = computeStaggeredReveal(frame, fps, 248, 18);
+  const brandLockupReveal = computeStaggeredReveal(frame, fps, 256, 19);
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: "54%",
+        top: "22%",
+        width: "42%",
+        zIndex: 60,
+        pointerEvents: "none",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-start",
+      }}
+    >
+      {/* Eyebrow Tag */}
+      <div
+        style={{
+          fontFamily:
+            "'SF Mono', ui-monospace, Menlo, Consolas, monospace",
+          fontSize: 13,
+          fontWeight: 600,
+          letterSpacing: "0.14em",
+          color: "#00F0FF",
+          marginBottom: 14,
+          opacity: eyebrowReveal.opacity,
+          transform: `translateY(${eyebrowReveal.translateY}px)`,
+          filter:
+            eyebrowReveal.blurPx > 0.1
+              ? `blur(${eyebrowReveal.blurPx}px)`
+              : "none",
+        }}
+      >
+        [ REAL-TIME GPU ENGINE // 60 FPS ]
+      </div>
+
+      {/* 2-Line Display Headline */}
+      <h2
+        style={{
+          margin: 0,
+          fontFamily:
+            "'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          fontSize: 44,
+          fontWeight: 800,
+          lineHeight: 1.05,
+          letterSpacing: "-0.02em",
+          color: "#FFFFFF",
+          textShadow: "0 4px 20px rgba(0,0,0,0.6)",
+        }}
+      >
+        <span
+          style={{
+            display: "block",
+            opacity: line1Reveal.opacity,
+            transform: `translateY(${line1Reveal.translateY}px)`,
+            filter:
+              line1Reveal.blurPx > 0.1
+                ? `blur(${line1Reveal.blurPx}px)`
+                : "none",
+          }}
+        >
+          NOT A RENDER.
+        </span>
+        <span
+          style={{
+            display: "block",
+            opacity: line2Reveal.opacity,
+            transform: `translateY(${line2Reveal.translateY}px)`,
+            filter:
+              line2Reveal.blurPx > 0.1
+                ? `blur(${line2Reveal.blurPx}px)`
+                : "none",
+          }}
+        >
+          IT&apos;S A LIVE 3D SHOWROOM.
+        </span>
+      </h2>
+
+      {/* Subheadline */}
+      <p
+        style={{
+          margin: 0,
+          marginTop: 16,
+          maxWidth: 440,
+          fontFamily:
+            "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+          fontSize: 16,
+          fontWeight: 400,
+          lineHeight: 1.5,
+          color: "#94A3B8",
+          opacity: subheadReveal.opacity,
+          transform: `translateY(${subheadReveal.translateY}px)`,
+          filter:
+            subheadReveal.blurPx > 0.1
+              ? `blur(${subheadReveal.blurPx}px)`
+              : "none",
+        }}
+      >
+        Configure materials, test viscoelastic memory foam rebound, and explore
+        in 360° directly in your browser.
+      </p>
+
+      {/* VisionOS Frosted-Glass CTA Button + Bloom Flash Pulse */}
+      <div
+        style={{
+          position: "relative",
+          display: "inline-flex",
+          marginTop: 28,
+          opacity: ctaOpacity,
+          transform: `translateY(${ctaSlideY}px) scale(${finalCtaScale})`,
+          transformOrigin: "center center",
+        }}
+      >
+        {/* Expanding Bloom Flash Ring (f280..294) */}
+        {bloomOpacity > 0.005 && (
+          <div
+            style={{
+              position: "absolute",
+              inset: -2,
+              borderRadius: 9999,
+              border: "2px solid rgba(255, 255, 255, 0.85)",
+              boxShadow:
+                "0 0 36px rgba(255, 255, 255, 0.75), 0 0 56px rgba(0, 240, 255, 0.48)",
+              transform: `scale(${bloomScale})`,
+              opacity: bloomOpacity,
+              pointerEvents: "none",
+            }}
+          />
+        )}
+
+        <div
+          style={{
+            position: "relative",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 12,
+            padding: "16px 28px",
+            borderRadius: 9999,
+            background:
+              "linear-gradient(135deg, rgba(0, 128, 128, 0.85) 0%, rgba(6, 122, 87, 0.85) 100%)",
+            border: `1.5px solid rgba(0, 240, 255, ${borderAlpha.toFixed(3)})`,
+            boxShadow: `0 8px 32px rgba(0, 128, 128, 0.35), 0 0 ${cyanGlowRadius.toFixed(1)}px rgba(0, 240, 255, ${cyanGlowAlpha.toFixed(3)})`,
+            backdropFilter: "blur(16px)",
+            WebkitBackdropFilter: "blur(16px)",
+            overflow: "hidden",
+          }}
+        >
+          {/* Subtle click surface bloom flash */}
+          {surfaceFlashOpacity > 0.005 && (
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                background:
+                  "radial-gradient(circle at center, rgba(255,255,255,0.85) 0%, rgba(0,240,255,0.25) 60%, transparent 100%)",
+                opacity: surfaceFlashOpacity,
+                pointerEvents: "none",
+              }}
+            />
+          )}
+
+          <span
+            style={{
+              position: "relative",
+              fontFamily:
+                "'SF Mono', ui-monospace, Menlo, Consolas, monospace",
+              fontSize: 15,
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              color: "#FFFFFF",
+              whiteSpace: "nowrap",
+            }}
+          >
+            LAUNCH INTERACTIVE 3D WEBAPP
+          </span>
+
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 18 18"
+            fill="none"
+            style={{ position: "relative", flexShrink: 0 }}
+          >
+            <path
+              d="M5.25 12.75L12.75 5.25M12.75 5.25H6.75M12.75 5.25V11.25"
+              stroke="#00F0FF"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
+
+      {/* Technical Footnote */}
+      <div
+        style={{
+          marginTop: 18,
+          fontFamily:
+            "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+          fontSize: 12,
+          fontWeight: 400,
+          color: "rgba(148, 163, 184, 0.65)",
+          opacity: footnoteReveal.opacity,
+          transform: `translateY(${footnoteReveal.translateY}px)`,
+        }}
+      >
+        Zero plugins or downloads · Runs instantly on modern desktop &amp;
+        mobile browsers
+      </div>
+
+      {/* Puffy Cloudlet Outro Brand Lockdown */}
+      <div
+        style={{
+          marginTop: 24,
+          paddingTop: 16,
+          width: "100%",
+          maxWidth: 360,
+          borderTop: "1px solid rgba(255, 255, 255, 0.08)",
+          display: "flex",
+          alignItems: "center",
+          gap: 10,
+          opacity: brandLockupReveal.opacity,
+          transform: `translateY(${brandLockupReveal.translateY}px)`,
+        }}
+      >
+        <svg
+          width="24"
+          height="16"
+          viewBox="0 0 28 18"
+          fill="none"
+          style={{ flexShrink: 0 }}
+        >
+          <path
+            d="M7.5 16.5H21.2C24.2 16.5 26.5 14.3 26.5 11.4C26.5 8.8 24.6 6.7 22.1 6.3C21.3 3.2 18.5 1 15.1 1C11.3 1 8.2 3.8 7.8 7.5C7.6 7.5 7.4 7.5 7.2 7.5C4.1 7.5 1.5 9.6 1.5 12.1C1.5 14.6 4.2 16.5 7.5 16.5Z"
+            fill="rgba(0, 240, 255, 0.14)"
+            stroke="#00F0FF"
+            strokeWidth="1.4"
+          />
+        </svg>
+        <span
+          style={{
+            fontFamily:
+              "'SF Mono', ui-monospace, Menlo, Consolas, monospace",
+            fontSize: 11,
+            fontWeight: 600,
+            letterSpacing: "0.16em",
+            color: "rgba(224, 226, 236, 0.72)",
+          }}
+        >
+          PUFFY CLOUDLET™ · LIVE WEBGL SHOWROOM
+        </span>
+      </div>
+    </div>
+  );
+};
+
 export const Act04InteractiveWebappOutro: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
@@ -799,6 +1193,9 @@ export const Act04InteractiveWebappOutro: React.FC = () => {
           fps={fps}
           cameraState={cameraState}
         />
+
+        {/* Phase 3 (f190..300) Commercial Lockdown: Kinetic Typography + VisionOS CTA */}
+        <CommercialLockdownOverlay frame={frame} fps={fps} />
       </div>
     </AbsoluteFill>
   );
