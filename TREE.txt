@@ -987,10 +987,22 @@
 │   │   │   │   │   ├── checks/
 │   │   │   │   │   │   ├── 02a2f07a-0305-4dcf-8fdc-899f9d090479.json
 │   │   │   │   │   │   ├── 18b5495f-4cd7-4dd0-9125-0c3f836db10a.json
+│   │   │   │   │   │   ├── 2a3935cb-7fee-47c5-b8ef-8da3b8ee4c55.json
 │   │   │   │   │   │   ├── b21a02d4-1746-4e8a-82f3-765a196e162b.json
 │   │   │   │   │   │   ├── c5ff2d6f-cf29-4b1c-89a3-7b8c5c075fff.json
-│   │   │   │   │   │   └── f0c8cb60-973f-4505-acd3-0ff7b0793273.json
+│   │   │   │   │   │   ├── f0c8cb60-973f-4505-acd3-0ff7b0793273.json
+│   │   │   │   │   │   └── f7545170-ca2e-4988-8b25-b5e2f26ae539.json
 │   │   │   │   │   └── snapshots/
+│   │   │   │   │       ├── 08e1f83b-021e-4895-aae6-1d3894da5aad/
+│   │   │   │   │       │   ├── .capture-owner.json
+│   │   │   │   │       │   ├── contact-sheet.jpg
+│   │   │   │   │       │   ├── frame-00-at-0.2s.png
+│   │   │   │   │       │   ├── frame-01-at-0.6s.png
+│   │   │   │   │       │   ├── frame-02-at-1.17s.png
+│   │   │   │   │       │   ├── frame-03-at-1.3s.png
+│   │   │   │   │       │   ├── frame-04-at-3.6s.png
+│   │   │   │   │       │   ├── frame-05-at-3.9s.png
+│   │   │   │   │       │   └── frame-06-at-16.25s.png
 │   │   │   │   │       ├── 97fe506c-e985-4861-a27a-0e00b4162727/
 │   │   │   │   │       │   ├── .capture-owner.json
 │   │   │   │   │       │   ├── contact-sheet.jpg
@@ -1234,6 +1246,8 @@
 │   │   │   │   ├── v5_v3_fa4e9a56cc166b28_3468c11ef85684bd_jpeg_preview_scenes_scene_02_pipeline_flow.html_1920x1080_240x135_1796378072022_3.00.jpg
 │   │   │   │   └── v5_v3_fc181f09e694e3c2_22a82fb6b5ca4e84_jpeg_preview_scenes_scene_03_lux_anomaly.html_1920x1080_240x135_1796378124235_3.00.jpg
 │   │   │   ├── assets/
+│   │   │   │   ├── act1/
+│   │   │   │   │   └── digital_trigger_gun_shot.mp4
 │   │   │   │   ├── brand-kit/
 │   │   │   │   │   └── bkit_dbec64a14e/
 │   │   │   │   │       ├── Mukta-400-8de2e4e1028e56a49912d36079c2fda4-5ca7d87f0ff2.ttf
