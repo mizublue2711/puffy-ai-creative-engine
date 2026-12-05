@@ -3,15 +3,12 @@ import {
   AbsoluteFill,
   Easing,
   Img,
-  Sequence,
-  Video,
   interpolate,
   spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import act1Manifest from "../../config/act1_manifest.json";
 import { DustField, HudCalloutLine, SpotlightSweep } from "../../components";
 import type { UniversalWebAppProps } from "../../schemas/templates/universalWebAppSchema";
 import {
@@ -21,8 +18,8 @@ import {
 } from "../../utils/useAudioReactive";
 
 export interface TemplateAct02GlassSlatesStageProps {
-  brand?: Partial<UniversalWebAppProps["brand"]>;
-  architecture?: Partial<UniversalWebAppProps["act2Architecture"]>;
+  brand: UniversalWebAppProps["brand"];
+  architecture: UniversalWebAppProps["act2Architecture"];
   globalFrameOffset?: number;
 }
 
@@ -100,15 +97,13 @@ const CORNER_BRACKET_BASE: React.CSSProperties = {
   pointerEvents: "none",
 };
 
-const SCENE_DURATION_FRAMES = 360; // 180f drift + 60f hyper-expansion/magnetic collapse + 120f (4.0s) Beat 3 360° tour
+const SCENE_DURATION_FRAMES = 360;
 const PHASE1_END_FRAME = 180;
 const PHASE2_FINALE_START = 180;
 const PHASE2_HYPER_EXPANSION_FRAMES = 35; // offset 0 -> 35 (f180..215)
 const PHASE2_COLLAPSE_START =
   PHASE2_FINALE_START + PHASE2_HYPER_EXPANSION_FRAMES; // f215 (offset 35 -> 60: 25f magnetic collapse)
 const PHASE2_SNAP_END = 240;
-const BEAT5_HANDOFF_START = 240; // 4.0s (120f) 360° tour from f240..360
-const BEAT5_CROSSFADE_FRAMES = 15;
 const MOMENTUM_EASING = Easing.bezier(0.16, 1, 0.3, 1);
 
 /**
@@ -117,7 +112,7 @@ const MOMENTUM_EASING = Easing.bezier(0.16, 1, 0.3, 1);
  * - Phase 1 (f0..180): 2.5D Oblique Stage Rig with inertia push-in (1.30x, -130px, -50px) + HUD & Spotlight accents
  * - Phase 2A (f180..215, 35f): Hyper-Expansion (Z-spacing ~80px -> 180px/tier + Zero-G floating drift) + Slow Push-in Skim
  * - Phase 2B (f215..240, 25f): Magnetic Collapse (180px -> 0px unified layer + 0.98->1.0 rebound squash) + continuous 2° camera skim
- * - Phase 3 (f240..360): 4.0s 360° cinematic tour crossfade
+ * - Phase 3 (f240..360): snapped architecture hold with a deterministic grid scan
  */
 export const TemplateAct02GlassSlatesStage: React.FC<
   TemplateAct02GlassSlatesStageProps
@@ -125,25 +120,11 @@ export const TemplateAct02GlassSlatesStage: React.FC<
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const globalFrame = frame + globalFrameOffset;
-  const brandName = brand?.name ?? "Acme SaaS";
-  const brandDomain = brand?.domain ?? "acme.example";
-  const logoUrl = brand?.logoUrl ?? "assets/templates/saas-demo-logo.svg";
+  const { name: brandName, domain: brandDomain, logoUrl, primaryColor, accentNeonColor: accentColor, bgDarkColor } = brand;
   const logoSrc =
     /^(https?:|data:)/i.test(logoUrl) ? logoUrl : staticFile(logoUrl);
-  const primaryColor = brand?.primaryColor ?? "#B6FF4A";
-  const accentColor = brand?.accentNeonColor ?? "#00E5FF";
-  const bgDarkColor = brand?.bgDarkColor ?? "#0B0D11";
-  const title = architecture?.title ?? "One Platform. Every Workflow.";
-  const subtitle =
-    architecture?.subtitle ?? "Connect, orchestrate, and optimize your team's work.";
-  const configuredLayerLabels = (
-    architecture?.glassLayerLabels ??
-    "INPUTS // YOUR TOOLS\nORCHESTRATION // AI AGENTS\nEXECUTION // AUTOMATIONS\nINSIGHTS // LIVE RESULTS"
-  ).split(/\r?\n/);
-  const glassLayerLabels =
-    configuredLayerLabels.length === 4
-      ? configuredLayerLabels
-      : ["INPUTS", "ORCHESTRATION", "EXECUTION", "INSIGHTS"];
+  const { title, subtitle, glassLayerLabels: layerLabelText } = architecture;
+  const glassLayerLabels = layerLabelText.split(/\r?\n/).map((label) => label.trim());
 
   // Audio reactivity smoothly tapers to 0 before Phase 2 Finale (f165..180 local / f705..720 global)
   // so Hyper-Expansion (f180..215), Magnetic Collapse (f215..240), and 360° Tour (f240..360)
@@ -176,8 +157,8 @@ export const TemplateAct02GlassSlatesStage: React.FC<
   const cursorVisible = frame < 60 && Math.floor(frame / 6) % 2 === 0;
   const headerOpacity = interpolate(
     frame,
-    [0, 10, BEAT5_HANDOFF_START, BEAT5_HANDOFF_START + BEAT5_CROSSFADE_FRAMES],
-    [0, 1, 1, 0],
+    [0, 10],
+    [0, 1],
     {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
@@ -352,13 +333,7 @@ export const TemplateAct02GlassSlatesStage: React.FC<
     extrapolateRight: "clamp",
   });
   const calloutProgress = calloutSpring * calloutFadeOut;
-  const elevationCm = interpolate(frame, [50, 74], [0, 47.8], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.cubic),
-  });
-
-  // Accent Beat 2 (f110..150): Metallic SpotlightSweep across mattress surface
+  // Accent Beat 2 (f110..150): SpotlightSweep across the architecture slates
   const spotlightProgress = interpolate(frame, [110, 150], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -408,24 +383,31 @@ export const TemplateAct02GlassSlatesStage: React.FC<
     extrapolateRight: "clamp",
   });
 
-  // Tier 4 HUD & Dock visibility (remains visible through f300 snapped poster, fades into Beat 5)
+  // Keep the architecture header and brand dock visible through the snapped finale.
   const hudOpacity = interpolate(
     frame,
-    [0, 12, BEAT5_HANDOFF_START, BEAT5_HANDOFF_START + BEAT5_CROSSFADE_FRAMES],
-    [0.92, 1, 1, 0],
+    [0, 12],
+    [0.92, 1],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
   const dockOpacity = hudOpacity;
-
-  // Beat 5 (f300..420, 120f = 4.0s): 15-frame crossfade to 360° cinematic WebM tour
-  const handoffStart = BEAT5_HANDOFF_START;
-  const videoOpacity = interpolate(
+  const scanY = interpolate(
     frame,
-    [handoffStart, handoffStart + BEAT5_CROSSFADE_FRAMES],
-    [0, 1],
+    [PHASE2_SNAP_END, SCENE_DURATION_FRAMES],
+    [0, 1080],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
-  const stageOpacity = 1 - videoOpacity;
+  const scanOpacity = interpolate(
+    frame,
+    [
+      PHASE2_SNAP_END,
+      PHASE2_SNAP_END + 8,
+      SCENE_DURATION_FRAMES - 8,
+      SCENE_DURATION_FRAMES,
+    ],
+    [0, 0.9, 0.9, 0],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+  );
 
   return (
     <AbsoluteFill
@@ -434,15 +416,16 @@ export const TemplateAct02GlassSlatesStage: React.FC<
         overflow: "hidden",
       }}
     >
-      {/* Subtle Dark Studio Tech Grid */}
+      {/* Isometric dot-matrix technology plane */}
       <div
         style={{
           position: "absolute",
           inset: 0,
-          backgroundImage:
-            "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
-          opacity: stageOpacity,
+          backgroundImage: `radial-gradient(color-mix(in srgb, ${accentColor} 28%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, ${primaryColor} 9%, transparent) 1px, transparent 1px), linear-gradient(color-mix(in srgb, ${primaryColor} 9%, transparent) 1px, transparent 1px)`,
+          backgroundSize: "26px 26px, 96px 96px, 96px 96px",
+          transform: "perspective(900px) rotateX(58deg) scale(1.45)",
+          transformOrigin: "center bottom",
+          opacity: 0.58,
         }}
       />
 
@@ -454,7 +437,6 @@ export const TemplateAct02GlassSlatesStage: React.FC<
           perspective: "1200px",
           perspectiveOrigin: "50% 50%",
           transformStyle: "preserve-3d",
-          opacity: stageOpacity,
         }}
       >
         <div
@@ -475,27 +457,15 @@ export const TemplateAct02GlassSlatesStage: React.FC<
             blurPx={10}
             specularOffsetPct={specularOffsetPct}
           >
-            {/* Pass 00 Dawn Sky ambient gradient backing */}
-            <Img
-              src={staticFile("assets/act1/pass00_dawn_sky.png")}
-              style={{
-                position: "absolute",
-                inset: 0,
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                opacity: 0.42,
-              }}
-            />
-            {/* Cyan Tech Wireframe Grid */}
+            {/* Data-entry plane */}
             <div
               style={{
                 position: "absolute",
                 inset: 0,
-                backgroundColor: "rgba(11, 13, 17, 0.55)",
-                backgroundImage:
-                  `linear-gradient(to right, color-mix(in srgb, ${accentColor} 8%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, ${accentColor} 8%, transparent) 1px, transparent 1px)`,
-                backgroundSize: "48px 48px",
+                background: `radial-gradient(ellipse at 50% 50%, color-mix(in srgb, ${accentColor} 20%, ${bgDarkColor}) 0%, ${bgDarkColor} 78%)`,
+                backgroundImage: `radial-gradient(color-mix(in srgb, ${accentColor} 26%, transparent) 1px, transparent 1px)`,
+                backgroundSize: "24px 24px",
+                opacity: 0.88,
               }}
             />
             {/* Bottom-Left Index Tag */}
@@ -520,7 +490,7 @@ export const TemplateAct02GlassSlatesStage: React.FC<
             </div>
           </GlassSlate>
 
-          {/* TIER 2 (Z = +70px -> +180px -> 0px): THE_LIVING_MEADOW_SCREEN */}
+          {/* TIER 2 (Z = +70px -> +180px -> 0px): REALTIME DATA PLANE */}
           <GlassSlate
             zOffsetPx={zTier2}
             driftY={drift2.y}
@@ -528,24 +498,24 @@ export const TemplateAct02GlassSlatesStage: React.FC<
             blurPx={10}
             specularOffsetPct={specularOffsetPct + 4}
           >
-            <Img
-              src={staticFile("assets/act1/pass01_meadow_clean.png")}
+            <div
               style={{
                 position: "absolute",
                 inset: 0,
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
+                background: `radial-gradient(circle at 22% 30%, color-mix(in srgb, ${accentColor} 70%, transparent) 0 3px, transparent 4px), radial-gradient(circle at 48% 52%, color-mix(in srgb, ${primaryColor} 72%, transparent) 0 4px, transparent 5px), radial-gradient(circle at 77% 35%, color-mix(in srgb, ${accentColor} 72%, transparent) 0 3px, transparent 4px), linear-gradient(135deg, color-mix(in srgb, ${accentColor} 8%, ${bgDarkColor}), ${bgDarkColor} 70%)`,
+                backgroundSize: "100% 100%",
               }}
             />
-            <Img
-              src={staticFile("assets/act1/pass02_sheep_flock.png")}
+            <div
               style={{
                 position: "absolute",
-                inset: 0,
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
+                left: "18%",
+                right: "18%",
+                top: "50%",
+                height: 2,
+                background: `linear-gradient(90deg, transparent, ${accentColor}, ${primaryColor}, transparent)`,
+                boxShadow: `0 0 24px ${accentColor}`,
+                opacity: 0.68,
               }}
             />
             {/* Surface-Etched Label */}
@@ -570,7 +540,7 @@ export const TemplateAct02GlassSlatesStage: React.FC<
             </div>
           </GlassSlate>
 
-          {/* TIER 3 (Z = +160px -> +360px -> 0px): THE_MATTRESS_PRODUCT_SCREEN */}
+          {/* TIER 3 (Z = +160px -> +360px -> 0px): PROCESSING PLANE */}
           <GlassSlate
             zOffsetPx={zTier3}
             driftY={drift3.y}
@@ -578,50 +548,25 @@ export const TemplateAct02GlassSlatesStage: React.FC<
             blurPx={0}
             specularOffsetPct={specularOffsetPct + 8}
           >
-            {/* Soft Directional Ambient Contact Shadow */}
-            <div
-              style={{
-                position: "absolute",
-                left: "50%",
-                top: "58%",
-                width: 560,
-                height: 220,
-                transform: "translate(-50%, -50%)",
-                borderRadius: "50%",
-                background:
-                  "radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.14) 55%, transparent 75%)",
-                filter: "blur(12px)",
-              }}
-            />
-            {/* Puffy Royal Mattress Cutout (static anchor, zero oscillation) */}
             <div
               style={{
                 position: "absolute",
                 inset: 0,
+                background: `linear-gradient(135deg, ${bgDarkColor}, color-mix(in srgb, ${primaryColor} 12%, ${bgDarkColor})), repeating-linear-gradient(0deg, transparent 0 47px, color-mix(in srgb, ${accentColor} 16%, transparent) 48px, transparent 49px)`,
               }}
-            >
-              <Img
-                src={staticFile("assets/act1/pass03_mattress_pad.png")}
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                }}
+            />
+            {frame >= 110 && frame <= 155 && (
+              <SpotlightSweep
+                progress={spotlightProgress}
+                angle={-25}
+                tint={`color-mix(in srgb, ${primaryColor} 70%, transparent)`}
               />
-              {/* Accent Beat 2 (f110..150): Metallic Spotlight Sweep across mattress */}
-              {frame >= 110 && frame <= 155 && (
-                <SpotlightSweep
-                  progress={spotlightProgress}
-                  angle={-25}
-                  tint="rgba(255, 255, 255, 0.65)"
-                />
-              )}
-            </div>
-            {/* Accent Beat 1 (f50..90): Spring HUD Callout Line at mattress edge */}
+            )}
+            {/* Architecture label callout */}
             {calloutProgress > 0.01 && (
               <HudCalloutLine
-                label="FLOATING LEVITATION"
-                metric={`[+${elevationCm.toFixed(1)}cm FLOATING LEVITATION]`}
+                label={glassLayerLabels[0]}
+                metric={glassLayerLabels[1]}
                 color={accentColor}
                 fromX={680}
                 fromY={365}
@@ -664,7 +609,7 @@ export const TemplateAct02GlassSlatesStage: React.FC<
             </div>
           </GlassSlate>
 
-          {/* TIER 4 (Z = +240px -> +540px -> 0px): THE_INTERACTIVE_UI_HUD_SCREEN (Perimeter Frosted + Clear Center) */}
+          {/* TIER 4 (Z = +240px -> +540px -> 0px): CLIENT UI PLANE */}
           <GlassSlate
             zOffsetPx={zTier4}
             driftY={drift4.y}
@@ -681,7 +626,7 @@ export const TemplateAct02GlassSlatesStage: React.FC<
               progress={Math.min(1, frame / SCENE_DURATION_FRAMES)}
             />
 
-            {/* Top Perimeter Frosted Glass Header Bar (keeps center 100% clear over mattress) */}
+            {/* Frosted architecture header bar */}
             <div
               style={{
                 position: "absolute",
@@ -701,7 +646,7 @@ export const TemplateAct02GlassSlatesStage: React.FC<
                 zIndex: 3,
               }}
             >
-              {/* Top-Left Pinned Project Badge */}
+              {/* Prop-driven architecture title */}
               <div
                 style={{
                   opacity: headerOpacity,
@@ -733,7 +678,7 @@ export const TemplateAct02GlassSlatesStage: React.FC<
                 <span style={{ opacity: cursorVisible ? 1 : 0 }}>_</span>
               </div>
 
-              {/* Top-Center Kinetic Title & Puffy Cloudlet Logo */}
+              {/* Brand mark and architecture subtitle */}
               <div
                 style={{
                   display: "flex",
@@ -800,7 +745,7 @@ export const TemplateAct02GlassSlatesStage: React.FC<
                 {brandName}
               </span>
               <span style={{ opacity: 0.35 }}>|</span>
-              <span>360° TOUR</span>
+              <span>{title}</span>
             </div>
 
             {/* HUD Corner Telemetry Brackets */}
@@ -844,17 +789,70 @@ export const TemplateAct02GlassSlatesStage: React.FC<
         </div>
       </div>
 
-      {/* Beat 5 (f300..420, 120f = 4.0s): Smooth Crossfade to 360° Cinematic Tour */}
-      {frame >= handoffStart && (
-        <Sequence from={handoffStart} durationInFrames={SCENE_DURATION_FRAMES - handoffStart}>
-          <AbsoluteFill style={{ opacity: videoOpacity }}>
-            <Video
-              src={staticFile(act1Manifest.cinematicTourSource)}
-              muted
-              style={{ width: "100%", height: "100%", objectFit: "cover" }}
-            />
-          </AbsoluteFill>
-        </Sequence>
+      {frame >= PHASE2_SNAP_END && (
+        <div
+          style={{
+            position: "absolute",
+            top: SLATE_TOP + 610,
+            left: SLATE_LEFT + 24,
+            right: SLATE_LEFT + 24,
+            zIndex: 25,
+            display: "grid",
+            gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+            gap: 12,
+            opacity: interpolate(
+              frame,
+              [PHASE2_SNAP_END, PHASE2_SNAP_END + 12],
+              [0, 1],
+              { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+            ),
+            pointerEvents: "none",
+          }}
+        >
+          {glassLayerLabels.map((label, index) => (
+            <div
+              key={`${index}-${label}`}
+              style={{
+                minHeight: 54,
+                display: "flex",
+                alignItems: "center",
+                padding: "0 14px",
+                borderRadius: 8,
+                background: "rgba(8, 13, 20, 0.9)",
+                border: `1px solid color-mix(in srgb, ${accentColor} 52%, transparent)`,
+                boxShadow: `0 0 18px color-mix(in srgb, ${accentColor} 16%, transparent), inset 0 1px 0 rgba(255,255,255,0.12)`,
+                color: "#F6F4EE",
+                fontFamily:
+                  "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+                fontSize: 10,
+                fontWeight: 700,
+                letterSpacing: "0.045em",
+                lineHeight: 1.35,
+                overflowWrap: "anywhere",
+                textShadow: `0 0 10px color-mix(in srgb, ${accentColor} 38%, transparent)`,
+              }}
+            >
+              {label}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {frame >= PHASE2_SNAP_END && (
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            top: scanY,
+            height: 3,
+            zIndex: 30,
+            opacity: scanOpacity,
+            background: `linear-gradient(90deg, transparent, ${accentColor}, ${primaryColor}, ${accentColor}, transparent)`,
+            boxShadow: `0 0 18px ${accentColor}, 0 0 42px color-mix(in srgb, ${accentColor} 65%, transparent)`,
+            pointerEvents: "none",
+          }}
+        />
       )}
     </AbsoluteFill>
   );

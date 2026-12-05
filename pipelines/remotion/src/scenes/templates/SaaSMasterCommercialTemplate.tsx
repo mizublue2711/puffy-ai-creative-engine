@@ -13,7 +13,6 @@ import { TemplateAct03BentoFeaturesStage } from "./TemplateAct03BentoFeaturesSta
 import { TemplateAct04MacBookOutroStage } from "./TemplateAct04MacBookOutroStage";
 import {
   InspectionReticleIcon3D,
-  Mattress10LayerSchematicIcon3D,
   QuantumTriggerNodeIcon3D,
 } from "../../components/ui/CyberpunkHudElements";
 import type { UniversalWebAppProps } from "../../schemas/templates/universalWebAppSchema";
@@ -168,7 +167,7 @@ const MasterTelemetryHud: React.FC<{
       }}
     >
       {isAct2 && <InspectionReticleIcon3D size={28} />}
-      {isAct3 && <Mattress10LayerSchematicIcon3D size={28} />}
+      {isAct3 && <InspectionReticleIcon3D size={28} />}
       {!isAct2 && !isAct3 && (
         <QuantumTriggerNodeIcon3D
           size={28}

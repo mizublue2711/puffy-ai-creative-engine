@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Canvas, useLoader, useThree } from "@react-three/fiber";
+import { Canvas, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import {
   AbsoluteFill,
@@ -26,8 +26,8 @@ import {
 } from "../../components/ui/CyberpunkHudElements";
 import type { UniversalWebAppProps } from "../../schemas/templates/universalWebAppSchema";
 
-type TemplateBrandProps = Partial<UniversalWebAppProps["brand"]>;
-type TemplateOutroProps = Partial<UniversalWebAppProps["act4Outro"]>;
+type TemplateBrandProps = UniversalWebAppProps["brand"];
+type TemplateOutroProps = UniversalWebAppProps["act4Outro"];
 
 const CANVAS_WIDTH = 1920;
 const CANVAS_HEIGHT = 1080;
@@ -62,13 +62,13 @@ interface Act04CameraState {
 }
 
 /**
- * Deterministic 4-Phase Camera Choreography (390 frames @ 30fps, 13.0s):
+ * Deterministic camera choreography; final camera pose holds through the full scene duration.
  * Calibrated for MacBookPro3DStage anchored flush on BlackRockStage (y = 0.362, rotY = -0.18):
  * - Phase 1 (Frames 0..65): CLIFF_TO_SCREEN_SWOOP — Worm's-eye view along weathered basalt cliff (f0..15),
  *   then spring-accelerated crane-up swoop (f15..65, damping: 22, stiffness: 120) to Hero 3D reveal.
- * - Phase 2 (Frames 65..190): TACTILE_INSPECT_AND_DOCK — Level head-on dolly-in to ~75.4% screen height.
+ * - Phase 2 (Frames 65..190): SCREEN_INSPECTION — Level head-on dolly-in to ~75.4% screen height.
  * - Phase 3 (Frames 190..295): OFF_AXIS_200PX_BEATS + 3/4 orbit placing pedestal & laptop in left ~55%.
- * - Phase 4 (Frames 295..390): LOCKDOWN_AND_3S_DRIFT — 3.0s damped slow micro-drift (~1.2° glide).
+ * - Phase 4 (Frames 295..390): LOCKDOWN_AND_DRIFT — damped slow micro-drift (~1.2° glide).
  */
 function computeAct04CameraState(frame: number, fps: number): Act04CameraState {
   // Phase 1 (f0..65): Worm's-eye micro-glide (f0..15) -> Spring crane-up swoop (f15..65)
@@ -291,14 +291,7 @@ const easeInOutCubic = (t: number): number => {
   return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 };
 
-/**
- * Exact macOS cursor trajectory matching `screen_tactile_rebound_demo.mp4` (1920x1080):
- * - f0..29: subtle idle near upper-right mattress
- * - f30..52: glides smoothly onto mattress center (960, 545)
- * - f52..89: holds click pressing 70mm local memory-foam dent
- * - f90..149: releases click & lifts to (1130, 395) while viscoelastic foam rebounds
- * - f150..179: glides to BedroomConfiguratorDock 'Milan (Royal)' button (815, 865) & clicks
- */
+/** Deterministic dashboard cursor path across the configured product screen. */
 function sampleCursorUvAtFrame(f: number): { u: number; v: number; pressed: boolean } {
   const startX = 1360;
   const startY = 310;
@@ -752,6 +745,8 @@ interface Phase3BeatsProps {
   fps: number;
   brandName: string;
   brandDomain: string;
+  ctaHeadline: string;
+  ctaButtonText: string;
   accentColor: string;
 }
 
@@ -767,6 +762,8 @@ const Phase3KineticBeatsOverlay: React.FC<Phase3BeatsProps> = ({
   fps,
   brandName,
   brandDomain,
+  ctaHeadline,
+  ctaButtonText,
   accentColor,
 }) => {
   if (frame < 190 || frame >= 276) {
@@ -883,7 +880,7 @@ const Phase3KineticBeatsOverlay: React.FC<Phase3BeatsProps> = ({
     },
     {
       startFrame: 266,
-      text: "[ AUTOMATIONS ONLINE ]",
+      text: `[ ${ctaButtonText.toUpperCase()} ]`,
       icon: <QuantumTriggerNodeIcon3D size={54} active />,
     },
   ];
@@ -936,7 +933,7 @@ const Phase3KineticBeatsOverlay: React.FC<Phase3BeatsProps> = ({
               textShadow: `0 0 14px ${accentColor}`,
             }}
           >
-            [ SYSTEM VERIFIED // ZERO VIDEO CODEC ]
+            {brandDomain.toUpperCase()}
           </div>
           <div
             style={{
@@ -955,7 +952,7 @@ const Phase3KineticBeatsOverlay: React.FC<Phase3BeatsProps> = ({
                   : "0 18px 50px rgba(0,0,0,0.75)",
             }}
           >
-            {brandName.toUpperCase()} IN MOTION.
+            {brandName.toUpperCase()}
           </div>
         </div>
       )}
@@ -987,7 +984,7 @@ const Phase3KineticBeatsOverlay: React.FC<Phase3BeatsProps> = ({
                   : "0 18px 50px rgba(0,0,0,0.75)",
             }}
           >
-            AUTOMATIONS ONLINE.
+            {ctaHeadline.toUpperCase()}
           </div>
         </div>
       )}
@@ -1035,7 +1032,7 @@ const Phase3KineticBeatsOverlay: React.FC<Phase3BeatsProps> = ({
               filter: `drop-shadow(0 12px 36px color-mix(in srgb, ${accentColor} 35%, transparent))`,
             }}
           >
-            WORKFLOWS, CONNECTED.
+            {ctaButtonText.toUpperCase()}
           </div>
         </div>
       )}
@@ -1105,18 +1102,20 @@ interface Beat4LockdownProps {
   globalFrameOffset: number;
   brandName: string;
   brandDomain: string;
+  appUrl: string;
   accentColor: string;
+  primaryColor: string;
   outroHeadline: string;
   ctaButtonText: string;
 }
 
 /**
- * Beat 4 (Frames 275..390):
+ * Beat 4 (Frames 275..end):
  * - Right-half Safe Zone lockdown (left: 54%, top: 22%, width: 42%).
- * - Compact 40px Headline + Subheadline.
+ * - Configured headline, application URL, and CTA.
  * - Redesigned Pill CTA with 3-Layer SVG Electric Neon Border Beam Tracer
  *   orbiting continuously around the perimeter + f295 click & Bloom Pulse Flash
- *   + 3.0s sustained Cyan/Ocean Teal radiant glow through frame 390.
+ *   + sustained neon radiance through the end of the scene.
  */
 const Beat4NeonBeamLockdown: React.FC<Beat4LockdownProps> = ({
   frame,
@@ -1124,7 +1123,9 @@ const Beat4NeonBeamLockdown: React.FC<Beat4LockdownProps> = ({
   globalFrameOffset,
   brandName,
   brandDomain,
+  appUrl,
   accentColor,
+  primaryColor,
   outroHeadline,
   ctaButtonText,
 }) => {
@@ -1188,48 +1189,30 @@ const Beat4NeonBeamLockdown: React.FC<Beat4LockdownProps> = ({
         {outroHeadline}
       </h2>
 
-      {/* Subheadline */}
-      <p
+      <div
         style={{
-          margin: 0,
           marginTop: 14,
-          maxWidth: 440,
           fontFamily:
             "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-          fontSize: 16,
-          fontWeight: 400,
-          lineHeight: 1.5,
-          color: "#94A3B8",
+          fontSize: 15,
+          color: primaryColor,
         }}
       >
-        Open the live application and see your workflows in action.
-      </p>
+        {appUrl}
+      </div>
 
-      {/* Cyberpunk Master HUD CTA Button (with f295 tactile click & bassEnergy-reactive border + ||| meter) */}
+      {/* Cyberpunk CTA with the configured brand palette */}
       <CyberpunkMasterCtaButton
         label={ctaButtonText}
         icon={<QuantumTriggerNodeIcon3D size={24} active triggerFrame={295} />}
+        accentColor={accentColor}
+        secondaryColor={primaryColor}
         clickFrame={295}
         globalFrameOffset={globalFrameOffset}
         style={{ marginTop: 28 }}
       />
 
-      {/* Technical Footnote */}
-      <div
-        style={{
-          marginTop: 18,
-          fontFamily:
-            "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-          fontSize: 12,
-          fontWeight: 400,
-          color: "rgba(148, 163, 184, 0.65)",
-        }}
-      >
-        Zero plugins or downloads · Runs instantly on modern desktop &amp;
-        mobile browsers
-      </div>
-
-      {/* Puffy Cloudlet Outro Brand Lockdown */}
+      {/* Brand monogram lockdown */}
       <div
         style={{
           marginTop: 22,
@@ -1242,20 +1225,21 @@ const Beat4NeonBeamLockdown: React.FC<Beat4LockdownProps> = ({
           gap: 10,
         }}
       >
-        <svg
-          width="24"
-          height="16"
-          viewBox="0 0 28 18"
-          fill="none"
-          style={{ flexShrink: 0 }}
+        <span
+          style={{
+            width: 28,
+            height: 28,
+            display: "grid",
+            placeItems: "center",
+            border: `1px solid ${primaryColor}`,
+            borderRadius: 8,
+            color: primaryColor,
+            fontSize: 14,
+            fontWeight: 800,
+          }}
         >
-          <path
-            d="M7.5 16.5H21.2C24.2 16.5 26.5 14.3 26.5 11.4C26.5 8.8 24.6 6.7 22.1 6.3C21.3 3.2 18.5 1 15.1 1C11.3 1 8.2 3.8 7.8 7.5C7.6 7.5 7.4 7.5 7.2 7.5C4.1 7.5 1.5 9.6 1.5 12.1C1.5 14.6 4.2 16.5 7.5 16.5Z"
-            fill={accentColor}
-            stroke={accentColor}
-            strokeWidth="1.4"
-          />
-        </svg>
+          {brandName.slice(0, 1).toUpperCase()}
+        </span>
         <span
           style={{
             fontFamily:
@@ -1266,7 +1250,7 @@ const Beat4NeonBeamLockdown: React.FC<Beat4LockdownProps> = ({
             color: "rgba(224, 226, 236, 0.72)",
           }}
         >
-          {brandName.toUpperCase()} // LIVE WEB APPLICATION
+          {brandName.toUpperCase()} // {brandDomain.toUpperCase()}
         </span>
       </div>
     </div>
@@ -1445,9 +1429,66 @@ interface MacBookCanvasSceneProps {
   magScale: number;
   liveCursor: ReturnType<typeof sampleCursorUvAtFrame>;
   magLocalPosition: ReturnType<typeof projectScreenUvToWorld>;
-  screenshotPath: string;
+  screenTexture: THREE.Texture | null;
   accentColor: string;
   bgDarkColor: string;
+}
+
+function useScreenshotTexture(src: string): THREE.Texture | null {
+  const [texture, setTexture] = useState<THREE.Texture | null>(null);
+  const [loadError, setLoadError] = useState<{
+    src: string;
+    message: string;
+  } | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    let finished = false;
+    let loadedTexture: THREE.Texture | null = null;
+    const handle = delayRender(`Loading product screenshot: ${src}`);
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      continueRender(handle);
+    };
+
+    new THREE.TextureLoader().load(
+      src,
+      (loaded) => {
+        if (!active) {
+          loaded.dispose();
+          return;
+        }
+        loaded.colorSpace = THREE.SRGBColorSpace;
+        loadedTexture = loaded;
+        setTexture(loaded);
+        finish();
+      },
+      undefined,
+      (error) => {
+        if (!active) return;
+        setLoadError({
+          src,
+          message: error instanceof Error ? error.message : String(error),
+        });
+        finish();
+      },
+    );
+
+    return () => {
+      active = false;
+      loadedTexture?.dispose();
+      finish();
+    };
+  }, [src]);
+
+  if (loadError?.src === src) {
+    throw new Error(
+      `Failed to load product screenshot "${src}": ${loadError.message}`,
+    );
+  }
+
+  return texture;
 }
 
 const MacBookCanvasScene: React.FC<MacBookCanvasSceneProps> = ({
@@ -1458,16 +1499,10 @@ const MacBookCanvasScene: React.FC<MacBookCanvasSceneProps> = ({
   magScale,
   liveCursor,
   magLocalPosition,
-  screenshotPath,
+  screenTexture,
   accentColor,
   bgDarkColor,
 }) => {
-  const screenTexture = useLoader(
-    THREE.TextureLoader,
-    staticFile(screenshotPath),
-  );
-  screenTexture.colorSpace = THREE.SRGBColorSpace;
-
   return (
     <>
       <color attach="background" args={[bgDarkColor]} />
@@ -1530,8 +1565,8 @@ const MacBookCanvasScene: React.FC<MacBookCanvasSceneProps> = ({
 };
 
 export interface TemplateAct04MacBookOutroStageProps {
-  brand?: TemplateBrandProps;
-  outro?: TemplateOutroProps;
+  brand: TemplateBrandProps;
+  outro: TemplateOutroProps;
   globalFrameOffset?: number;
 }
 
@@ -1541,16 +1576,9 @@ export const TemplateAct04MacBookOutroStage: React.FC<
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
 
-  const brandName = brand?.name ?? "Acme SaaS";
-  const brandDomain = brand?.domain ?? "acme.example";
-  const accentColor = brand?.accentNeonColor ?? "#00F0FF";
-  const bgDarkColor = brand?.bgDarkColor ?? "#04060A";
-  const appUrl = outro?.appUrl ?? `https://app.${brandDomain}`;
-  const ctaHeadline =
-    outro?.ctaHeadline ?? `${brandName} keeps your workflows moving.`;
-  const ctaButtonText = outro?.ctaButtonText ?? `Launch ${brandName}`;
-  const screenshotPath =
-    outro?.screenshotPath ?? "assets/templates/saas-demo-dashboard.svg";
+  const { name: brandName, domain: brandDomain, primaryColor, accentNeonColor: accentColor, bgDarkColor } = brand;
+  const { appUrl, ctaHeadline, ctaButtonText, screenshotPath } = outro;
+  const screenTexture = useScreenshotTexture(staticFile(screenshotPath));
 
   const timelineProgress = frame / Math.max(1, durationInFrames - 1);
   const cameraState = useMemo(
@@ -1562,7 +1590,7 @@ export const TemplateAct04MacBookOutroStage: React.FC<
   const liveCursor = sampleCursorUvAtFrame(frame);
   const tracked = sampleSpringTrackedCursor(frame);
 
-  // Tactile click depth: presses closer to screen glass (+0.02m) during click hold, floats +0.13m when gliding
+  // Screen focus depth moves the digital magnifier toward the display during a click.
   const hoverNormalDist = lerp(0.13, 0.02, tracked.clickDepth);
   const magLocalPosition = projectScreenUvToWorld(
     tracked.u,
@@ -1571,7 +1599,7 @@ export const TemplateAct04MacBookOutroStage: React.FC<
     false,
   );
 
-  // DigitalMagnifier3D: reveals after cliff swoop (f55..75), inspects 70mm dent (f90..155), fades out on Milan dock click (f162..178)
+  // Reveal the magnifier after the camera swoop, then fade it before the CTA hold.
   const magEnterScale = interpolate(frame, [55, 75], [0.0, 1.0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -1632,7 +1660,7 @@ export const TemplateAct04MacBookOutroStage: React.FC<
             magScale={magScale}
             liveCursor={liveCursor}
             magLocalPosition={magLocalPosition}
-            screenshotPath={screenshotPath}
+            screenTexture={screenTexture}
             accentColor={accentColor}
             bgDarkColor={bgDarkColor}
           />
@@ -1653,6 +1681,8 @@ export const TemplateAct04MacBookOutroStage: React.FC<
           fps={fps}
           brandName={brandName}
           brandDomain={brandDomain}
+          ctaHeadline={ctaHeadline}
+          ctaButtonText={ctaButtonText}
           accentColor={accentColor}
         />
 
@@ -1663,7 +1693,9 @@ export const TemplateAct04MacBookOutroStage: React.FC<
           globalFrameOffset={globalFrameOffset}
           brandName={brandName}
           brandDomain={brandDomain}
+          appUrl={appUrl}
           accentColor={accentColor}
+          primaryColor={primaryColor}
           outroHeadline={ctaHeadline}
           ctaButtonText={ctaButtonText}
         />
