@@ -4,7 +4,10 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #0B0D11;
+      background-color: #0B0D11;
+      background-image: radial-gradient(rgba(0, 229, 255, 0.15) 1.5px, transparent 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0;
       font-family: 'Outfit', sans-serif;
       color: #F8FAFC;
     }
@@ -25,12 +28,14 @@
     #s2-camera-anchor {
       position: absolute;
       inset: 0;
+      background: transparent !important;
     }
 
     #s2-camera-rig {
       position: absolute;
       inset: 0;
       transform-origin: 960px 540px;
+      background: transparent !important;
     }
 
     #s2-world {
@@ -45,6 +50,7 @@
       padding: 80px 100px;
       gap: 180px;
       box-sizing: border-box;
+      background: transparent !important;
     }
 
     #s2-bezier-layer {
@@ -184,14 +190,19 @@
       display: flex;
       flex-direction: column;
       gap: var(--scene2-track-gap-y, 110px);
+      background: transparent !important;
     }
 
-    .s2-track {
+    .s2-track,
+    #track_cloud,
+    #track_royal,
+    #track_lux {
       display: flex;
       flex-direction: row;
       align-items: center;
       gap: 72px;
       height: 320px;
+      background: transparent !important;
     }
 
     .s2-prompt-card {
