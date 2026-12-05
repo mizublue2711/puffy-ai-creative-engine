@@ -97,8 +97,8 @@ const BulletCamRig: React.FC<{ cameraState: CameraState }> = ({
   const { camera, gl, scene } = useThree();
 
   useEffect(() => {
-    scene.background = null;
-    gl.setClearColor(0x000000, 0);
+    scene.background = new THREE.Color("#000000");
+    gl.setClearColor(0x000000, 1);
     gl.setPixelRatio(1);
     gl.setSize(CANVAS_WIDTH, CANVAS_HEIGHT, false);
   }, [gl, scene]);
@@ -544,14 +544,17 @@ export const Act01TriggerGunShot: React.FC = () => {
       extrapolateRight: "clamp",
       easing: Easing.in(Easing.cubic),
     });
-    const startX = Math.max(START_CAM_POS[0], bulletPos[0] - 0.15);
+    const f90BulletX = MUZZLE_WORLD_X + 3.8 * Math.cos(GUN_TILT_Z);
+    const f90BulletY = MUZZLE_WORLD_Y + 3.8 * Math.sin(GUN_TILT_Z);
+    const startX = Math.max(START_CAM_POS[0], f90BulletX - 0.15);
+    const startLookX = f90BulletX - 0.35;
     const camX = interpolate(whipT, [0, 1], [startX, 13.5]);
-    const lookX = interpolate(whipT, [0, 1], [startX - 0.2, 14.8]);
+    const lookX = interpolate(whipT, [0, 1], [startLookX, 14.8]);
     const fov = interpolate(whipT, [0, 1], [START_FOV, 38]);
 
     return {
-      position: [camX, bulletPos[1] + 0.12, 2.75],
-      lookAt: [lookX, bulletPos[1], 0.0],
+      position: [camX, f90BulletY + 0.12, 2.75],
+      lookAt: [lookX, f90BulletY, 0.0],
       fov,
     };
   }, [frame, bulletPos]);
@@ -561,13 +564,6 @@ export const Act01TriggerGunShot: React.FC = () => {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-
-  // [ ⚡ TRIGGER ] HUD button state (visible beneath grip/trigger during f0..f54)
-  const triggerHudOpacity = interpolate(frame, [0, 8, 46, 56], [0, 1, 1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const triggerPressed = frame >= 38 && frame <= 46;
 
   const shotOverride: GunShotOverride = useMemo(
     () => ({
@@ -585,7 +581,7 @@ export const Act01TriggerGunShot: React.FC = () => {
       style={{
         width: CANVAS_WIDTH,
         height: CANVAS_HEIGHT,
-        backgroundColor: "transparent",
+        backgroundColor: "#000000",
         overflow: "hidden",
       }}
     >
@@ -605,7 +601,7 @@ export const Act01TriggerGunShot: React.FC = () => {
         style={{
           width: CANVAS_WIDTH,
           height: CANVAS_HEIGHT,
-          background: "transparent",
+          background: "#000000",
           filter: whipBlurPx > 0.2 ? "url(#whipPanBlur)" : "none",
           transform: whipBlurPx > 0.2 ? "scaleX(1.03)" : "none",
         }}
@@ -615,7 +611,7 @@ export const Act01TriggerGunShot: React.FC = () => {
           dpr={1}
           resize={{ offsetSize: true }}
           gl={{
-            alpha: true,
+            alpha: false,
             antialias: true,
             preserveDrawingBuffer: true,
             toneMapping: STUDIO_CANVAS_CONFIG.gl.toneMapping,
@@ -630,9 +626,10 @@ export const Act01TriggerGunShot: React.FC = () => {
           style={{
             width: CANVAS_WIDTH,
             height: CANVAS_HEIGHT,
-            background: "transparent",
+            background: "#000000",
           }}
         >
+          <color attach="background" args={["#000000"]} />
           <BulletCamRig cameraState={cameraState} />
 
           <StudioLightingRig
@@ -694,37 +691,6 @@ export const Act01TriggerGunShot: React.FC = () => {
           />
         </Canvas>
       </div>
-
-      {/* Bottom-left [ ⚡ TRIGGER ] HUD anchor beneath grip/trigger */}
-      {triggerHudOpacity > 0.01 && (
-        <div
-          style={{
-            position: "absolute",
-            left: 225,
-            bottom: 92,
-            opacity: triggerHudOpacity,
-            fontFamily: "'JetBrains Mono', 'SF Mono', Menlo, monospace",
-            fontSize: 14,
-            fontWeight: 600,
-            letterSpacing: "0.08em",
-            padding: "10px 20px",
-            color: triggerPressed ? "#FFFFFF" : "#00F0FF",
-            backgroundColor: triggerPressed
-              ? "rgba(0, 240, 255, 0.22)"
-              : "rgba(0, 240, 255, 0.06)",
-            border: "1px solid rgba(0, 240, 255, 0.55)",
-            borderRadius: 6,
-            boxShadow: triggerPressed
-              ? "0 0 22px rgba(0, 240, 255, 0.55), inset 0 0 12px rgba(0, 240, 255, 0.3)"
-              : "0 0 12px rgba(0, 240, 255, 0.18)",
-            transform: triggerPressed ? "scale(0.96)" : "scale(1)",
-            pointerEvents: "none",
-            userSelect: "none",
-          }}
-        >
-          [ ⚡ TRIGGER ]
-        </div>
-      )}
     </AbsoluteFill>
   );
 };

@@ -34,16 +34,20 @@ function runRender(glBackend) {
   });
 }
 
+const startMs = Date.now();
 try {
   runRender("angle");
 } catch (err) {
   console.warn("[render-trigger-gun-shot] --gl=angle failed, falling back to --gl=swiftshader...");
   runRender("swiftshader");
 }
+const elapsedSec = ((Date.now() - startMs) / 1000).toFixed(2);
 
 if (!fs.existsSync(OUTPUT_ABS)) {
   throw new Error(`Expected output file missing: ${OUTPUT_ABS}`);
 }
 
 const stat = fs.statSync(OUTPUT_ABS);
-console.log(`[render-trigger-gun-shot] Output created: ${OUTPUT_REL} (${stat.size} bytes)`);
+console.log(
+  `[render-trigger-gun-shot] Output created: ${OUTPUT_REL} (${stat.size} bytes) in ${elapsedSec}s`,
+);
