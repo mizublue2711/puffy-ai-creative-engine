@@ -96,7 +96,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Act04InteractiveWebappOutro"
         component={Act04InteractiveWebappOutro}
-        durationInFrames={180}
+        durationInFrames={300}
         fps={30}
         width={1920}
         height={1080}
