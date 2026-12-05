@@ -1412,6 +1412,8 @@
 │   │   │   │   │   ├── Act00StudioStage.tsx
 │   │   │   │   │   ├── MacBookWorkspaceStage.tsx
 │   │   │   │   │   └── ProceduralContactShadow.tsx
+│   │   │   │   ├── ui/
+│   │   │   │   │   └── CyberpunkHudElements.tsx
 │   │   │   │   └── index.ts
 │   │   │   ├── config/
 │   │   │   │   └── act1_manifest.json

@@ -10,6 +10,10 @@ import {
 } from "remotion";
 import { DustField } from "../components/motion/DustField";
 import { SpotlightSweep } from "../components/motion/SpotlightSweep";
+import {
+  InspectionReticleIcon3D,
+  Mattress10LayerSchematicIcon3D,
+} from "../components/ui/CyberpunkHudElements";
 
 interface Act02ShotConfig {
   readonly id: string;
@@ -216,16 +220,7 @@ export const Act02BedroomSanctuaryComposition: React.FC = () => {
           boxShadow: "0 8px 24px rgba(0, 0, 0, 0.35)",
         }}
       >
-        <span
-          style={{
-            width: 8,
-            height: 8,
-            borderRadius: "50%",
-            backgroundColor: "#34D399",
-            boxShadow: "0 0 10px rgba(52, 211, 153, 0.9)",
-            flexShrink: 0,
-          }}
-        />
+        <InspectionReticleIcon3D size={26} color="#34D399" accentColor="#00F0FF" />
         <span>{activeShot.hud}</span>
       </div>
 
@@ -274,6 +269,9 @@ export const Act02BedroomSanctuaryComposition: React.FC = () => {
               position: "absolute",
               right: 56,
               bottom: 48,
+              display: "flex",
+              alignItems: "center",
+              gap: 12,
               padding: "11px 20px",
               borderRadius: 6,
               backgroundColor: "rgba(6, 16, 24, 0.82)",
@@ -288,7 +286,8 @@ export const Act02BedroomSanctuaryComposition: React.FC = () => {
               textShadow: "0 0 12px rgba(0, 240, 255, 0.65)",
             }}
           >
-            [ TARGET LOCKED: PUFFY ROYAL 14&quot; // INITIALIZING 10-LAYER ANATOMY... ]
+            <Mattress10LayerSchematicIcon3D size={26} />
+            <span>[ TARGET LOCKED: PUFFY ROYAL 14&quot; // INITIALIZING 10-LAYER ANATOMY... ]</span>
           </div>
         </AbsoluteFill>
       )}

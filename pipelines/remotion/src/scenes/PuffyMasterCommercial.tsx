@@ -11,6 +11,11 @@ import { Act01MasterComposition } from "./Act01MasterComposition";
 import { Act02BedroomSanctuaryComposition } from "./Act02BedroomSanctuaryComposition";
 import { Act03MattressAnatomyComposition } from "./Act03MattressAnatomyComposition";
 import { Act04InteractiveWebappOutro } from "./Act04InteractiveWebappOutro";
+import {
+  InspectionReticleIcon3D,
+  Mattress10LayerSchematicIcon3D,
+  QuantumTriggerNodeIcon3D,
+} from "../components/ui/CyberpunkHudElements";
 
 export const MASTER_TOTAL_FRAMES = 1890;
 
@@ -100,6 +105,71 @@ const WipeSeam: React.FC<{ frame: number }> = ({ frame }) => {
 
 // Seam 3 @1500: pure zero-gap hard cut (no overlay).
 
+const MASTER_BEAT_FRAMES = [45, 75, 105, 145, 1445, 1795, 1800] as const;
+
+const MasterTelemetryHud: React.FC<{ frame: number }> = ({ frame }) => {
+  // Show subtle top-right telemetry badge during Acts 2, 3, and 4 (frames 900..1890)
+  // while keeping Act 1 HyperFrames + Meadow clean.
+  if (frame < 900) return null;
+
+  const isAct2 = frame >= 900 && frame < 1200;
+  const isAct3 = frame >= 1200 && frame < 1500;
+  const isBeatPulse = MASTER_BEAT_FRAMES.some(
+    (bf) => frame >= bf && frame < bf + 12,
+  );
+
+  const label = isAct2
+    ? "OPTICAL_SCAN // ACT_02"
+    : isAct3
+      ? "10_LAYER_CORE // ACT_03"
+      : "WEBGL_SHOWROOM // ACT_04";
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 32,
+        right: 44,
+        zIndex: 90,
+        pointerEvents: "none",
+        display: "flex",
+        alignItems: "center",
+        gap: 12,
+        padding: "8px 14px",
+        borderRadius: 6,
+        backgroundColor: "rgba(11, 13, 17, 0.72)",
+        border: `1px solid ${isBeatPulse ? "rgba(0, 240, 255, 0.7)" : "rgba(0, 240, 255, 0.28)"}`,
+        backdropFilter: "blur(10px)",
+        boxShadow: isBeatPulse
+          ? "0 0 20px rgba(0, 240, 255, 0.35)"
+          : "0 8px 24px rgba(0, 0, 0, 0.38)",
+        fontFamily:
+          "'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, Menlo, Monaco, Consolas, monospace",
+      }}
+    >
+      {isAct2 && <InspectionReticleIcon3D size={28} />}
+      {isAct3 && <Mattress10LayerSchematicIcon3D size={28} />}
+      {!isAct2 && !isAct3 && (
+        <QuantumTriggerNodeIcon3D
+          size={28}
+          active
+          triggerFrame={1795}
+        />
+      )}
+      <span
+        style={{
+          fontSize: 11,
+          fontWeight: 600,
+          letterSpacing: "0.12em",
+          color: "#E0F2FE",
+        }}
+      >
+        {label}
+      </span>
+    </div>
+  );
+};
+
 export const PuffyMasterCommercial: React.FC = () => {
   const frame = useCurrentFrame();
 
@@ -126,6 +196,7 @@ export const PuffyMasterCommercial: React.FC = () => {
       </Sequence>
       <FogSeam frame={frame} />
       <WipeSeam frame={frame} />
+      <MasterTelemetryHud frame={frame} />
 
       {/* ===== LAYER 1: BGM TRACK XUYÊN SUỐT VỚI AUTO-DUCKING (6-FRAME SMOOTH RAMP) ===== */}
       <Sequence from={0} durationInFrames={MASTER_TOTAL_FRAMES} name="Audio_Stem_BGM">

@@ -79,3 +79,16 @@ export type {
 
 export { MacBookWorkspaceStage } from "./studio/MacBookWorkspaceStage";
 export type { MacBookWorkspaceStageProps } from "./studio/MacBookWorkspaceStage";
+
+export {
+  InspectionReticleIcon3D,
+  Mattress10LayerSchematicIcon3D,
+  QuantumTriggerNodeIcon3D,
+  CyberpunkMasterCtaButton,
+} from "./ui/CyberpunkHudElements";
+export type {
+  InspectionReticleIcon3DProps,
+  Mattress10LayerSchematicIcon3DProps,
+  QuantumTriggerNodeIcon3DProps,
+  CyberpunkMasterCtaButtonProps,
+} from "./ui/CyberpunkHudElements";

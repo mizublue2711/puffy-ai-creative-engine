@@ -19,6 +19,12 @@ import {
   STUDIO_CANVAS_CONFIG,
   StudioLightingRig,
 } from "../components/props-3d/StudioLightingRig";
+import {
+  CyberpunkMasterCtaButton,
+  InspectionReticleIcon3D,
+  Mattress10LayerSchematicIcon3D,
+  QuantumTriggerNodeIcon3D,
+} from "../components/ui/CyberpunkHudElements";
 
 const CANVAS_WIDTH = 1920;
 const CANVAS_HEIGHT = 1080;
@@ -847,10 +853,26 @@ const Phase3KineticBeatsOverlay: React.FC<Phase3BeatsProps> = ({
         })
       : 1;
 
-  const beat3Tags = [
-    { startFrame: 250, text: "[ 🌐 360° SPATIAL ]" },
-    { startFrame: 258, text: "[ ☁️ 70MM FOAM DENT ]" },
-    { startFrame: 266, text: "[ 💥 10-LAYER EXPLODE ]" },
+  const beat3Tags: ReadonlyArray<{
+    startFrame: number;
+    text: string;
+    icon: React.ReactNode;
+  }> = [
+    {
+      startFrame: 250,
+      text: "[ 360° SPATIAL ]",
+      icon: <InspectionReticleIcon3D size={54} />,
+    },
+    {
+      startFrame: 258,
+      text: "[ 70MM FOAM DENT ]",
+      icon: <QuantumTriggerNodeIcon3D size={54} active triggerFrame={258} />,
+    },
+    {
+      startFrame: 266,
+      text: "[ 10-LAYER EXPLODE ]",
+      icon: <Mattress10LayerSchematicIcon3D size={54} />,
+    },
   ];
 
   return (
@@ -1032,6 +1054,9 @@ const Phase3KineticBeatsOverlay: React.FC<Phase3BeatsProps> = ({
               <div
                 key={tag.text}
                 style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 20,
                   fontFamily:
                     "'SF Mono', ui-monospace, Menlo, Consolas, monospace",
                   fontSize: 72,
@@ -1052,7 +1077,8 @@ const Phase3KineticBeatsOverlay: React.FC<Phase3BeatsProps> = ({
                   whiteSpace: "nowrap",
                 }}
               >
-                {tag.text}
+                {tag.icon}
+                <span>{tag.text}</span>
               </div>
             );
           })}
@@ -1091,60 +1117,6 @@ const Beat4NeonBeamLockdown: React.FC<Beat4LockdownProps> = ({
   });
   const enterOpacity = clamp(enterSpring * 1.6, 0, 1);
   const enterY = lerp(24, 0, enterSpring);
-
-  // Continuous Neon Border Beam Tracer offset (perimeter normalized to pathLength=100)
-  const beamOffset = -((frame - 275) * 2.6);
-
-  // Breathing Arrow Glow
-  const arrowBreath = 0.5 + 0.5 * Math.sin((frame - 275) * 0.24);
-  const arrowDropShadow = `drop-shadow(0 0 ${lerp(5, 14, arrowBreath).toFixed(1)}px #00F0FF)`;
-
-  // Click interaction at f295 (scale 1.0 -> 0.96 @ f298 -> 1.0 @ f304)
-  const clickDip = interpolate(frame, [295, 298], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.quad),
-  });
-  const clickRelease = interpolate(frame, [298, 304], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.back(1.5)),
-  });
-  const clickScale =
-    frame < 295
-      ? 1.0
-      : frame <= 298
-        ? lerp(1.0, 0.96, clickDip)
-        : lerp(0.96, 1.0, clickRelease);
-
-  // Bloom Pulse Flash at f295..312
-  const bloomT = interpolate(frame, [295, 312], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.cubic),
-  });
-  const bloomActive = frame >= 295 && frame <= 312;
-  const bloomScale = lerp(1.0, 1.35, bloomT);
-  const bloomOpacity = bloomActive
-    ? interpolate(bloomT, [0, 0.2, 1], [0, 0.95, 0])
-    : 0;
-  const borderFlashOpacity = bloomActive
-    ? interpolate(bloomT, [0, 0.18, 0.75, 1], [0, 0.9, 0.25, 0])
-    : 0;
-
-  // Sustained 3.0s Radiant Cyan & Ocean Teal Glow (f295..390)
-  const sustainedRamp = interpolate(frame, [295, 315], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.cubic),
-  });
-  const sustainedPulse =
-    frame >= 295 ? 0.5 + 0.5 * Math.sin((frame - 295) * 0.14) : 0;
-  const auraOpacity = sustainedRamp * lerp(0.48, 0.78, sustainedPulse);
-  const auraScale = lerp(1.0, 1.07, sustainedPulse);
-  const cyanShadowBlur = sustainedRamp * lerp(26, 42, sustainedPulse);
-  const cyanShadowAlpha = sustainedRamp * lerp(0.28, 0.46, sustainedPulse);
-  const tealShadowAlpha = sustainedRamp * lerp(0.32, 0.5, sustainedPulse);
 
   return (
     <div
@@ -1212,228 +1184,14 @@ const Beat4NeonBeamLockdown: React.FC<Beat4LockdownProps> = ({
         in 360° directly in your browser.
       </p>
 
-      {/* Electric Neon Border Beam Tracer CTA Button */}
-      <div
-        style={{
-          position: "relative",
-          display: "inline-flex",
-          marginTop: 28,
-          transform: `scale(${clickScale})`,
-          transformOrigin: "center center",
-        }}
-      >
-        {/* Sustained 3s Radiant Cyan & Ocean Teal Aura (f295..390) */}
-        {auraOpacity > 0.005 && (
-          <div
-            style={{
-              position: "absolute",
-              inset: -14,
-              borderRadius: 9999,
-              background:
-                "radial-gradient(ellipse at center, rgba(0, 240, 255, 0.42) 0%, rgba(0, 128, 128, 0.34) 48%, transparent 74%)",
-              filter: "blur(22px)",
-              opacity: auraOpacity,
-              transform: `scale(${auraScale})`,
-              pointerEvents: "none",
-            }}
-          />
-        )}
-
-        {/* Bloom Pulse Shockwave Ring (f295..312) */}
-        {bloomOpacity > 0.005 && (
-          <div
-            style={{
-              position: "absolute",
-              inset: -3,
-              borderRadius: 9999,
-              border: "2.5px solid #FFFFFF",
-              boxShadow:
-                "0 0 40px rgba(255, 255, 255, 0.9), 0 0 70px rgba(0, 240, 255, 0.75)",
-              transform: `scale(${bloomScale})`,
-              opacity: bloomOpacity,
-              pointerEvents: "none",
-            }}
-          />
-        )}
-
-        {/* Button Base */}
-        <div
-          style={{
-            position: "relative",
-            overflow: "hidden",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 14,
-            padding: "18px 36px",
-            borderRadius: 9999,
-            background: "rgba(10, 16, 26, 0.92)",
-            backdropFilter: "blur(20px)",
-            WebkitBackdropFilter: "blur(20px)",
-            border: "1px solid rgba(255, 255, 255, 0.12)",
-            boxShadow: `0 10px 40px rgba(0, 0, 0, 0.6), 0 0 ${cyanShadowBlur.toFixed(1)}px rgba(0, 240, 255, ${cyanShadowAlpha.toFixed(3)}), 0 0 ${(cyanShadowBlur * 1.6).toFixed(1)}px rgba(0, 128, 128, ${tealShadowAlpha.toFixed(3)}), inset 0 1px 0 rgba(255, 255, 255, 0.15)`,
-          }}
-        >
-          {/* Click Surface Bloom Flash */}
-          {borderFlashOpacity > 0.005 && (
-            <div
-              style={{
-                position: "absolute",
-                inset: 0,
-                background:
-                  "radial-gradient(circle at center, rgba(255,255,255,0.65) 0%, rgba(0,240,255,0.32) 55%, transparent 100%)",
-                opacity: borderFlashOpacity,
-                pointerEvents: "none",
-              }}
-            />
-          )}
-
-          {/* 3-Layer SVG Electric Neon Border Beam Tracer */}
-          <svg
-            style={{
-              position: "absolute",
-              inset: 0,
-              width: "100%",
-              height: "100%",
-              overflow: "visible",
-              pointerEvents: "none",
-            }}
-          >
-            <defs>
-              <linearGradient
-                id="neonCometGrad"
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="0%"
-              >
-                <stop offset="0%" stopColor="#008080" stopOpacity="0.25" />
-                <stop offset="55%" stopColor="#00F0FF" stopOpacity="0.95" />
-                <stop offset="100%" stopColor="#FFFFFF" stopOpacity="1" />
-              </linearGradient>
-            </defs>
-
-            {/* Layer 1: Fading Teal -> Cyan Comet Tail */}
-            <rect
-              x="1"
-              y="1"
-              width="calc(100% - 2px)"
-              height="calc(100% - 2px)"
-              rx="29"
-              ry="29"
-              fill="none"
-              stroke="url(#neonCometGrad)"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              pathLength={100}
-              strokeDasharray="28 72"
-              strokeDashoffset={beamOffset}
-              style={{
-                filter: "drop-shadow(0 0 8px rgba(0, 240, 255, 0.55))",
-              }}
-            />
-
-            {/* Layer 2: Electric Cyan Core */}
-            <rect
-              x="1"
-              y="1"
-              width="calc(100% - 2px)"
-              height="calc(100% - 2px)"
-              rx="29"
-              ry="29"
-              fill="none"
-              stroke="#00F0FF"
-              strokeWidth="3"
-              strokeLinecap="round"
-              pathLength={100}
-              strokeDasharray="12 88"
-              strokeDashoffset={beamOffset - 16}
-              style={{
-                filter:
-                  "drop-shadow(0 0 10px #00F0FF) drop-shadow(0 0 20px #00F0FF)",
-              }}
-            />
-
-            {/* Layer 3: White-Hot Leading Comet Head */}
-            <rect
-              x="1"
-              y="1"
-              width="calc(100% - 2px)"
-              height="calc(100% - 2px)"
-              rx="29"
-              ry="29"
-              fill="none"
-              stroke="#FFFFFF"
-              strokeWidth="3.5"
-              strokeLinecap="round"
-              pathLength={100}
-              strokeDasharray="3.5 96.5"
-              strokeDashoffset={beamOffset - 24.5}
-              style={{
-                filter:
-                  "drop-shadow(0 0 10px #FFFFFF) drop-shadow(0 0 20px #00F0FF)",
-              }}
-            />
-
-            {/* Full-Border Electric Flash on Click (f290..299) */}
-            {borderFlashOpacity > 0.005 && (
-              <rect
-                x="1"
-                y="1"
-                width="calc(100% - 2px)"
-                height="calc(100% - 2px)"
-                rx="29"
-                ry="29"
-                fill="none"
-                stroke="#FFFFFF"
-                strokeWidth="3"
-                opacity={borderFlashOpacity}
-                style={{
-                  filter:
-                    "drop-shadow(0 0 14px #FFFFFF) drop-shadow(0 0 28px #00F0FF)",
-                }}
-              />
-            )}
-          </svg>
-
-          {/* CTA Label */}
-          <span
-            style={{
-              position: "relative",
-              fontFamily:
-                "'SF Mono', ui-monospace, Menlo, Consolas, monospace",
-              fontSize: 16,
-              fontWeight: 700,
-              letterSpacing: "0.08em",
-              color: "#FFFFFF",
-              textShadow: "0 0 12px rgba(0, 240, 255, 0.4)",
-              whiteSpace: "nowrap",
-            }}
-          >
-            LAUNCH INTERACTIVE 3D WEBAPP
-          </span>
-
-          {/* Breathing Cyan Arrow SVG */}
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 18 18"
-            fill="none"
-            style={{
-              position: "relative",
-              flexShrink: 0,
-              filter: arrowDropShadow,
-            }}
-          >
-            <path
-              d="M5.25 12.75L12.75 5.25M12.75 5.25H6.75M12.75 5.25V11.25"
-              stroke="#00F0FF"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-      </div>
+      {/* Cyberpunk Master HUD CTA Button (with f295 tactile click & audio-beat border radiance) */}
+      <CyberpunkMasterCtaButton
+        label="LAUNCH INTERACTIVE 3D WEBAPP"
+        icon={<QuantumTriggerNodeIcon3D size={24} active triggerFrame={295} />}
+        clickFrame={295}
+        beatFrames={[275, 295, 315, 345, 375]}
+        style={{ marginTop: 28 }}
+      />
 
       {/* Technical Footnote */}
       <div

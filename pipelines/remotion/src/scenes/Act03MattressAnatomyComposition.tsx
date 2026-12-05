@@ -13,6 +13,10 @@ import act3Manifest from "../../public/assets/act3/act3_manifest.json";
 import { DigitRoll } from "../components/motion/DigitRoll";
 import { DustField } from "../components/motion/DustField";
 import { HudCalloutLine } from "../components/motion/HudCalloutLine";
+import {
+  Mattress10LayerSchematicIcon3D,
+  QuantumTriggerNodeIcon3D,
+} from "../components/ui/CyberpunkHudElements";
 
 interface Act03ClipConfig {
   readonly id: string;
@@ -271,7 +275,10 @@ export const Act03MattressAnatomyComposition: React.FC = () => {
               fontWeight: 600,
             }}
           >
-            <span>INDOOR LAB // 10-LAYER STACK</span>
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <Mattress10LayerSchematicIcon3D size={24} />
+              <span>INDOOR LAB // 10-LAYER STACK</span>
+            </div>
             <span>{act3Manifest.profileHeight}</span>
           </div>
 
@@ -602,15 +609,7 @@ export const Act03MattressAnatomyComposition: React.FC = () => {
               color: "#F8FAFC",
             }}
           >
-            <span
-              style={{
-                width: 8,
-                height: 8,
-                borderRadius: "50%",
-                backgroundColor: "#00F0FF",
-                boxShadow: "0 0 12px rgba(0, 240, 255, 0.9)",
-              }}
-            />
+            <QuantumTriggerNodeIcon3D size={26} active />
             <span>ZERO-PRESSURE SLEEP // CRAFTED IN USA</span>
           </div>
           <div
