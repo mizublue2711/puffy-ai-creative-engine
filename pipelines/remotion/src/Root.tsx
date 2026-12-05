@@ -91,7 +91,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Act01MasterComposition"
         component={Act01MasterComposition}
-        durationInFrames={855}
+        durationInFrames={900}
         fps={30}
         width={1920}
         height={1080}
@@ -123,7 +123,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="PuffyMasterCommercial"
         component={PuffyMasterCommercial}
-        durationInFrames={1845}
+        durationInFrames={1890}
         fps={30}
         width={1920}
         height={1080}

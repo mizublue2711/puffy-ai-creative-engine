@@ -5,22 +5,22 @@ import { Act02BedroomSanctuaryComposition } from "./Act02BedroomSanctuaryComposi
 import { Act03MattressAnatomyComposition } from "./Act03MattressAnatomyComposition";
 import { Act04InteractiveWebappOutro } from "./Act04InteractiveWebappOutro";
 
-export const MASTER_TOTAL_FRAMES = 1845;
+export const MASTER_TOTAL_FRAMES = 1890;
 
 const ACT_1_FROM = 0;
-const ACT_1_DUR = 855;
-const ACT_2_FROM = 855;
+const ACT_1_DUR = 900;
+const ACT_2_FROM = 900;
 const ACT_2_DUR = 300;
-const ACT_3_FROM = 1155;
+const ACT_3_FROM = 1200;
 const ACT_3_DUR = 300;
-const ACT_4_FROM = 1455;
+const ACT_4_FROM = 1500;
 const ACT_4_DUR = 390;
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-// Seam 1 @855: soft ambient fog crossfade (840 -> 870, peak at 855).
+// Seam 1 @900: soft ambient fog crossfade (885 -> 915, peak at 900).
 const FogSeam: React.FC<{ frame: number }> = ({ frame }) => {
-  const opacity = interpolate(frame, [840, 855, 870], [0, 0.6, 0], clamp);
+  const opacity = interpolate(frame, [885, 900, 915], [0, 0.6, 0], clamp);
   if (opacity <= 0) return null;
   return (
     <AbsoluteFill
@@ -35,10 +35,10 @@ const FogSeam: React.FC<{ frame: number }> = ({ frame }) => {
   );
 };
 
-// Seam 2 @1155: quick wipe bar (1149 -> 1161).
+// Seam 2 @1200: quick wipe bar (1194 -> 1206).
 const WipeSeam: React.FC<{ frame: number }> = ({ frame }) => {
-  if (frame < 1149 || frame > 1161) return null;
-  const x = interpolate(frame, [1149, 1161], [-30, 130], clamp);
+  if (frame < 1194 || frame > 1206) return null;
+  const x = interpolate(frame, [1194, 1206], [-30, 130], clamp);
   return (
     <AbsoluteFill
       style={{
@@ -63,13 +63,13 @@ const WipeSeam: React.FC<{ frame: number }> = ({ frame }) => {
   );
 };
 
-// Seam 3 @1455: pure zero-gap hard cut (no overlay).
+// Seam 3 @1500: pure zero-gap hard cut (no overlay).
 
 export const PuffyMasterCommercial: React.FC = () => {
   const frame = useCurrentFrame();
 
-  // Subtle push into Act 03 (1149 -> 1170 settles back to 1.0).
-  const push = interpolate(frame, [1149, 1155, 1170], [1, 1.04, 1], clamp);
+  // Subtle push into Act 03 (1194 -> 1215 settles back to 1.0).
+  const push = interpolate(frame, [1194, 1200, 1215], [1, 1.04, 1], clamp);
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#0B0D11" }}>
