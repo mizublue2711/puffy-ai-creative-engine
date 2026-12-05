@@ -46,12 +46,13 @@ interface Act04CameraState {
 }
 
 /**
- * Deterministic 3-Phase Camera Choreography (300 frames @ 30fps):
+ * Deterministic 3-Phase Camera Choreography (390 frames @ 30fps, 13.0s):
  * Calibrated to MacBookPro3DStage's actual 115° open screen center [0, 1.22, -1.77]
  * and lid top rim [0, 2.33, -2.29] so the screen is NEVER clipped at the top edge:
  * - Phase 1 (Frames 0..60): Smooth dolly-out from tight flat close-up to full Space Gray chassis centered.
  * - Phase 2 (Frames 60..190): Smooth dolly-in to screen filling ~75% frame height for cursor & magnifier showcase.
- * - Phase 3 (Frames 190..300): Artistic 3/4 orbit placing the laptop in the left ~55% with a clean right-half CTA Safe Zone.
+ * - Phase 3A (Frames 190..295): Artistic 3/4 orbit placing the laptop in the left ~52% with a clean right-half CTA Safe Zone.
+ * - Phase 3B (Frames 295..390): 3.0s damped slow micro-drift (~1.2° inertial glide) sustaining visual life post-click.
  */
 function computeAct04CameraState(frame: number, fps: number): Act04CameraState {
   // Phase 1 (f0..60): Dolly-out (spring-eased for organic studio slider feel)
@@ -75,19 +76,26 @@ function computeAct04CameraState(frame: number, fps: number): Act04CameraState {
     easing: Easing.inOut(Easing.cubic),
   });
 
-  // Phase 3 (f190..300): Artistic 3/4 orbit & left-55% reframe for right-side CTA Safe Zone
+  // Phase 3A (f190..295): Artistic 3/4 orbit & left-52% reframe for right-side CTA Safe Zone
   const p3Spring = spring({
     frame: Math.max(0, frame - 190),
     fps,
     config: { damping: 26, stiffness: 48, mass: 1.3 },
-    durationInFrames: 110,
+    durationInFrames: 105,
   });
-  const p3Smooth = interpolate(frame, [190, 300], [0, 1], {
+  const p3Smooth = interpolate(frame, [190, 295], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.cubic),
   });
   const p3 = frame < 190 ? 0 : clamp(lerp(p3Smooth, p3Spring, 0.3), 0, 1);
+
+  // Phase 3B (f295..390): 3.0s damped slow micro-drift (~1.2° inertial pull-back)
+  const p4Drift = interpolate(frame, [295, 390], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
 
   // Keyframe 0 (f0): Tight flat close-up on screen
   const k0Pos: [number, number, number] = [0, 1.78, 1.65];
@@ -101,11 +109,15 @@ function computeAct04CameraState(frame: number, fps: number): Act04CameraState {
   const k2Pos: [number, number, number] = [0, 1.8, 2.65];
   const k2Look: [number, number, number] = [0, 1.22, -1.77];
 
-  // Keyframe 3 (f300): 3/4 artistic orbit, laptop in left ~55%, clean right CTA Safe Zone
+  // Keyframe 3 (f295): 3/4 artistic orbit, laptop in left ~52%, clean right CTA Safe Zone
   const k3Pos: [number, number, number] = [-2.05, 2.05, 6.75];
   const k3Look: [number, number, number] = [1.55, 1.02, -0.55];
 
-  // Piecewise smooth evaluation across the 3 phases
+  // Keyframe 4 (f390): Damped 3s slow micro-drift (~1.2° subtle glide)
+  const k4Pos: [number, number, number] = [-2.22, 2.13, 7.05];
+  const k4Look: [number, number, number] = [1.58, 1.03, -0.55];
+
+  // Piecewise smooth evaluation across all phases
   let pos: [number, number, number];
   let look: [number, number, number];
 
@@ -131,7 +143,7 @@ function computeAct04CameraState(frame: number, fps: number): Act04CameraState {
       lerp(k1Look[1], k2Look[1], p2),
       lerp(k1Look[2], k2Look[2], p2),
     ];
-  } else {
+  } else if (frame <= 295) {
     pos = [
       lerp(k2Pos[0], k3Pos[0], p3),
       lerp(k2Pos[1], k3Pos[1], p3),
@@ -141,6 +153,17 @@ function computeAct04CameraState(frame: number, fps: number): Act04CameraState {
       lerp(k2Look[0], k3Look[0], p3),
       lerp(k2Look[1], k3Look[1], p3),
       lerp(k2Look[2], k3Look[2], p3),
+    ];
+  } else {
+    pos = [
+      lerp(k3Pos[0], k4Pos[0], p4Drift),
+      lerp(k3Pos[1], k4Pos[1], p4Drift),
+      lerp(k3Pos[2], k4Pos[2], p4Drift),
+    ];
+    look = [
+      lerp(k3Look[0], k4Look[0], p4Drift),
+      lerp(k3Look[1], k4Look[1], p4Drift),
+      lerp(k3Look[2], k4Look[2], p4Drift),
     ];
   }
 
@@ -1006,11 +1029,12 @@ interface Beat4LockdownProps {
 }
 
 /**
- * Beat 4 (Frames 275..300):
+ * Beat 4 (Frames 275..390):
  * - Right-half Safe Zone lockdown (left: 54%, top: 22%, width: 42%).
  * - Compact 40px Headline + Subheadline.
  * - Redesigned Pill CTA with 3-Layer SVG Electric Neon Border Beam Tracer
- *   orbiting continuously around the perimeter + f290 click & Bloom Pulse Flash.
+ *   orbiting continuously around the perimeter + f295 click & Bloom Pulse Flash
+ *   + 3.0s sustained Cyan/Ocean Teal radiant glow through frame 390.
  */
 const Beat4NeonBeamLockdown: React.FC<Beat4LockdownProps> = ({
   frame,
@@ -1023,51 +1047,65 @@ const Beat4NeonBeamLockdown: React.FC<Beat4LockdownProps> = ({
   const enterSpring = spring({
     frame: Math.max(0, frame - 275),
     fps,
-    config: { damping: 16, stiffness: 160, mass: 0.85 },
-    durationInFrames: 14,
+    config: { damping: 16, stiffness: 150, mass: 0.85 },
+    durationInFrames: 18,
   });
   const enterOpacity = clamp(enterSpring * 1.6, 0, 1);
   const enterY = lerp(24, 0, enterSpring);
 
   // Continuous Neon Border Beam Tracer offset (perimeter normalized to pathLength=100)
-  const beamOffset = -((frame - 275) * 4.5);
+  const beamOffset = -((frame - 275) * 2.6);
 
   // Breathing Arrow Glow
-  const arrowBreath = 0.5 + 0.5 * Math.sin((frame - 275) * 0.35);
-  const arrowDropShadow = `drop-shadow(0 0 ${lerp(4, 12, arrowBreath).toFixed(1)}px #00F0FF)`;
+  const arrowBreath = 0.5 + 0.5 * Math.sin((frame - 275) * 0.24);
+  const arrowDropShadow = `drop-shadow(0 0 ${lerp(5, 14, arrowBreath).toFixed(1)}px #00F0FF)`;
 
-  // Click interaction at f290 (scale 1.0 -> 0.96 @ f292 -> 1.0 @ f298)
-  const clickDip = interpolate(frame, [290, 292], [0, 1], {
+  // Click interaction at f295 (scale 1.0 -> 0.96 @ f298 -> 1.0 @ f304)
+  const clickDip = interpolate(frame, [295, 298], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.quad),
   });
-  const clickRelease = interpolate(frame, [292, 298], [0, 1], {
+  const clickRelease = interpolate(frame, [298, 304], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.back(1.5)),
   });
   const clickScale =
-    frame < 290
+    frame < 295
       ? 1.0
-      : frame <= 292
+      : frame <= 298
         ? lerp(1.0, 0.96, clickDip)
         : lerp(0.96, 1.0, clickRelease);
 
-  // Bloom Pulse Flash at f290..299
-  const bloomT = interpolate(frame, [290, 299], [0, 1], {
+  // Bloom Pulse Flash at f295..312
+  const bloomT = interpolate(frame, [295, 312], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   });
-  const bloomActive = frame >= 290;
-  const bloomScale = lerp(1.0, 1.32, bloomT);
+  const bloomActive = frame >= 295 && frame <= 312;
+  const bloomScale = lerp(1.0, 1.35, bloomT);
   const bloomOpacity = bloomActive
     ? interpolate(bloomT, [0, 0.2, 1], [0, 0.95, 0])
     : 0;
   const borderFlashOpacity = bloomActive
     ? interpolate(bloomT, [0, 0.18, 0.75, 1], [0, 0.9, 0.25, 0])
     : 0;
+
+  // Sustained 3.0s Radiant Cyan & Ocean Teal Glow (f295..390)
+  const sustainedRamp = interpolate(frame, [295, 315], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
+  const sustainedPulse =
+    frame >= 295 ? 0.5 + 0.5 * Math.sin((frame - 295) * 0.14) : 0;
+  const auraOpacity = sustainedRamp * lerp(0.48, 0.78, sustainedPulse);
+  const auraScale = lerp(1.0, 1.07, sustainedPulse);
+  const cyanShadowBlur = sustainedRamp * lerp(26, 42, sustainedPulse);
+  const cyanShadowAlpha = sustainedRamp * lerp(0.28, 0.46, sustainedPulse);
+  const tealShadowAlpha = sustainedRamp * lerp(0.32, 0.5, sustainedPulse);
 
   return (
     <div
@@ -1145,7 +1183,24 @@ const Beat4NeonBeamLockdown: React.FC<Beat4LockdownProps> = ({
           transformOrigin: "center center",
         }}
       >
-        {/* Bloom Pulse Shockwave Ring (f290..299) */}
+        {/* Sustained 3s Radiant Cyan & Ocean Teal Aura (f295..390) */}
+        {auraOpacity > 0.005 && (
+          <div
+            style={{
+              position: "absolute",
+              inset: -14,
+              borderRadius: 9999,
+              background:
+                "radial-gradient(ellipse at center, rgba(0, 240, 255, 0.42) 0%, rgba(0, 128, 128, 0.34) 48%, transparent 74%)",
+              filter: "blur(22px)",
+              opacity: auraOpacity,
+              transform: `scale(${auraScale})`,
+              pointerEvents: "none",
+            }}
+          />
+        )}
+
+        {/* Bloom Pulse Shockwave Ring (f295..312) */}
         {bloomOpacity > 0.005 && (
           <div
             style={{
@@ -1176,8 +1231,7 @@ const Beat4NeonBeamLockdown: React.FC<Beat4LockdownProps> = ({
             backdropFilter: "blur(20px)",
             WebkitBackdropFilter: "blur(20px)",
             border: "1px solid rgba(255, 255, 255, 0.12)",
-            boxShadow:
-              "0 10px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15)",
+            boxShadow: `0 10px 40px rgba(0, 0, 0, 0.6), 0 0 ${cyanShadowBlur.toFixed(1)}px rgba(0, 240, 255, ${cyanShadowAlpha.toFixed(3)}), 0 0 ${(cyanShadowBlur * 1.6).toFixed(1)}px rgba(0, 128, 128, ${tealShadowAlpha.toFixed(3)}), inset 0 1px 0 rgba(255, 255, 255, 0.15)`,
           }}
         >
           {/* Click Surface Bloom Flash */}

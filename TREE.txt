@@ -1334,6 +1334,8 @@
 │   │   │   │   ├── props-3d/
 │   │   │   │   │   ├── DigitalMagnifier3D.meta.json
 │   │   │   │   │   ├── DigitalMagnifier3D.tsx
+│   │   │   │   │   ├── DigitalTriggerGun3D.meta.json
+│   │   │   │   │   ├── DigitalTriggerGun3D.tsx
 │   │   │   │   │   ├── MacBookPro3DStage.meta.json
 │   │   │   │   │   ├── MacBookPro3DStage.tsx
 │   │   │   │   │   ├── PhoneDevice3DStage.meta.json
@@ -1371,8 +1373,11 @@
 │   │   └── tsconfig.json
 │   ├── src/
 │   │   └── components/
-│   │       └── capital/
-│   │           └── 3d/
+│   │       ├── capital/
+│   │       │   └── 3d/
+│   │       └── props-3d/
+│   │           ├── DigitalTriggerGun3D.meta.json
+│   │           └── DigitalTriggerGun3D.tsx
 │   └── .capital-lock.json
 ├── public/
 │   └── assets/
